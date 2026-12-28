@@ -1,0 +1,307 @@
+[
+  {
+    "name": "default Events per day",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": null
+          }
+        ],
+        "dateRange": {
+          "date_from": "-30d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "ActionsLineGraph"
+        }
+      }
+    }
+  },
+  {
+    "name": "default Top events",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": null
+          }
+        ],
+        "dateRange": {
+          "date_from": "-7d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "ActionsBarValue"
+        },
+        "breakdownFilter": {
+          "breakdown": "event",
+          "breakdown_type": "event_metadata",
+          "breakdown_limit": 10,
+          "breakdown_hide_other_aggregation": true
+        }
+      }
+    }
+  },
+  {
+    "name": "default Open errors",
+    "query": {
+      "kind": "DataTableNode",
+      "source": {
+        "kind": "ErrorTrackingQuery",
+        "orderBy": "last_seen",
+        "dateRange": {
+          "date_from": "-7d"
+        },
+        "volumeResolution": 0,
+        "status": "active",
+        "limit": 10
+      },
+      "columns": [
+        "name -- Issue",
+        "occurrences -- Events",
+        "last_seen -- Last seen"
+      ]
+    }
+  },
+  {
+    "name": "events-per-day {\"days\":30}",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": null
+          }
+        ],
+        "dateRange": {
+          "date_from": "-30d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "ActionsLineGraph"
+        }
+      }
+    }
+  },
+  {
+    "name": "events-per-day {\"days\":90,\"event\":\"it's a \\\\ test\"}",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": "it's a \\ test"
+          }
+        ],
+        "dateRange": {
+          "date_from": "-90d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "ActionsLineGraph"
+        }
+      }
+    }
+  },
+  {
+    "name": "top-events {\"days\":30}",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": null
+          }
+        ],
+        "dateRange": {
+          "date_from": "-30d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "ActionsBarValue"
+        },
+        "breakdownFilter": {
+          "breakdown": "event",
+          "breakdown_type": "event_metadata",
+          "breakdown_limit": 10,
+          "breakdown_hide_other_aggregation": true
+        }
+      }
+    }
+  },
+  {
+    "name": "unique-users {\"days\":30}",
+    "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+        "kind": "HogQLQuery",
+        "query": "select toDate(timestamp) as day, count(distinct person_id) as value\nfrom events\nwhere {filters}\ngroup by day\norder by day",
+        "filters": {
+          "dateRange": {
+            "date_from": "-30d"
+          }
+        }
+      },
+      "display": "ActionsLineGraph",
+      "chartSettings": {
+        "xAxis": {
+          "column": "day"
+        },
+        "yAxis": [
+          {
+            "column": "value",
+            "settings": {
+              "display": {
+                "label": "People"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "open-errors {}",
+    "query": {
+      "kind": "DataTableNode",
+      "source": {
+        "kind": "ErrorTrackingQuery",
+        "orderBy": "last_seen",
+        "dateRange": {
+          "date_from": "-7d"
+        },
+        "volumeResolution": 0,
+        "status": "active",
+        "limit": 10
+      },
+      "columns": [
+        "name -- Issue",
+        "occurrences -- Events",
+        "last_seen -- Last seen"
+      ]
+    }
+  },
+  {
+    "name": "recordings-per-day {\"days\":30}",
+    "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+        "kind": "HogQLQuery",
+        "query": "select toDate(first_timestamp) as day, count() as value\nfrom session_recordings\nwhere first_timestamp >= today() - interval 30 day\ngroup by day\norder by day"
+      },
+      "display": "ActionsLineGraph",
+      "chartSettings": {
+        "xAxis": {
+          "column": "day"
+        },
+        "yAxis": [
+          {
+            "column": "value",
+            "settings": {
+              "display": {
+                "label": "Recordings"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "event-count {\"days\":30,\"event\":\"$pageview\"}",
+    "query": {
+      "kind": "InsightVizNode",
+      "source": {
+        "kind": "TrendsQuery",
+        "series": [
+          {
+            "kind": "EventsNode",
+            "event": "$pageview"
+          }
+        ],
+        "dateRange": {
+          "date_from": "-30d"
+        },
+        "interval": "day",
+        "trendsFilter": {
+          "display": "BoldNumber"
+        }
+      }
+    }
+  },
+  {
+    "name": "top-pages {\"days\":30}",
+    "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+        "kind": "HogQLQuery",
+        "query": "select properties.$pathname as label, count() as value\nfrom events\nwhere {filters}\n  and event = '$pageview'\n  and properties.$pathname is not null\ngroup by label\norder by value desc\nlimit 10",
+        "filters": {
+          "dateRange": {
+            "date_from": "-30d"
+          }
+        }
+      },
+      "display": "ActionsBar",
+      "chartSettings": {
+        "xAxis": {
+          "column": "label"
+        },
+        "yAxis": [
+          {
+            "column": "value",
+            "settings": {
+              "display": {
+                "label": "Page views"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "browsers {\"days\":30}",
+    "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+        "kind": "HogQLQuery",
+        "query": "select properties.$browser as label, count() as value\nfrom events\nwhere {filters}\n  and event = '$pageview'\n  and properties.$browser is not null\ngroup by label\norder by value desc\nlimit 10",
+        "filters": {
+          "dateRange": {
+            "date_from": "-30d"
+          }
+        }
+      },
+      "display": "ActionsBar",
+      "chartSettings": {
+        "xAxis": {
+          "column": "label"
+        },
+        "yAxis": [
+          {
+            "column": "value",
+            "settings": {
+              "display": {
+                "label": "Page views"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,4983 @@
+{
+  "source": [
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/persons/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/persons/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/groups/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/groups/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/error_tracking/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/error_tracking/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/session_replay/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/session_replay/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/platform_features/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/platform_features/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/frontend/src/generated/core/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/frontend/src/generated/core/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/dashboards/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/dashboards/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/product_analytics/frontend/generated/api.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/products/product_analytics/frontend/generated/api.schemas.ts",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/api/event.py",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/models/event/util.py",
+    "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/models/element/element.py"
+  ],
+  "paths": {
+    "/api/projects/{project_id}/persons/": {
+      "get": {
+        "operationId": "personsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "client_query_id",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "distinct_id",
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "email", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": { "$ref": "#/components/schemas/PersonsListFormat" }
+          },
+          {
+            "in": "query",
+            "name": "include_matched_fields",
+            "schema": { "type": "boolean" }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          {
+            "in": "query",
+            "name": "properties",
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/PropertyApi" }
+            }
+          },
+          { "in": "query", "name": "search", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPersonListRecordListApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/persons/bulk_delete/": {
+      "post": {
+        "operationId": "personsBulkDeleteCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "$ref": "#/components/schemas/PersonsBulkDeleteCreateFormat"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonBulkDeleteRequestApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonBulkDeleteResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/persons/deletion_status/": {
+      "get": {
+        "operationId": "personsDeletionStatusList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "$ref": "#/components/schemas/PersonsDeletionStatusListFormat"
+            }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          {
+            "in": "query",
+            "name": "person_uuid",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/PersonsDeletionStatusListStatus"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedAsyncDeletionStatusListApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/persons/{id}/": {
+      "get": {
+        "operationId": "personsRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": { "$ref": "#/components/schemas/PersonsRetrieveFormat" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PersonRecordApi" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/groups_types/": {
+      "get": {
+        "operationId": "groupsTypesList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/GroupTypeApi" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/groups/": {
+      "get": {
+        "operationId": "groupsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "cursor", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "group_key",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "group_type_index",
+            "required": true,
+            "schema": { "type": "number" }
+          },
+          { "in": "query", "name": "search", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/GroupApi" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/groups/find/": {
+      "get": {
+        "operationId": "groupsFindRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "group_key",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "group_type_index",
+            "required": true,
+            "schema": { "type": "number" }
+          },
+          {
+            "in": "query",
+            "name": "skip_create_notebook",
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FindGroupApi" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/events/": {
+      "get": {
+        "operationId": "eventsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "event", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "select",
+            "schema": { "type": "array", "items": { "type": "string" } }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "schema": { "type": "array", "items": { "type": "string" } }
+          },
+          {
+            "in": "query",
+            "name": "person_id",
+            "schema": { "type": "number" }
+          },
+          {
+            "in": "query",
+            "name": "distinct_id",
+            "schema": { "type": "number" }
+          },
+          { "in": "query", "name": "before", "schema": { "type": "string" } },
+          { "in": "query", "name": "after", "schema": { "type": "string" } },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          {
+            "in": "query",
+            "name": "properties",
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/PropertyApi" }
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_person",
+            "schema": { "type": "boolean" }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": { "type": "string", "enum": ["csv", "json"] }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "next": { "type": ["string", "null"] },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ClickhouseEvent"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/issues/": {
+      "get": {
+        "operationId": "errorTrackingIssuesList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedErrorTrackingIssueReadListApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/query/issues/": {
+      "post": {
+        "operationId": "errorTrackingQueryIssuesListCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingIssuesListQueryRequestApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssuesListResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/query/issue/": {
+      "post": {
+        "operationId": "errorTrackingQueryIssueCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingIssueQueryRequestApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssueDetailApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/issues/exists/": {
+      "get": {
+        "operationId": "errorTrackingIssuesExistsRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssueExistsResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/issues/{id}/": {
+      "get": {
+        "operationId": "errorTrackingIssuesRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "fingerprint",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssueReadApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "errorTrackingIssuesPartialUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedErrorTrackingIssueWriteApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssueReadApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "errorTrackingIssuesUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingIssueWriteApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingIssueReadApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/releases/": {
+      "get": {
+        "operationId": "errorTrackingReleasesList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          { "in": "query", "name": "project", "schema": { "type": "string" } },
+          { "in": "query", "name": "version", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedErrorTrackingReleaseListApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "errorTrackingReleasesCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingReleaseCreateRequestApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingReleaseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/releases/{id}/": {
+      "get": {
+        "operationId": "errorTrackingReleasesRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingReleaseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/releases/hash/{hash_id}/": {
+      "get": {
+        "operationId": "errorTrackingReleasesHashRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "hash_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "2XX": {} }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/symbol_sets/bulk_check_upload/": {
+      "post": {
+        "operationId": "errorTrackingSymbolSetsBulkCheckUploadCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkCheckUploadApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkCheckUploadResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/symbol_sets/bulk_start_upload/": {
+      "post": {
+        "operationId": "errorTrackingSymbolSetsBulkStartUploadCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkStartUploadApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkStartUploadResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/error_tracking/symbol_sets/bulk_finish_upload/": {
+      "post": {
+        "operationId": "errorTrackingSymbolSetsBulkFinishUploadCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkFinishUploadApi"
+              }
+            }
+          }
+        },
+        "responses": { "2XX": {} }
+      }
+    },
+    "/api/projects/{project_id}/session_recordings/": {
+      "get": {
+        "operationId": "sessionRecordingsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "actions", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "console_log_filters",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "date_to", "schema": { "type": "string" } },
+          { "in": "query", "name": "events", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "filter_test_accounts",
+            "schema": { "type": "boolean" }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          { "in": "query", "name": "operand", "schema": { "type": "string" } },
+          { "in": "query", "name": "order", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "order_direction",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "person_uuid",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "properties",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "session_ids",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionRecordingListResponseApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/session_recordings/{id}/": {
+      "delete": {
+        "operationId": "sessionRecordingsDestroy",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "2XX": {} }
+      },
+      "get": {
+        "operationId": "sessionRecordingsRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SessionRecordingApi" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/dashboards/": {
+      "get": { "operationId": "dashboardsList" },
+      "post": { "operationId": "dashboardsCreate" }
+    },
+    "/api/projects/{project_id}/dashboards/{id}/": {
+      "get": { "operationId": "dashboardsRetrieve" },
+      "patch": { "operationId": "dashboardsPartialUpdate" },
+      "put": { "operationId": "dashboardsUpdate" }
+    },
+    "/api/projects/{project_id}/insights/": {
+      "get": { "operationId": "insightsList" },
+      "post": { "operationId": "insightsCreate" }
+    },
+    "/api/projects/{project_id}/insights/{id}/": {
+      "get": { "operationId": "insightsRetrieve" },
+      "patch": { "operationId": "insightsPartialUpdate" },
+      "put": { "operationId": "insightsUpdate" }
+    },
+    "/api/organizations/": {
+      "get": {
+        "operationId": "list",
+        "parameters": [
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedOrganizationListApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations/{id}/": {
+      "get": {
+        "operationId": "retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OrganizationApi" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations/{organization_id}/projects/": {
+      "get": {
+        "operationId": "organizationsProjectsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "in": "query", "name": "limit", "schema": { "type": "number" } },
+          { "in": "query", "name": "offset", "schema": { "type": "number" } },
+          { "in": "query", "name": "search", "schema": { "type": "string" } },
+          { "in": "query", "name": "tags", "schema": { "type": "string" } },
+          {
+            "in": "query",
+            "name": "tags_match",
+            "schema": {
+              "$ref": "#/components/schemas/OrganizationsProjectsListTagsMatch"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedProjectBackwardCompatBasicListApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "organizationsProjectsCreate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreateRequestApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectBackwardCompatApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations/{organization_id}/projects/{id}/": {
+      "get": {
+        "operationId": "organizationsProjectsRetrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectBackwardCompatApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "organizationsProjectsPartialUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "number" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProjectBackwardCompatApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectBackwardCompatApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "organizationsProjectsUpdate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "number" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectBackwardCompatApi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectBackwardCompatApi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "organizationsProjectsDestroy",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "2XX": {} }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountPropertyPinKindEnumApi": {
+        "type": "string",
+        "enum": ["custom_property", "relationship", "account_field"]
+      },
+      "AssigneeTypeEnumApi": { "type": "string", "enum": ["user", "role"] },
+      "AsyncDeletionStatusApi": {
+        "type": "object",
+        "properties": {
+          "person_uuid": { "type": "string" },
+          "created_at": { "type": "string" },
+          "status": { "type": "string", "readOnly": true },
+          "delete_verified_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          }
+        },
+        "required": [
+          "person_uuid",
+          "created_at",
+          "status",
+          "delete_verified_at"
+        ]
+      },
+      "AttributionModeEnumApi": {
+        "type": "string",
+        "enum": [
+          "first_touch",
+          "last_touch",
+          "linear",
+          "time_decay",
+          "position_based"
+        ]
+      },
+      "AvailableSetupTaskIdsEnumApi": {
+        "type": "string",
+        "enum": [
+          "ingest_first_event",
+          "set_up_reverse_proxy",
+          "create_first_insight",
+          "create_first_dashboard",
+          "track_custom_events",
+          "define_actions",
+          "set_up_cohorts",
+          "explore_trends_insight",
+          "create_funnel",
+          "explore_retention_insight",
+          "explore_paths_insight",
+          "explore_stickiness_insight",
+          "explore_lifecycle_insight",
+          "add_authorized_domain",
+          "set_up_web_vitals",
+          "review_web_analytics_dashboard",
+          "filter_web_analytics",
+          "set_up_web_analytics_conversion_goals",
+          "visit_web_vitals_dashboard",
+          "setup_session_recordings",
+          "watch_session_recording",
+          "configure_recording_settings",
+          "create_recording_playlist",
+          "enable_console_logs",
+          "create_feature_flag",
+          "implement_flag_in_code",
+          "update_feature_flag_release_conditions",
+          "create_multivariate_flag",
+          "set_up_flag_payloads",
+          "set_up_flag_evaluation_runtimes",
+          "create_experiment",
+          "implement_experiment_variants",
+          "launch_experiment",
+          "review_experiment_results",
+          "create_survey",
+          "launch_survey",
+          "collect_survey_responses",
+          "connect_source",
+          "run_first_query",
+          "join_external_data",
+          "create_saved_view",
+          "enable_error_tracking",
+          "upload_source_maps",
+          "view_first_error",
+          "resolve_first_error",
+          "ingest_first_llm_event",
+          "view_first_trace",
+          "track_costs",
+          "set_up_llm_evaluation",
+          "run_ai_playground",
+          "enable_log_capture",
+          "view_first_logs",
+          "create_first_workflow",
+          "set_up_first_workflow_channel",
+          "configure_workflow_trigger",
+          "add_workflow_action",
+          "launch_workflow",
+          "create_first_endpoint",
+          "configure_endpoint",
+          "test_endpoint",
+          "create_early_access_feature",
+          "update_feature_stage",
+          "use_posthog_ai",
+          "use_posthog_mcp",
+          "use_posthog_in_slack"
+        ]
+      },
+      "BaseCurrencyEnumApi": {
+        "type": "string",
+        "enum": [
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "ANG",
+          "AOA",
+          "ARS",
+          "AUD",
+          "AWG",
+          "AZN",
+          "BAM",
+          "BBD",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BMD",
+          "BND",
+          "BOB",
+          "BRL",
+          "BSD",
+          "BTC",
+          "BTN",
+          "BWP",
+          "BYN",
+          "BZD",
+          "CAD",
+          "CDF",
+          "CHF",
+          "CLP",
+          "CNY",
+          "COP",
+          "CRC",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "EUR",
+          "FJD",
+          "GBP",
+          "GEL",
+          "GHS",
+          "GIP",
+          "GMD",
+          "GNF",
+          "GTQ",
+          "GYD",
+          "HKD",
+          "HNL",
+          "HRK",
+          "HTG",
+          "HUF",
+          "IDR",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "JPY",
+          "KES",
+          "KGS",
+          "KHR",
+          "KMF",
+          "KRW",
+          "KWD",
+          "KYD",
+          "KZT",
+          "LAK",
+          "LBP",
+          "LKR",
+          "LRD",
+          "LTL",
+          "LVL",
+          "LSL",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MNT",
+          "MOP",
+          "MRU",
+          "MTL",
+          "MUR",
+          "MVR",
+          "MWK",
+          "MXN",
+          "MYR",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PGK",
+          "PHP",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SBD",
+          "SCR",
+          "SDG",
+          "SEK",
+          "SGD",
+          "SRD",
+          "SSP",
+          "STN",
+          "SYP",
+          "SZL",
+          "THB",
+          "TJS",
+          "TMT",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "USD",
+          "UYU",
+          "UZS",
+          "VES",
+          "VND",
+          "VUV",
+          "WST",
+          "XAF",
+          "XCD",
+          "XOF",
+          "XPF",
+          "YER",
+          "ZAR",
+          "ZMW"
+        ]
+      },
+      "BaseMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "total",
+          "dau",
+          "weekly_active",
+          "monthly_active",
+          "unique_session",
+          "first_time_for_user",
+          "first_matching_event_for_user"
+        ]
+      },
+      "BlankEnumApi": { "type": "string", "enum": [""] },
+      "BusinessModelEnumApi": {
+        "type": "string",
+        "enum": ["b2b", "b2c", "other"]
+      },
+      "CalendarHeatmapMathTypeApi": {
+        "type": "string",
+        "enum": ["total", "dau"]
+      },
+      "ClickhouseEvent": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "distinct_id": { "type": "string", "readOnly": true },
+          "properties": { "type": "object", "readOnly": true },
+          "event": { "type": "string", "readOnly": true },
+          "timestamp": { "type": "string", "readOnly": true },
+          "person": { "type": ["object", "null"], "readOnly": true },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "event": { "type": "string" },
+                "text": { "type": ["string", "null"] },
+                "tag_name": { "type": ["string", "null"] },
+                "attr_class": {
+                  "type": ["array", "null"],
+                  "items": { "type": "string" }
+                },
+                "href": { "type": ["string", "null"] },
+                "attr_id": { "type": ["string", "null"] },
+                "nth_child": { "type": ["number", "null"] },
+                "nth_of_type": { "type": ["number", "null"] },
+                "attributes": {},
+                "order": { "type": ["number", "null"] }
+              },
+              "required": ["event"]
+            },
+            "readOnly": true
+          },
+          "elements_chain": { "type": "string", "readOnly": true }
+        },
+        "required": [
+          "id",
+          "distinct_id",
+          "properties",
+          "event",
+          "timestamp",
+          "person",
+          "elements",
+          "elements_chain"
+        ]
+      },
+      "CohortPropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "cohort_deleted": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "cohort_missing": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "cohort_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "key": { "type": "string", "enum": ["id"] },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "operator": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/PropertyOperatorApi" },
+              { "type": "null" }
+            ]
+          },
+          "type": { "type": "string", "enum": ["cohort"] },
+          "value": { "type": "number" }
+        },
+        "required": ["value"]
+      },
+      "CookielessServerHashModeEnumApi": {
+        "type": "number",
+        "enum": [0, 1, 2]
+      },
+      "CountPerActorMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "avg_count_per_actor",
+          "min_count_per_actor",
+          "max_count_per_actor",
+          "median_count_per_actor",
+          "p75_count_per_actor",
+          "p90_count_per_actor",
+          "p95_count_per_actor",
+          "p99_count_per_actor"
+        ]
+      },
+      "CurrencyCodeApi": {
+        "type": "string",
+        "enum": [
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "ANG",
+          "AOA",
+          "ARS",
+          "AUD",
+          "AWG",
+          "AZN",
+          "BAM",
+          "BBD",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BMD",
+          "BND",
+          "BOB",
+          "BRL",
+          "BSD",
+          "BTC",
+          "BTN",
+          "BWP",
+          "BYN",
+          "BZD",
+          "CAD",
+          "CDF",
+          "CHF",
+          "CLP",
+          "CNY",
+          "COP",
+          "CRC",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "EUR",
+          "FJD",
+          "GBP",
+          "GEL",
+          "GHS",
+          "GIP",
+          "GMD",
+          "GNF",
+          "GTQ",
+          "GYD",
+          "HKD",
+          "HNL",
+          "HRK",
+          "HTG",
+          "HUF",
+          "IDR",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "JPY",
+          "KES",
+          "KGS",
+          "KHR",
+          "KMF",
+          "KRW",
+          "KWD",
+          "KYD",
+          "KZT",
+          "LAK",
+          "LBP",
+          "LKR",
+          "LRD",
+          "LTL",
+          "LVL",
+          "LSL",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MNT",
+          "MOP",
+          "MRU",
+          "MTL",
+          "MUR",
+          "MVR",
+          "MWK",
+          "MXN",
+          "MYR",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PGK",
+          "PHP",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SBD",
+          "SCR",
+          "SDG",
+          "SEK",
+          "SGD",
+          "SRD",
+          "SSP",
+          "STN",
+          "SYP",
+          "SZL",
+          "THB",
+          "TJS",
+          "TMT",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "USD",
+          "UYU",
+          "UZS",
+          "VES",
+          "VND",
+          "VUV",
+          "WST",
+          "XAF",
+          "XCD",
+          "XOF",
+          "XPF",
+          "YER",
+          "ZAR",
+          "ZMW"
+        ]
+      },
+      "DataWarehousePropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "operator": { "$ref": "#/components/schemas/PropertyOperatorApi" },
+          "type": { "type": "string", "enum": ["data_warehouse"] },
+          "value": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                }
+              },
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key", "operator"]
+      },
+      "ElementPropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "key": { "$ref": "#/components/schemas/Key10Api" },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "operator": { "$ref": "#/components/schemas/PropertyOperatorApi" },
+          "type": { "type": "string", "enum": ["element"] },
+          "value": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                }
+              },
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key", "operator"]
+      },
+      "EmailTrackingConsentModeEnumApi": {
+        "type": "string",
+        "enum": ["off", "opt_out", "opt_in"]
+      },
+      "EmailUtmParamsApi": {
+        "type": "object",
+        "properties": {
+          "utm_source": { "type": "string" },
+          "utm_medium": { "type": "string" },
+          "utm_campaign": { "type": "string" },
+          "utm_content": { "type": "string" }
+        }
+      },
+      "ErrorTrackingAIFeatureEnumApi": {
+        "type": "string",
+        "enum": ["issue_summaries"]
+      },
+      "ErrorTrackingAggregationsApi": {
+        "type": "object",
+        "properties": {
+          "occurrences": { "type": "number" },
+          "users": { "type": "number" },
+          "sessions": { "type": "number" },
+          "volumeRange": { "type": "array", "items": { "type": "number" } },
+          "volume_buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingVolumeBucketApi"
+            }
+          }
+        }
+      },
+      "ErrorTrackingAssigneeApi": {
+        "type": "object",
+        "properties": {
+          "id": { "anyOf": [{ "type": "string" }, { "type": "number" }] },
+          "type": { "$ref": "#/components/schemas/AssigneeTypeEnumApi" }
+        },
+        "required": ["id", "type"]
+      },
+      "ErrorTrackingAssigneeResponseApi": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "null" }
+            ]
+          },
+          "type": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        }
+      },
+      "ErrorTrackingBreakdownTopValuesApi": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "url": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "screen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "browser": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "os": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "library": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "library_version": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          },
+          "app_version": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingBreakdownValueApi"
+            }
+          }
+        }
+      },
+      "ErrorTrackingBreakdownValueApi": {
+        "type": "object",
+        "properties": {
+          "value": { "type": "string" },
+          "count": { "type": "number" }
+        },
+        "required": ["value", "count"]
+      },
+      "ErrorTrackingDateRangeApi": {
+        "type": "object",
+        "properties": {
+          "date_from": { "type": "string" },
+          "date_to": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        }
+      },
+      "ErrorTrackingExternalReferenceIntegrationResultApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "kind": { "type": "string", "readOnly": true },
+          "display_name": { "type": "string", "readOnly": true }
+        },
+        "required": ["id", "kind", "display_name"]
+      },
+      "ErrorTrackingExternalReferenceResultApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "integration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingExternalReferenceIntegrationResultApi"
+              }
+            ],
+            "readOnly": true
+          },
+          "external_url": { "type": "string", "readOnly": true },
+          "external_id": { "type": "string", "readOnly": true },
+          "title": { "type": "string", "readOnly": true }
+        },
+        "required": [
+          "id",
+          "integration",
+          "external_url",
+          "external_id",
+          "title"
+        ]
+      },
+      "ErrorTrackingImpactApi": {
+        "type": "object",
+        "properties": {
+          "occurrences": { "type": "number" },
+          "users": { "type": "number" },
+          "sessions": { "type": "number" }
+        }
+      },
+      "ErrorTrackingIssueAssigneeReadApi": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              { "type": "number" },
+              { "type": "string" },
+              { "type": "null" }
+            ],
+            "readOnly": true
+          },
+          "type": { "type": "string" }
+        },
+        "required": ["id", "type"]
+      },
+      "ErrorTrackingIssueBreakdownApi": {
+        "type": "object",
+        "properties": {
+          "date_from": { "type": "string" },
+          "date_to": { "type": "string" },
+          "range_limited": { "type": "boolean" },
+          "occurrences": { "type": "number" },
+          "sample_session_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "top_values": {
+            "$ref": "#/components/schemas/ErrorTrackingBreakdownTopValuesApi"
+          }
+        },
+        "required": [
+          "date_from",
+          "date_to",
+          "range_limited",
+          "occurrences",
+          "sample_session_ids",
+          "top_values"
+        ]
+      },
+      "ErrorTrackingIssueCohortReadApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number" },
+          "name": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      },
+      "ErrorTrackingIssueDetailApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "status": { "type": "string" },
+          "severity": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingIssueSeverityApi" },
+              { "type": "null" }
+            ]
+          },
+          "first_seen": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "last_seen": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "library": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "source": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "assignee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingAssigneeResponseApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "aggregations": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingAggregationsApi" },
+              { "type": "null" }
+            ]
+          },
+          "function": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "top_in_app_frame": {
+            "$ref": "#/components/schemas/ErrorTrackingTopFrameApi"
+          },
+          "missing_symbols": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueMissingSymbolsApi"
+          },
+          "latest_release": {
+            "$ref": "#/components/schemas/ErrorTrackingLatestReleaseApi"
+          },
+          "first_release": {
+            "$ref": "#/components/schemas/ErrorTrackingLatestReleaseApi"
+          },
+          "impact": { "$ref": "#/components/schemas/ErrorTrackingImpactApi" },
+          "trend": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueTrendApi"
+          },
+          "sparkline": { "type": "array", "items": { "type": "number" } },
+          "breakdown": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueBreakdownApi"
+          },
+          "external_issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingExternalReferenceResultApi"
+            }
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueSummaryApi"
+          },
+          "summary_status": {
+            "$ref": "#/components/schemas/IssueSummaryStatusEnumApi"
+          },
+          "summary_reason": {
+            "$ref": "#/components/schemas/IssueSummaryUnavailableReasonEnumApi"
+          }
+        },
+        "required": ["id", "summary_status"]
+      },
+      "ErrorTrackingIssueExistsResponseApi": {
+        "type": "object",
+        "properties": { "exists": { "type": "boolean" } },
+        "required": ["exists"]
+      },
+      "ErrorTrackingIssueListItemApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "status": { "type": "string" },
+          "severity": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingIssueSeverityApi" },
+              { "type": "null" }
+            ]
+          },
+          "first_seen": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "last_seen": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "library": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "source": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "assignee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingAssigneeResponseApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "aggregations": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingAggregationsApi" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["id"]
+      },
+      "ErrorTrackingIssueMissingSymbolsApi": {
+        "type": "object",
+        "properties": {
+          "frames": { "type": "number" },
+          "in_app_frames": { "type": "number" },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingMissingSymbolsReasonApi"
+            }
+          }
+        },
+        "required": ["frames", "in_app_frames", "reasons"]
+      },
+      "ErrorTrackingIssueOrderByEnumApi": {
+        "type": "string",
+        "enum": [
+          "last_seen",
+          "first_seen",
+          "occurrences",
+          "users",
+          "sessions",
+          "severity"
+        ]
+      },
+      "ErrorTrackingIssueQueryRequestApi": {
+        "type": "object",
+        "properties": {
+          "issueId": { "type": "string" },
+          "dateRange": {
+            "$ref": "#/components/schemas/ErrorTrackingDateRangeApi"
+          },
+          "filterTestAccounts": { "type": "boolean" },
+          "volumeResolution": { "type": "number" },
+          "includeSparkline": { "type": "boolean" },
+          "includeBreakdown": { "type": "boolean" }
+        },
+        "required": ["issueId"]
+      },
+      "ErrorTrackingIssueReadApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string" },
+          "severity": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingIssueSeverityApi" },
+              { "type": "null" }
+            ]
+          },
+          "name": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "first_seen": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "assignee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingIssueAssigneeReadApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "external_issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingExternalReferenceResultApi"
+            }
+          },
+          "cohort": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingIssueCohortReadApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingIssueTagReadApi"
+            }
+          },
+          "resolved_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "resolved_until": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ResolvedUntilEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "latest_release": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorTrackingIssueReleaseReadApi"
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "severity",
+          "name",
+          "description",
+          "first_seen",
+          "assignee",
+          "external_issues",
+          "cohort",
+          "resolved_at",
+          "resolved_until",
+          "latest_release"
+        ]
+      },
+      "ErrorTrackingIssueReleaseReadApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" },
+          "project": { "type": "string" },
+          "created_at": { "type": "string" }
+        },
+        "required": ["id", "version", "project", "created_at"]
+      },
+      "ErrorTrackingIssueSeverityApi": {
+        "type": "string",
+        "enum": ["low", "medium", "high", "critical"]
+      },
+      "ErrorTrackingIssueStatusEnumApi": {
+        "type": "string",
+        "enum": [
+          "archived",
+          "active",
+          "resolved",
+          "pending_release",
+          "suppressed",
+          "all"
+        ]
+      },
+      "ErrorTrackingIssueSummaryApi": {
+        "type": "object",
+        "properties": {
+          "what_happened": { "type": "string" },
+          "likely_cause": { "type": "string" },
+          "who_is_affected": { "type": "string" },
+          "suggested_next_step": { "type": "string" },
+          "generated_at": { "type": "string" }
+        },
+        "required": [
+          "what_happened",
+          "likely_cause",
+          "who_is_affected",
+          "suggested_next_step",
+          "generated_at"
+        ]
+      },
+      "ErrorTrackingIssueTagReadApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "color": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/IssueTagColorEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "source": { "type": "string" }
+        },
+        "required": ["key", "label", "description", "color", "source"]
+      },
+      "ErrorTrackingIssueTrendApi": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "$ref": "#/components/schemas/IssueTrendDirectionEnumApi"
+          },
+          "current_occurrences": { "type": "number" },
+          "previous_occurrences": { "type": "number" },
+          "change_percent": { "type": "number" },
+          "previous_from": { "type": "string" },
+          "previous_to": { "type": "string" },
+          "current_from": { "type": "string" }
+        },
+        "required": [
+          "direction",
+          "current_occurrences",
+          "previous_occurrences",
+          "previous_from",
+          "previous_to",
+          "current_from"
+        ]
+      },
+      "ErrorTrackingIssueWritableStatusEnumApi": {
+        "type": "string",
+        "enum": ["active", "resolved", "suppressed"]
+      },
+      "ErrorTrackingIssueWriteApi": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueWritableStatusEnumApi"
+          },
+          "severity": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingIssueSeverityApi" },
+              { "type": "null" }
+            ]
+          },
+          "name": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "resolved_until": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ResolvedUntilEnumApi" },
+              { "type": "null" }
+            ]
+          }
+        }
+      },
+      "ErrorTrackingIssuesListQueryRequestApi": {
+        "type": "object",
+        "properties": {
+          "firstSeenAfter": { "type": "string" },
+          "dateRange": {
+            "$ref": "#/components/schemas/ErrorTrackingDateRangeApi"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueStatusEnumApi"
+          },
+          "assignee": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingAssigneeApi" },
+              { "type": "null" }
+            ]
+          },
+          "filterTestAccounts": { "type": "boolean" },
+          "searchQuery": { "type": "string" },
+          "filterGroup": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PropertyItemApi" }
+          },
+          "orderBy": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueOrderByEnumApi"
+          },
+          "orderDirection": {
+            "$ref": "#/components/schemas/OrderDirectionEnumApi"
+          },
+          "limit": { "type": "number" },
+          "offset": { "type": "number" },
+          "volumeResolution": { "type": "number" },
+          "library": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } }
+            ]
+          },
+          "release": { "type": "string" },
+          "fingerprint": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } }
+            ]
+          },
+          "user": { "type": "string" },
+          "personId": { "type": "string" },
+          "url": { "type": "string" },
+          "filePath": { "type": "string" }
+        }
+      },
+      "ErrorTrackingIssuesListResponseApi": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingIssueListItemApi"
+            }
+          },
+          "hasMore": { "type": "boolean" },
+          "limit": { "type": "number" },
+          "offset": { "type": "number" },
+          "nextOffset": { "type": "number" }
+        },
+        "required": ["results", "hasMore", "limit", "offset"]
+      },
+      "ErrorTrackingLatestReleaseApi": {
+        "type": "object",
+        "properties": {
+          "version": { "type": "string" },
+          "project": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "commit_id": { "type": "string" },
+          "branch": { "type": "string" },
+          "repo_name": { "type": "string" }
+        }
+      },
+      "ErrorTrackingMissingSymbolsReasonApi": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/MissingSymbolsReasonEnumApi"
+          },
+          "platform": { "$ref": "#/components/schemas/SymbolsPlatformEnumApi" },
+          "frames": { "type": "number" }
+        },
+        "required": ["reason", "platform", "frames"]
+      },
+      "ErrorTrackingReleaseApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "hash_id": { "type": "string" },
+          "team_id": { "type": "number" },
+          "created_at": { "type": "string" },
+          "metadata": {
+            "$ref": "#/components/schemas/ErrorTrackingReleaseApiMetadata"
+          },
+          "version": { "type": "string" },
+          "project": { "type": "string" }
+        },
+        "required": [
+          "id",
+          "hash_id",
+          "team_id",
+          "created_at",
+          "metadata",
+          "version",
+          "project"
+        ]
+      },
+      "ErrorTrackingReleaseApiMetadata": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "ErrorTrackingReleaseCreateRequestApi": {
+        "type": "object",
+        "properties": {
+          "version": { "type": "string" },
+          "project": { "type": "string" },
+          "hash_id": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "metadata": {
+            "$ref": "#/components/schemas/ErrorTrackingReleaseCreateRequestApiMetadata"
+          }
+        },
+        "required": ["version", "project"]
+      },
+      "ErrorTrackingReleaseCreateRequestApiMetadata": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "ErrorTrackingSymbolSetBulkCheckUploadApi": {
+        "type": "object",
+        "properties": {
+          "symbol_sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingSymbolSetUploadApi"
+            }
+          },
+          "force": { "type": "boolean" },
+          "skip_on_conflict": { "type": "boolean" }
+        },
+        "required": ["symbol_sets"]
+      },
+      "ErrorTrackingSymbolSetBulkCheckUploadResponseApi": {
+        "type": "object",
+        "properties": {
+          "chunk_ids_to_upload": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["chunk_ids_to_upload"]
+      },
+      "ErrorTrackingSymbolSetBulkFinishUploadApi": {
+        "type": "object",
+        "properties": {
+          "upload_attempt_id": { "type": "string" },
+          "upload_run_id": { "type": "string" },
+          "content_hashes": {
+            "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkFinishUploadApiContentHashes"
+          }
+        },
+        "required": ["content_hashes"]
+      },
+      "ErrorTrackingSymbolSetBulkFinishUploadApiContentHashes": {
+        "type": "object"
+      },
+      "ErrorTrackingSymbolSetBulkStartUploadApi": {
+        "type": "object",
+        "properties": {
+          "symbol_sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingSymbolSetUploadApi"
+            }
+          },
+          "force": { "type": "boolean" },
+          "skip_on_conflict": { "type": "boolean" },
+          "upload_attempt_id": { "type": "string" },
+          "upload_run_id": { "type": "string" },
+          "chunk_ids": { "type": "array", "items": { "type": "string" } },
+          "release_id": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        }
+      },
+      "ErrorTrackingSymbolSetBulkStartUploadResponseApi": {
+        "type": "object",
+        "properties": {
+          "id_map": {
+            "$ref": "#/components/schemas/ErrorTrackingSymbolSetBulkStartUploadResponseApiIdMap"
+          }
+        },
+        "required": ["id_map"]
+      },
+      "ErrorTrackingSymbolSetBulkStartUploadResponseApiIdMap": {
+        "type": "object"
+      },
+      "ErrorTrackingSymbolSetUploadApi": {
+        "type": "object",
+        "properties": {
+          "chunk_id": { "type": "string" },
+          "release_id": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "content_hash": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "content_length": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          }
+        },
+        "required": ["chunk_id"]
+      },
+      "ErrorTrackingTopFrameApi": {
+        "type": "object",
+        "properties": {
+          "function": { "type": "string" },
+          "source": { "type": "string" },
+          "line": { "type": "number" },
+          "column": { "type": "number" },
+          "in_app": { "type": "boolean" }
+        }
+      },
+      "ErrorTrackingVolumeBucketApi": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": ["label"]
+      },
+      "EventPropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "operator": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/PropertyOperatorApi" },
+              { "type": "null" }
+            ]
+          },
+          "type": { "type": "string", "enum": ["event"] },
+          "value": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                }
+              },
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key"]
+      },
+      "ExperimentMetricMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "total",
+          "sum",
+          "unique_session",
+          "min",
+          "max",
+          "avg",
+          "dau",
+          "unique_group",
+          "hogql"
+        ]
+      },
+      "FindGroupApi": {
+        "type": "object",
+        "properties": {
+          "group_type_index": { "type": "number" },
+          "group_key": { "type": "string" },
+          "group_properties": {
+            "$ref": "#/components/schemas/FindGroupApiGroupProperties"
+          },
+          "created_at": { "type": "string", "readOnly": true },
+          "notebook": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "group_type_index",
+          "group_key",
+          "group_properties",
+          "created_at",
+          "notebook"
+        ]
+      },
+      "FindGroupApiGroupProperties": { "type": "object" },
+      "FlagEvaluationsModeEnumApi": { "type": "number", "enum": [0, 1, 2] },
+      "FunnelMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "total",
+          "first_time_for_user",
+          "first_time_for_user_with_filters"
+        ]
+      },
+      "GroupApi": {
+        "type": "object",
+        "properties": {
+          "group_type_index": { "type": "number" },
+          "group_key": { "type": "string" },
+          "group_properties": {
+            "$ref": "#/components/schemas/GroupApiGroupProperties"
+          },
+          "created_at": { "type": "string", "readOnly": true }
+        },
+        "required": [
+          "group_type_index",
+          "group_key",
+          "group_properties",
+          "created_at"
+        ]
+      },
+      "GroupApiGroupProperties": { "type": "object" },
+      "GroupMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "unique_group",
+          "first_time_for_group",
+          "first_matching_event_for_group"
+        ]
+      },
+      "GroupTypeApi": {
+        "type": "object",
+        "properties": {
+          "group_type": { "type": "string", "readOnly": true },
+          "group_type_index": { "type": "number", "readOnly": true },
+          "name_singular": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "name_plural": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "detail_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "default_columns": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "created_at": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        },
+        "required": ["group_type", "group_type_index"]
+      },
+      "HogQLPropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "type": { "type": "string", "enum": ["hogql"] },
+          "value": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                }
+              },
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key"]
+      },
+      "IssueSummaryStatusEnumApi": {
+        "type": "string",
+        "enum": ["ready", "not_generated", "unavailable"]
+      },
+      "IssueSummaryUnavailableReasonEnumApi": {
+        "type": "string",
+        "enum": ["restricted", "disabled", "ai_not_approved", "setting_off"]
+      },
+      "IssueTagColorEnumApi": {
+        "type": "string",
+        "enum": [
+          "blue",
+          "teal",
+          "green",
+          "yellow",
+          "orange",
+          "red",
+          "pink",
+          "purple"
+        ]
+      },
+      "IssueTrendDirectionEnumApi": {
+        "type": "string",
+        "enum": ["new", "increasing", "decreasing", "stable"]
+      },
+      "Key10Api": {
+        "type": "string",
+        "enum": ["tag_name", "text", "href", "selector"]
+      },
+      "MarketingAnalyticsActionConversionGoalApi": {
+        "type": "object",
+        "properties": {
+          "conversion_goal_id": { "type": "string" },
+          "conversion_goal_name": { "type": "string" },
+          "counts_as_customer": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "counts_as_revenue": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "custom_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "id": { "type": "number" },
+          "kind": { "type": "string", "enum": ["ActionsNode"] },
+          "math": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BaseMathTypeApi" },
+              { "$ref": "#/components/schemas/FunnelMathTypeApi" },
+              { "$ref": "#/components/schemas/PropertyMathTypeApi" },
+              { "$ref": "#/components/schemas/CountPerActorMathTypeApi" },
+              { "$ref": "#/components/schemas/GroupMathTypeApi" },
+              { "$ref": "#/components/schemas/ExperimentMetricMathTypeApi" },
+              { "$ref": "#/components/schemas/CalendarHeatmapMathTypeApi" },
+              { "type": "string", "enum": ["hogql"] },
+              { "type": "null" }
+            ]
+          },
+          "math_group_type_index": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/MathGroupTypeIndexApi" },
+              { "type": "null" }
+            ]
+          },
+          "math_hogql": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "math_multiplier": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "math_property": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "math_property_revenue_currency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RevenueCurrencyPropertyConfigApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "math_property_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "name": { "type": "string" },
+          "optionalInFunnel": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "properties": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/EventPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/PersonPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/CohortPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/ElementPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/HogQLPropertyFilterApi" },
+                    {
+                      "$ref": "#/components/schemas/DataWarehousePropertyFilterApi"
+                    }
+                  ]
+                }
+              },
+              { "type": "null" }
+            ]
+          },
+          "response": {
+            "$ref": "#/components/schemas/MarketingAnalyticsActionConversionGoalApiResponse"
+          },
+          "schema_map": {
+            "$ref": "#/components/schemas/MarketingAnalyticsActionConversionGoalApiSchemaMap"
+          },
+          "use_in_recommendations": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "version": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": [
+          "conversion_goal_id",
+          "conversion_goal_name",
+          "id",
+          "kind",
+          "name",
+          "schema_map"
+        ]
+      },
+      "MarketingAnalyticsActionConversionGoalApiResponse": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "MarketingAnalyticsActionConversionGoalApiSchemaMap": {
+        "type": "object"
+      },
+      "MarketingAnalyticsCampaignFieldPreferencesApi": { "type": "object" },
+      "MarketingAnalyticsCampaignNameMappingsApi": { "type": "object" },
+      "MarketingAnalyticsConversionGoalListApi": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/MarketingAnalyticsEventConversionGoalApi"
+            },
+            {
+              "$ref": "#/components/schemas/MarketingAnalyticsActionConversionGoalApi"
+            },
+            {
+              "$ref": "#/components/schemas/MarketingAnalyticsWarehouseConversionGoalApi"
+            }
+          ]
+        }
+      },
+      "MarketingAnalyticsCustomSourceMappingsApi": { "type": "object" },
+      "MarketingAnalyticsEventConversionGoalApi": {
+        "type": "object",
+        "properties": {
+          "conversion_goal_id": { "type": "string" },
+          "conversion_goal_name": { "type": "string" },
+          "counts_as_customer": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "counts_as_revenue": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "custom_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "event": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "kind": { "type": "string", "enum": ["EventsNode"] },
+          "limit": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+          "math": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BaseMathTypeApi" },
+              { "$ref": "#/components/schemas/FunnelMathTypeApi" },
+              { "$ref": "#/components/schemas/PropertyMathTypeApi" },
+              { "$ref": "#/components/schemas/CountPerActorMathTypeApi" },
+              { "$ref": "#/components/schemas/GroupMathTypeApi" },
+              { "$ref": "#/components/schemas/ExperimentMetricMathTypeApi" },
+              { "$ref": "#/components/schemas/CalendarHeatmapMathTypeApi" },
+              { "type": "string", "enum": ["hogql"] },
+              { "type": "null" }
+            ]
+          },
+          "math_group_type_index": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/MathGroupTypeIndexApi" },
+              { "type": "null" }
+            ]
+          },
+          "math_hogql": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "math_multiplier": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "math_property": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "math_property_revenue_currency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RevenueCurrencyPropertyConfigApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "math_property_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "name": { "type": "string" },
+          "optionalInFunnel": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "orderBy": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "properties": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/EventPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/PersonPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/CohortPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/ElementPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/HogQLPropertyFilterApi" },
+                    {
+                      "$ref": "#/components/schemas/DataWarehousePropertyFilterApi"
+                    }
+                  ]
+                }
+              },
+              { "type": "null" }
+            ]
+          },
+          "response": {
+            "$ref": "#/components/schemas/MarketingAnalyticsEventConversionGoalApiResponse"
+          },
+          "schema_map": {
+            "$ref": "#/components/schemas/MarketingAnalyticsEventConversionGoalApiSchemaMap"
+          },
+          "use_in_recommendations": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "version": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": [
+          "conversion_goal_id",
+          "conversion_goal_name",
+          "kind",
+          "name",
+          "schema_map"
+        ]
+      },
+      "MarketingAnalyticsEventConversionGoalApiResponse": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "MarketingAnalyticsEventConversionGoalApiSchemaMap": { "type": "object" },
+      "MarketingAnalyticsSourceMappingApi": { "type": "object" },
+      "MarketingAnalyticsWarehouseConversionGoalApi": {
+        "type": "object",
+        "properties": {
+          "conversion_goal_id": { "type": "string" },
+          "conversion_goal_name": { "type": "string" },
+          "counts_as_customer": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "counts_as_revenue": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "custom_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "distinct_id_field": { "type": "string" },
+          "dw_source_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "id": { "type": "string" },
+          "id_field": { "type": "string" },
+          "kind": { "type": "string", "enum": ["DataWarehouseNode"] },
+          "math": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BaseMathTypeApi" },
+              { "$ref": "#/components/schemas/FunnelMathTypeApi" },
+              { "$ref": "#/components/schemas/PropertyMathTypeApi" },
+              { "$ref": "#/components/schemas/CountPerActorMathTypeApi" },
+              { "$ref": "#/components/schemas/GroupMathTypeApi" },
+              { "$ref": "#/components/schemas/ExperimentMetricMathTypeApi" },
+              { "$ref": "#/components/schemas/CalendarHeatmapMathTypeApi" },
+              { "type": "string", "enum": ["hogql"] },
+              { "type": "null" }
+            ]
+          },
+          "math_group_type_index": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/MathGroupTypeIndexApi" },
+              { "type": "null" }
+            ]
+          },
+          "math_hogql": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "math_multiplier": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "math_property": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "math_property_revenue_currency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RevenueCurrencyPropertyConfigApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "math_property_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "name": { "type": "string" },
+          "optionalInFunnel": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "properties": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/EventPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/PersonPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/CohortPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/ElementPropertyFilterApi" },
+                    { "$ref": "#/components/schemas/HogQLPropertyFilterApi" },
+                    {
+                      "$ref": "#/components/schemas/DataWarehousePropertyFilterApi"
+                    }
+                  ]
+                }
+              },
+              { "type": "null" }
+            ]
+          },
+          "response": {
+            "$ref": "#/components/schemas/MarketingAnalyticsWarehouseConversionGoalApiResponse"
+          },
+          "schema_map": {
+            "$ref": "#/components/schemas/MarketingAnalyticsWarehouseConversionGoalApiSchemaMap"
+          },
+          "table_name": { "type": "string" },
+          "timestamp_field": { "type": "string" },
+          "use_in_recommendations": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "version": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": [
+          "conversion_goal_id",
+          "conversion_goal_name",
+          "distinct_id_field",
+          "id",
+          "id_field",
+          "kind",
+          "name",
+          "schema_map",
+          "table_name",
+          "timestamp_field"
+        ]
+      },
+      "MarketingAnalyticsWarehouseConversionGoalApiResponse": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "MarketingAnalyticsWarehouseConversionGoalApiSchemaMap": {
+        "type": "object"
+      },
+      "MathGroupTypeIndexApi": { "type": "number", "enum": [0, 1, 2, 3, 4] },
+      "MinimalPersonApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "distinct_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "readOnly": true
+          },
+          "properties": {},
+          "created_at": { "type": "string", "readOnly": true },
+          "uuid": { "type": "string", "readOnly": true },
+          "last_seen_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "distinct_ids",
+          "created_at",
+          "uuid",
+          "last_seen_at"
+        ]
+      },
+      "MissingSymbolsReasonEnumApi": {
+        "type": "string",
+        "enum": [
+          "chunk_not_uploaded",
+          "no_source_map_linked",
+          "file_not_reachable",
+          "invalid_source_map",
+          "too_large_to_fetch",
+          "bundle_not_injected",
+          "mapping_not_uploaded",
+          "dsym_not_uploaded",
+          "debug_symbols_not_uploaded"
+        ]
+      },
+      "OrderDirectionEnumApi": { "type": "string", "enum": ["ASC", "DESC"] },
+      "OrganizationApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "name": { "type": "string" },
+          "slug": { "type": "string", "readOnly": true },
+          "logo_media_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "created_at": { "type": "string", "readOnly": true },
+          "updated_at": { "type": "string", "readOnly": true },
+          "membership_level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationMembershipLevelEnumApi"
+              }
+            ],
+            "readOnly": true
+          },
+          "membership_joined_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "plugins_access_level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationPluginsAccessLevelEnumApi"
+              }
+            ],
+            "readOnly": true
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationTeamBasicApi"
+            },
+            "readOnly": true
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationApiProjectsItem"
+            },
+            "readOnly": true
+          },
+          "available_product_features": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }],
+            "readOnly": true
+          },
+          "is_member_join_email_enabled": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "metadata": {
+            "allOf": [
+              { "$ref": "#/components/schemas/OrganizationApiMetadata" }
+            ],
+            "readOnly": true
+          },
+          "customer_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "enforce_2fa": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "enforce_verified_domains": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "members_can_invite": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "members_can_create_projects": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "members_can_use_personal_api_keys": { "type": "boolean" },
+          "members_can_see_org_members": { "type": "boolean" },
+          "allow_publicly_shared_resources": { "type": "boolean" },
+          "read_only_mcp_access": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "member_notice": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/OrganizationMemberNoticeApi" },
+              { "type": "null" }
+            ]
+          },
+          "member_count": { "type": "number", "readOnly": true },
+          "is_ai_data_processing_approved": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "is_ai_data_processing_locked": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "is_ai_training_opted_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "is_ai_training_locked": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "is_ai_training_cta_shown": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "has_signed_baa": { "type": "boolean", "readOnly": true },
+          "default_anonymize_ips": { "type": "boolean" },
+          "default_role_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "is_active": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "is_not_active_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "is_pending_deletion": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "uses_most_specific_access_resolution": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "ip_restrictions": { "type": "array", "items": { "type": "string" } },
+          "ip_restrictions_enabled": { "type": "boolean" },
+          "ip_restrictions_warning": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "external_project_links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationExternalProjectLinkApi"
+            },
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "created_at",
+          "updated_at",
+          "membership_level",
+          "membership_joined_at",
+          "plugins_access_level",
+          "teams",
+          "projects",
+          "available_product_features",
+          "is_member_join_email_enabled",
+          "metadata",
+          "customer_id",
+          "member_count",
+          "is_ai_data_processing_locked",
+          "is_ai_training_locked",
+          "is_ai_training_cta_shown",
+          "has_signed_baa",
+          "is_active",
+          "is_not_active_reason",
+          "is_pending_deletion",
+          "uses_most_specific_access_resolution",
+          "ip_restrictions_warning",
+          "external_project_links"
+        ]
+      },
+      "OrganizationApiMetadata": { "type": "object" },
+      "OrganizationApiProjectsItem": { "type": "object" },
+      "OrganizationExternalProjectLinkApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "url": { "type": "string", "readOnly": true }
+        },
+        "required": ["id", "name", "url"]
+      },
+      "OrganizationMemberNoticeActionApi": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string" }
+        },
+        "required": ["label", "url"]
+      },
+      "OrganizationMemberNoticeApi": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string" },
+          "action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationMemberNoticeActionApi"
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["message"]
+      },
+      "OrganizationMembershipLevelEnumApi": {
+        "type": "number",
+        "enum": [1, 8, 15]
+      },
+      "OrganizationPluginsAccessLevelEnumApi": {
+        "type": "number",
+        "enum": [0, 3, 6, 9]
+      },
+      "OrganizationTeamBasicApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "uuid": { "type": "string", "readOnly": true },
+          "organization": { "type": "string", "readOnly": true },
+          "project_id": { "type": "number", "readOnly": true },
+          "api_token": { "type": "string", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "completed_snippet_onboarding": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "has_completed_onboarding_for": { "readOnly": true },
+          "ingested_event": { "type": "boolean", "readOnly": true },
+          "is_demo": { "type": "boolean", "readOnly": true },
+          "timezone": { "type": "string", "readOnly": true },
+          "access_control": { "type": "boolean", "readOnly": true },
+          "project_group": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "uuid",
+          "organization",
+          "project_id",
+          "api_token",
+          "name",
+          "completed_snippet_onboarding",
+          "has_completed_onboarding_for",
+          "ingested_event",
+          "is_demo",
+          "timezone",
+          "access_control",
+          "project_group"
+        ]
+      },
+      "OrganizationsProjectsListTagsMatch": {
+        "type": "string",
+        "enum": ["all", "any"]
+      },
+      "PaginatedAsyncDeletionStatusListApi": {
+        "type": "object",
+        "properties": {
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "count": { "type": "number" },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AsyncDeletionStatusApi" }
+          }
+        }
+      },
+      "PaginatedErrorTrackingIssueReadListApi": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "number" },
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingIssueReadApi"
+            }
+          }
+        },
+        "required": ["count", "results"]
+      },
+      "PaginatedErrorTrackingReleaseListApi": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "number" },
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ErrorTrackingReleaseApi" }
+          }
+        },
+        "required": ["count", "results"]
+      },
+      "PaginatedOrganizationListApi": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "number" },
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/OrganizationApi" }
+          }
+        },
+        "required": ["count", "results"]
+      },
+      "PaginatedPersonListRecordListApi": {
+        "type": "object",
+        "properties": {
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "count": { "type": "number" },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PersonListRecordApi" }
+          }
+        }
+      },
+      "PaginatedProjectBackwardCompatBasicListApi": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "number" },
+          "next": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "previous": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectBackwardCompatBasicApi"
+            }
+          }
+        },
+        "required": ["count", "results"]
+      },
+      "PatchedErrorTrackingIssueWriteApi": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ErrorTrackingIssueWritableStatusEnumApi"
+          },
+          "severity": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ErrorTrackingIssueSeverityApi" },
+              { "type": "null" }
+            ]
+          },
+          "name": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "resolved_until": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ResolvedUntilEnumApi" },
+              { "type": "null" }
+            ]
+          }
+        }
+      },
+      "PatchedProjectBackwardCompatApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "organization": { "type": "string", "readOnly": true },
+          "is_ai_data_processing_approved": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "name": { "type": "string" },
+          "logo_media_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "product_description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "created_at": { "type": "string", "readOnly": true },
+          "effective_membership_level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationMembershipLevelEnumApi"
+              }
+            ],
+            "readOnly": true
+          },
+          "has_group_types": { "type": "boolean", "readOnly": true },
+          "group_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchedProjectBackwardCompatApiGroupTypesItem"
+            },
+            "readOnly": true
+          },
+          "live_events_token": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "updated_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "uuid": { "type": "string", "readOnly": true },
+          "api_token": { "type": "string", "readOnly": true },
+          "app_urls": {
+            "type": "array",
+            "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          },
+          "anonymize_ips": { "type": "boolean" },
+          "completed_snippet_onboarding": { "type": "boolean" },
+          "ingested_event": { "type": "boolean", "readOnly": true },
+          "test_account_filters": {},
+          "test_account_filters_default_checked": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "path_cleaning_filters": {},
+          "is_demo": { "type": "boolean" },
+          "timezone": { "type": "string" },
+          "data_attributes": {},
+          "person_display_name_properties": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "autocapture_opt_out": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_exceptions_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_allowed_metrics": {},
+          "autocapture_exceptions_errors_to_ignore": {},
+          "capture_console_log_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "capture_performance_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "session_recording_opt_in": { "type": "boolean" },
+          "session_recording_sample_rate": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_minimum_duration_milliseconds": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "session_recording_linked_flag": {},
+          "session_recording_network_payload_capture_config": {},
+          "session_recording_masking_config": {},
+          "session_recording_url_trigger_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_url_blocklist_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_event_trigger_config": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "session_recording_trigger_match_type_config": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_trigger_groups": {},
+          "session_recording_retention_period": {
+            "$ref": "#/components/schemas/SessionRecordingRetentionPeriodEnumApi"
+          },
+          "session_replay_config": {},
+          "survey_config": {},
+          "access_control": { "type": "boolean" },
+          "week_start_day": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/WeekStartDayEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "primary_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "home_tab_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "live_events_columns": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "recording_domains": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "person_on_events_querying_enabled": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "inject_web_apps": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "extra_settings": {},
+          "modifiers": {},
+          "default_modifiers": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PatchedProjectBackwardCompatApiDefaultModifiers"
+              }
+            ],
+            "readOnly": true
+          },
+          "has_completed_onboarding_for": {},
+          "surveys_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "heatmaps_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "product_intents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchedProjectBackwardCompatApiProductIntentsItem"
+            },
+            "readOnly": true
+          },
+          "flags_persistence_default": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "heatmaps_screenshot_secret": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "receive_org_level_activity_logs": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "business_model": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BusinessModelEnumApi" },
+              { "$ref": "#/components/schemas/BlankEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "conversations_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "conversations_settings": {
+            "$ref": "#/components/schemas/PatchedProjectBackwardCompatApiConversationsSettings"
+          },
+          "logs_settings": {},
+          "proactive_tasks_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "available_setup_task_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSetupTaskIdsEnumApi"
+            },
+            "readOnly": true
+          },
+          "is_pending_deletion": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "deletion_scheduled_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "project_id": { "type": "number", "readOnly": true },
+          "user_access_level": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "managed_viewsets": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PatchedProjectBackwardCompatApiManagedViewsets"
+              }
+            ],
+            "readOnly": true
+          },
+          "realtime_cohorts": {
+            "allOf": [
+              { "$ref": "#/components/schemas/TeamRealtimeCohortsApi" }
+            ],
+            "readOnly": true
+          },
+          "available_error_tracking_ai_features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingAIFeatureEnumApi"
+            },
+            "readOnly": true
+          },
+          "flag_evaluations_mode": {
+            "allOf": [
+              { "$ref": "#/components/schemas/FlagEvaluationsModeEnumApi" }
+            ],
+            "readOnly": true
+          },
+          "flag_calls_only_in_flag_evaluations": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "api_host": { "type": "string", "readOnly": true },
+          "revenue_analytics_config": {
+            "$ref": "#/components/schemas/TeamRevenueAnalyticsConfigApi"
+          },
+          "marketing_analytics_config": {
+            "$ref": "#/components/schemas/TeamMarketingAnalyticsConfigApi"
+          },
+          "customer_analytics_config": {
+            "$ref": "#/components/schemas/TeamCustomerAnalyticsConfigApi"
+          },
+          "workflows_config": {
+            "$ref": "#/components/schemas/TeamWorkflowsConfigApi"
+          },
+          "feature_flag_policy_config": {
+            "$ref": "#/components/schemas/TeamFeatureFlagPolicyConfigApi"
+          },
+          "base_currency": {
+            "$ref": "#/components/schemas/BaseCurrencyEnumApi"
+          },
+          "capture_dead_clicks": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "cookieless_server_hash_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CookielessServerHashModeEnumApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "human_friendly_comparison_periods": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_message": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "default_evaluation_contexts_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "require_evaluation_contexts": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "default_data_theme": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "onboarding_tasks": {},
+          "web_analytics_pre_aggregated_tables_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          }
+        }
+      },
+      "PatchedProjectBackwardCompatApiConversationsSettings": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "PatchedProjectBackwardCompatApiDefaultModifiers": { "type": "object" },
+      "PatchedProjectBackwardCompatApiGroupTypesItem": { "type": "object" },
+      "PatchedProjectBackwardCompatApiManagedViewsets": { "type": "object" },
+      "PatchedProjectBackwardCompatApiProductIntentsItem": {
+        "type": "object",
+        "properties": {
+          "product_type": { "type": "string" },
+          "created_at": { "type": "string" },
+          "onboarding_completed_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "updated_at": { "type": "string" }
+        }
+      },
+      "PersonBulkDeleteRequestApi": {
+        "type": "object",
+        "properties": {
+          "ids": { "type": "array", "items": { "type": "string" } },
+          "distinct_ids": { "type": "array", "items": { "type": "string" } },
+          "delete_events": { "type": "boolean" },
+          "delete_recordings": { "type": "boolean" },
+          "keep_person": { "type": "boolean" }
+        }
+      },
+      "PersonBulkDeleteResponseApi": {
+        "type": "object",
+        "properties": {
+          "persons_found": { "type": "number" },
+          "persons_deleted": { "type": "number" },
+          "persons_queued_for_deletion": { "type": "number" },
+          "events_queued_for_deletion": { "type": "boolean" },
+          "recordings_queued_for_deletion": { "type": "boolean" },
+          "deletion_errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonBulkDeleteResponseApiDeletionErrorsItem"
+            }
+          }
+        },
+        "required": [
+          "persons_found",
+          "persons_deleted",
+          "persons_queued_for_deletion",
+          "events_queued_for_deletion",
+          "recordings_queued_for_deletion"
+        ]
+      },
+      "PersonBulkDeleteResponseApiDeletionErrorsItem": { "type": "object" },
+      "PersonListRecordApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "distinct_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "readOnly": true
+          },
+          "properties": {},
+          "created_at": { "type": "string", "readOnly": true },
+          "uuid": { "type": "string", "readOnly": true },
+          "last_seen_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "matched_fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonSearchMatchFieldEnumApi"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "distinct_ids",
+          "created_at",
+          "uuid",
+          "last_seen_at"
+        ]
+      },
+      "PersonPropertyFilterApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "operator": { "$ref": "#/components/schemas/PropertyOperatorApi" },
+          "type": { "type": "string", "enum": ["person"] },
+          "value": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                }
+              },
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key", "operator"]
+      },
+      "PersonRecordApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "distinct_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "readOnly": true
+          },
+          "properties": {},
+          "created_at": { "type": "string", "readOnly": true },
+          "uuid": { "type": "string", "readOnly": true },
+          "last_seen_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "distinct_ids",
+          "created_at",
+          "uuid",
+          "last_seen_at"
+        ]
+      },
+      "PersonSearchMatchFieldEnumApi": {
+        "type": "string",
+        "enum": ["distinct_id", "email", "name", "id"]
+      },
+      "PersonsBulkDeleteCreateFormat": {
+        "type": "string",
+        "enum": ["csv", "json"]
+      },
+      "PersonsDeletionStatusListFormat": {
+        "type": "string",
+        "enum": ["csv", "json"]
+      },
+      "PersonsDeletionStatusListStatus": {
+        "type": "string",
+        "enum": ["all", "completed", "pending"]
+      },
+      "PersonsListFormat": { "type": "string", "enum": ["csv", "json"] },
+      "PersonsRetrieveFormat": { "type": "string", "enum": ["csv", "json"] },
+      "ProjectBackwardCompatApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "organization": { "type": "string", "readOnly": true },
+          "is_ai_data_processing_approved": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "name": { "type": "string" },
+          "logo_media_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "product_description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "created_at": { "type": "string", "readOnly": true },
+          "effective_membership_level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationMembershipLevelEnumApi"
+              }
+            ],
+            "readOnly": true
+          },
+          "has_group_types": { "type": "boolean", "readOnly": true },
+          "group_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectBackwardCompatApiGroupTypesItem"
+            },
+            "readOnly": true
+          },
+          "live_events_token": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "updated_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "uuid": { "type": "string", "readOnly": true },
+          "api_token": { "type": "string", "readOnly": true },
+          "app_urls": {
+            "type": "array",
+            "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          },
+          "anonymize_ips": { "type": "boolean" },
+          "completed_snippet_onboarding": { "type": "boolean" },
+          "ingested_event": { "type": "boolean", "readOnly": true },
+          "test_account_filters": {},
+          "test_account_filters_default_checked": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "path_cleaning_filters": {},
+          "is_demo": { "type": "boolean" },
+          "timezone": { "type": "string" },
+          "data_attributes": {},
+          "person_display_name_properties": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "autocapture_opt_out": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_exceptions_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_allowed_metrics": {},
+          "autocapture_exceptions_errors_to_ignore": {},
+          "capture_console_log_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "capture_performance_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "session_recording_opt_in": { "type": "boolean" },
+          "session_recording_sample_rate": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_minimum_duration_milliseconds": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "session_recording_linked_flag": {},
+          "session_recording_network_payload_capture_config": {},
+          "session_recording_masking_config": {},
+          "session_recording_url_trigger_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_url_blocklist_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_event_trigger_config": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "session_recording_trigger_match_type_config": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_trigger_groups": {},
+          "session_recording_retention_period": {
+            "$ref": "#/components/schemas/SessionRecordingRetentionPeriodEnumApi"
+          },
+          "session_replay_config": {},
+          "survey_config": {},
+          "access_control": { "type": "boolean" },
+          "week_start_day": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/WeekStartDayEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "primary_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "home_tab_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "live_events_columns": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "recording_domains": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "person_on_events_querying_enabled": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "inject_web_apps": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "extra_settings": {},
+          "modifiers": {},
+          "default_modifiers": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectBackwardCompatApiDefaultModifiers"
+              }
+            ],
+            "readOnly": true
+          },
+          "has_completed_onboarding_for": {},
+          "surveys_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "heatmaps_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "product_intents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectBackwardCompatApiProductIntentsItem"
+            },
+            "readOnly": true
+          },
+          "flags_persistence_default": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "heatmaps_screenshot_secret": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "receive_org_level_activity_logs": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "business_model": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BusinessModelEnumApi" },
+              { "$ref": "#/components/schemas/BlankEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "conversations_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "conversations_settings": {
+            "$ref": "#/components/schemas/ProjectBackwardCompatApiConversationsSettings"
+          },
+          "logs_settings": {},
+          "proactive_tasks_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "available_setup_task_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSetupTaskIdsEnumApi"
+            },
+            "readOnly": true
+          },
+          "is_pending_deletion": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "deletion_scheduled_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "project_id": { "type": "number", "readOnly": true },
+          "user_access_level": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "managed_viewsets": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectBackwardCompatApiManagedViewsets"
+              }
+            ],
+            "readOnly": true
+          },
+          "realtime_cohorts": {
+            "allOf": [
+              { "$ref": "#/components/schemas/TeamRealtimeCohortsApi" }
+            ],
+            "readOnly": true
+          },
+          "available_error_tracking_ai_features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorTrackingAIFeatureEnumApi"
+            },
+            "readOnly": true
+          },
+          "flag_evaluations_mode": {
+            "allOf": [
+              { "$ref": "#/components/schemas/FlagEvaluationsModeEnumApi" }
+            ],
+            "readOnly": true
+          },
+          "flag_calls_only_in_flag_evaluations": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "api_host": { "type": "string", "readOnly": true },
+          "revenue_analytics_config": {
+            "$ref": "#/components/schemas/TeamRevenueAnalyticsConfigApi"
+          },
+          "marketing_analytics_config": {
+            "$ref": "#/components/schemas/TeamMarketingAnalyticsConfigApi"
+          },
+          "customer_analytics_config": {
+            "$ref": "#/components/schemas/TeamCustomerAnalyticsConfigApi"
+          },
+          "workflows_config": {
+            "$ref": "#/components/schemas/TeamWorkflowsConfigApi"
+          },
+          "feature_flag_policy_config": {
+            "$ref": "#/components/schemas/TeamFeatureFlagPolicyConfigApi"
+          },
+          "base_currency": {
+            "$ref": "#/components/schemas/BaseCurrencyEnumApi"
+          },
+          "capture_dead_clicks": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "cookieless_server_hash_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CookielessServerHashModeEnumApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "human_friendly_comparison_periods": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_message": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "default_evaluation_contexts_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "require_evaluation_contexts": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "default_data_theme": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "onboarding_tasks": {},
+          "web_analytics_pre_aggregated_tables_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          }
+        },
+        "required": [
+          "id",
+          "organization",
+          "is_ai_data_processing_approved",
+          "created_at",
+          "effective_membership_level",
+          "has_group_types",
+          "group_types",
+          "live_events_token",
+          "updated_at",
+          "uuid",
+          "api_token",
+          "ingested_event",
+          "person_on_events_querying_enabled",
+          "default_modifiers",
+          "product_intents",
+          "heatmaps_screenshot_secret",
+          "available_setup_task_ids",
+          "is_pending_deletion",
+          "deletion_scheduled_at",
+          "project_id",
+          "user_access_level",
+          "managed_viewsets",
+          "realtime_cohorts",
+          "available_error_tracking_ai_features",
+          "flag_evaluations_mode",
+          "flag_calls_only_in_flag_evaluations",
+          "api_host"
+        ]
+      },
+      "ProjectBackwardCompatApiConversationsSettings": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "ProjectBackwardCompatApiDefaultModifiers": { "type": "object" },
+      "ProjectBackwardCompatApiGroupTypesItem": { "type": "object" },
+      "ProjectBackwardCompatApiManagedViewsets": { "type": "object" },
+      "ProjectBackwardCompatApiProductIntentsItem": {
+        "type": "object",
+        "properties": {
+          "product_type": { "type": "string" },
+          "created_at": { "type": "string" },
+          "onboarding_completed_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "updated_at": { "type": "string" }
+        }
+      },
+      "ProjectBackwardCompatBasicApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "readOnly": true },
+          "uuid": { "type": "string", "readOnly": true },
+          "organization": { "type": "string", "readOnly": true },
+          "project_id": { "type": "number", "readOnly": true },
+          "api_token": { "type": "string", "readOnly": true },
+          "name": { "type": "string", "readOnly": true },
+          "completed_snippet_onboarding": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "has_completed_onboarding_for": { "readOnly": true },
+          "ingested_event": { "type": "boolean", "readOnly": true },
+          "is_demo": { "type": "boolean", "readOnly": true },
+          "timezone": { "type": "string", "readOnly": true },
+          "access_control": { "type": "boolean", "readOnly": true },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "uuid",
+          "organization",
+          "project_id",
+          "api_token",
+          "name",
+          "completed_snippet_onboarding",
+          "has_completed_onboarding_for",
+          "ingested_event",
+          "is_demo",
+          "timezone",
+          "access_control",
+          "tags"
+        ]
+      },
+      "ProjectCreateRequestApi": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "product_description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "app_urls": {
+            "type": "array",
+            "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          },
+          "anonymize_ips": { "type": "boolean" },
+          "completed_snippet_onboarding": { "type": "boolean" },
+          "test_account_filters": {},
+          "test_account_filters_default_checked": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "path_cleaning_filters": {},
+          "is_demo": { "type": "boolean" },
+          "timezone": { "type": "string" },
+          "data_attributes": {},
+          "person_display_name_properties": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "autocapture_opt_out": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_exceptions_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "autocapture_web_vitals_allowed_metrics": {},
+          "autocapture_exceptions_errors_to_ignore": {},
+          "capture_console_log_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "capture_performance_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "session_recording_opt_in": { "type": "boolean" },
+          "session_recording_sample_rate": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_minimum_duration_milliseconds": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "session_recording_linked_flag": {},
+          "session_recording_network_payload_capture_config": {},
+          "session_recording_masking_config": {},
+          "session_recording_url_trigger_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_url_blocklist_config": {
+            "anyOf": [{ "type": "array", "items": {} }, { "type": "null" }]
+          },
+          "session_recording_event_trigger_config": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "session_recording_trigger_match_type_config": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "session_recording_trigger_groups": {},
+          "session_recording_retention_period": {
+            "$ref": "#/components/schemas/SessionRecordingRetentionPeriodEnumApi"
+          },
+          "session_replay_config": {},
+          "survey_config": {},
+          "access_control": { "type": "boolean" },
+          "week_start_day": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/WeekStartDayEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "primary_dashboard": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "live_events_columns": {
+            "anyOf": [
+              { "type": "array", "items": { "type": "string" } },
+              { "type": "null" }
+            ]
+          },
+          "recording_domains": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              { "type": "null" }
+            ]
+          },
+          "inject_web_apps": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "extra_settings": {},
+          "modifiers": {},
+          "has_completed_onboarding_for": {},
+          "surveys_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "heatmaps_opt_in": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "flags_persistence_default": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "receive_org_level_activity_logs": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "business_model": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/BusinessModelEnumApi" },
+              { "$ref": "#/components/schemas/BlankEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "conversations_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "conversations_settings": {
+            "$ref": "#/components/schemas/ProjectCreateRequestApiConversationsSettings"
+          },
+          "logs_settings": {},
+          "proactive_tasks_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "revenue_analytics_config": {
+            "$ref": "#/components/schemas/TeamRevenueAnalyticsConfigApi"
+          },
+          "marketing_analytics_config": {
+            "$ref": "#/components/schemas/TeamMarketingAnalyticsConfigApi"
+          },
+          "customer_analytics_config": {
+            "$ref": "#/components/schemas/TeamCustomerAnalyticsConfigApi"
+          },
+          "workflows_config": {
+            "$ref": "#/components/schemas/TeamWorkflowsConfigApi"
+          },
+          "feature_flag_policy_config": {
+            "$ref": "#/components/schemas/TeamFeatureFlagPolicyConfigApi"
+          },
+          "base_currency": {
+            "$ref": "#/components/schemas/BaseCurrencyEnumApi"
+          },
+          "capture_dead_clicks": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "cookieless_server_hash_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CookielessServerHashModeEnumApi"
+              },
+              { "type": "null" }
+            ]
+          },
+          "human_friendly_comparison_periods": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "feature_flag_confirmation_message": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }]
+          },
+          "default_evaluation_contexts_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "require_evaluation_contexts": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          },
+          "default_data_theme": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "onboarding_tasks": {},
+          "web_analytics_pre_aggregated_tables_enabled": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+          }
+        }
+      },
+      "ProjectCreateRequestApiConversationsSettings": {
+        "anyOf": [{ "type": "object" }, { "type": "null" }]
+      },
+      "PropertyApi": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/PropertyGroupOperatorEnumApi"
+          },
+          "values": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PropertyItemApi" }
+          }
+        },
+        "required": ["values"]
+      },
+      "PropertyGroupOperatorEnumApi": {
+        "type": "string",
+        "enum": ["AND", "OR"]
+      },
+      "PropertyItemApi": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "value": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [{ "type": "string" }, { "type": "number" }]
+                }
+              }
+            ]
+          },
+          "operator": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/PropertyItemOperatorEnumApi" },
+              { "$ref": "#/components/schemas/BlankEnumApi" },
+              { "type": "null" }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "event",
+              "event_metadata",
+              "feature",
+              "person",
+              "person_metadata",
+              "cohort",
+              "element",
+              "static-cohort",
+              "dynamic-cohort",
+              "precalculated-cohort",
+              "group",
+              "recording",
+              "log_entry",
+              "behavioral",
+              "session",
+              "hogql",
+              "data_warehouse",
+              "data_warehouse_person_property",
+              "error_tracking_issue",
+              "log",
+              "log_attribute",
+              "log_resource_attribute",
+              "metric_attribute",
+              "span",
+              "span_attribute",
+              "span_resource_attribute",
+              "revenue_analytics",
+              "account_custom_property",
+              "flag",
+              "workflow_variable",
+              ""
+            ]
+          }
+        },
+        "required": ["key", "value"]
+      },
+      "PropertyItemOperatorEnumApi": {
+        "type": "string",
+        "enum": [
+          "exact",
+          "is_not",
+          "icontains",
+          "not_icontains",
+          "starts_with",
+          "not_starts_with",
+          "ends_with",
+          "not_ends_with",
+          "regex",
+          "not_regex",
+          "gt",
+          "lt",
+          "gte",
+          "lte",
+          "is_set",
+          "is_not_set",
+          "is_date_exact",
+          "is_date_after",
+          "is_date_before",
+          "in",
+          "not_in"
+        ]
+      },
+      "PropertyMathTypeApi": {
+        "type": "string",
+        "enum": [
+          "avg",
+          "sum",
+          "min",
+          "max",
+          "median",
+          "p75",
+          "p90",
+          "p95",
+          "p99"
+        ]
+      },
+      "PropertyOperatorApi": {
+        "type": "string",
+        "enum": [
+          "exact",
+          "is_not",
+          "icontains",
+          "not_icontains",
+          "starts_with",
+          "not_starts_with",
+          "ends_with",
+          "not_ends_with",
+          "regex",
+          "not_regex",
+          "gt",
+          "gte",
+          "lt",
+          "lte",
+          "is_set",
+          "is_not_set",
+          "is_date_exact",
+          "is_date_before",
+          "is_date_after",
+          "between",
+          "not_between",
+          "min",
+          "max",
+          "in",
+          "not_in",
+          "is_cleaned_path_exact",
+          "is_cleaned_path_not_exact",
+          "flag_evaluates_to",
+          "semver_eq",
+          "semver_neq",
+          "semver_gt",
+          "semver_gte",
+          "semver_lt",
+          "semver_lte",
+          "semver_tilde",
+          "semver_caret",
+          "semver_wildcard",
+          "icontains_multi",
+          "not_icontains_multi"
+        ]
+      },
+      "RealtimeCohortsAccessEnumApi": {
+        "type": "string",
+        "enum": ["off", "serving"]
+      },
+      "ResolvedUntilEnumApi": {
+        "type": "string",
+        "enum": ["next_occurrence", "new_release"]
+      },
+      "RevenueCurrencyPropertyConfigApi": {
+        "type": "object",
+        "properties": {
+          "property": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "static": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/CurrencyCodeApi" },
+              { "type": "null" }
+            ]
+          }
+        }
+      },
+      "SessionRecordingApi": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "distinct_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "viewed": { "type": "boolean", "readOnly": true },
+          "viewers": {
+            "type": "array",
+            "items": { "type": "string" },
+            "readOnly": true
+          },
+          "recording_duration": { "type": "number", "readOnly": true },
+          "active_seconds": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "inactive_seconds": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "start_time": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "end_time": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "click_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "keypress_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "mouse_activity_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "console_log_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "console_warn_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "console_error_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "start_url": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "person": { "$ref": "#/components/schemas/MinimalPersonApi" },
+          "retention_period_days": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "expiry_time": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "recording_ttl": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "snapshot_source": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "snapshot_library": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "ongoing": { "type": "boolean", "readOnly": true },
+          "activity_score": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "external_references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecordingApiExternalReferencesItem"
+            },
+            "readOnly": true
+          },
+          "matches_filters": { "type": "boolean", "readOnly": true },
+          "total_size": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          },
+          "event_count": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "distinct_id",
+          "viewed",
+          "viewers",
+          "recording_duration",
+          "active_seconds",
+          "inactive_seconds",
+          "start_time",
+          "end_time",
+          "click_count",
+          "keypress_count",
+          "mouse_activity_count",
+          "console_log_count",
+          "console_warn_count",
+          "console_error_count",
+          "start_url",
+          "retention_period_days",
+          "expiry_time",
+          "recording_ttl",
+          "snapshot_source",
+          "snapshot_library",
+          "ongoing",
+          "activity_score",
+          "external_references",
+          "matches_filters",
+          "total_size",
+          "event_count"
+        ]
+      },
+      "SessionRecordingApiExternalReferencesItem": { "type": "object" },
+      "SessionRecordingListResponseApi": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/SessionRecordingApi" }
+          },
+          "has_next": { "type": "boolean" },
+          "version": { "type": "number" },
+          "next_cursor": { "type": "string" }
+        },
+        "required": ["results", "has_next", "version"]
+      },
+      "SessionRecordingRetentionPeriodEnumApi": {
+        "type": "string",
+        "enum": ["30d", "90d", "6m", "1y", "5y"]
+      },
+      "SymbolsPlatformEnumApi": {
+        "type": "string",
+        "enum": ["javascript", "java", "native"]
+      },
+      "TeamCustomerAnalyticsConfigApi": {
+        "type": "object",
+        "properties": {
+          "activity_event": {},
+          "signup_pageview_event": {},
+          "signup_event": {},
+          "subscription_event": {},
+          "payment_event": {},
+          "account_group_type_index": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "default_pinned_properties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamCustomerAnalyticsPinnedAccountPropertyApi"
+            }
+          },
+          "role_default_pinned_properties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamCustomerAnalyticsRoleDefaultPinnedPropertiesApi"
+            }
+          }
+        }
+      },
+      "TeamCustomerAnalyticsPinnedAccountPropertyApi": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AccountPropertyPinKindEnumApi"
+          },
+          "id": { "type": "string" }
+        },
+        "required": ["kind", "id"]
+      },
+      "TeamCustomerAnalyticsRoleDefaultPinnedPropertiesApi": {
+        "type": "object",
+        "properties": {
+          "role_id": { "type": "string" },
+          "pinned_properties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamCustomerAnalyticsPinnedAccountPropertyApi"
+            }
+          }
+        },
+        "required": ["role_id", "pinned_properties"]
+      },
+      "TeamFeatureFlagPolicyConfigApi": {
+        "type": "object",
+        "properties": {
+          "require_tags": { "type": "boolean" },
+          "blocked_hosts": { "type": "array", "items": { "type": "string" } },
+          "blocked_ips": { "type": "array", "items": { "type": "string" } },
+          "allowed_hosts": { "type": "array", "items": { "type": "string" } },
+          "allowed_ips": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "TeamMarketingAnalyticsConfigApi": {
+        "type": "object",
+        "properties": {
+          "sources_map": {
+            "$ref": "#/components/schemas/MarketingAnalyticsSourceMappingApi"
+          },
+          "conversion_goals": {
+            "$ref": "#/components/schemas/MarketingAnalyticsConversionGoalListApi"
+          },
+          "attribution_window_days": { "type": "number" },
+          "attribution_mode": {
+            "$ref": "#/components/schemas/AttributionModeEnumApi"
+          },
+          "filter_test_accounts": { "type": "boolean" },
+          "campaign_name_mappings": {
+            "$ref": "#/components/schemas/MarketingAnalyticsCampaignNameMappingsApi"
+          },
+          "custom_source_mappings": {
+            "$ref": "#/components/schemas/MarketingAnalyticsCustomSourceMappingsApi"
+          },
+          "campaign_field_preferences": {
+            "$ref": "#/components/schemas/MarketingAnalyticsCampaignFieldPreferencesApi"
+          }
+        }
+      },
+      "TeamRealtimeCohortsApi": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/RealtimeCohortsAccessEnumApi"
+          },
+          "cohorts_used": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "max_cohorts": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": ["access", "cohorts_used", "max_cohorts"]
+      },
+      "TeamRevenueAnalyticsConfigApi": {
+        "type": "object",
+        "properties": {
+          "base_currency": {
+            "$ref": "#/components/schemas/BaseCurrencyEnumApi"
+          },
+          "events": {},
+          "filter_test_accounts": { "type": "boolean" }
+        }
+      },
+      "TeamWorkflowsConfigApi": {
+        "type": "object",
+        "properties": {
+          "capture_workflows_engagement_events": { "type": "boolean" },
+          "email_tracking_consent_mode": {
+            "$ref": "#/components/schemas/EmailTrackingConsentModeEnumApi"
+          },
+          "email_utm_tags_enabled": { "type": "boolean" },
+          "email_utm_params": {
+            "$ref": "#/components/schemas/EmailUtmParamsApi"
+          },
+          "email_workflow_run_link_tag_enabled": { "type": "boolean" },
+          "workflow_task_rate_limit_per_day": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "workflow_task_team_rate_limit_per_day": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "replay_vision_scan_rate_limit_per_day": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "replay_vision_scan_team_rate_limit_per_day": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "default_email_integration_id": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "marketing_frequency_cap_max_messages": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "marketing_frequency_cap_window_days": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          },
+          "marketing_frequency_cap_hold_hours": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }]
+          }
+        }
+      },
+      "WeekStartDayEnumApi": { "type": "number", "enum": [0, 1] }
+    }
+  }
+}

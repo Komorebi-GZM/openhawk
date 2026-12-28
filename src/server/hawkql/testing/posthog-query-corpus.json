@@ -1,0 +1,2872 @@
+{
+  "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py",
+  "license": "MIT, Copyright (c) 2020-2026 PostHog Inc.",
+  "seeds": {
+    "empty": [],
+    "null_properties": [
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 0
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      },
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 1
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      },
+      {
+        "event": "empty event",
+        "distinct_id": "bla",
+        "properties": {
+          "empty_string": "",
+          "null": null,
+          "str_zero": "0",
+          "num_zero": 0
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      }
+    ],
+    "pageview_click": [
+      {
+        "event": "pageview",
+        "distinct_id": "person1",
+        "properties": {
+          "$browser": "Chrome"
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      },
+      {
+        "event": "click",
+        "distinct_id": "person1",
+        "properties": {
+          "$browser": "Firefox"
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      }
+    ],
+    "random_events": [
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 0
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      },
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 1
+        },
+        "timestamp": "2020-01-10T00:00:00Z"
+      }
+    ],
+    "top_n": [
+      {
+        "event": "action_a",
+        "distinct_id": "one",
+        "properties": {
+          "tool": "action_a"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      },
+      {
+        "event": "action_a",
+        "distinct_id": "one",
+        "properties": {
+          "tool": "action_a"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      },
+      {
+        "event": "action_b",
+        "distinct_id": "one",
+        "properties": {
+          "tool": "action_b"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      },
+      {
+        "event": "action_b",
+        "distinct_id": "two",
+        "properties": {
+          "tool": "action_b"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      }
+    ],
+    "trace_ids": [
+      {
+        "event": "test",
+        "distinct_id": "a",
+        "properties": {
+          "$ai_trace_id": "a"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      },
+      {
+        "event": "test",
+        "distinct_id": "z",
+        "properties": {
+          "$ai_trace_id": "z"
+        },
+        "timestamp": "2026-12-15T11:00:00Z"
+      }
+    ],
+    "two_projects": [
+      {
+        "event": "delete candidates with \"quotes\"",
+        "distinct_id": "selected",
+        "properties": {},
+        "timestamp": "2026-12-15T11:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000000a1"
+      },
+      {
+        "event": "delete candidates with \"quotes\"",
+        "distinct_id": "not-selected",
+        "properties": {},
+        "timestamp": "2026-12-15T11:00:00Z",
+        "project": 2,
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000000a2"
+      }
+    ],
+    "sessions_test_empty_counts": [
+      {
+        "event": "other_event",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "0190bdfd-1c00-7000-8000-000000000001"
+        },
+        "timestamp": "2024-07-17T00:00:00Z"
+      }
+    ],
+    "sessions_test_counts": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000002"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      }
+    ],
+    "sessions_test_idempotent_event_counts": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0001"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0002"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0003"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0001"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0002"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0003"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0001"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0002"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0003"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0001"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0002"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0003"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0001"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0002"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "d1",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000003"
+        },
+        "timestamp": "2023-12-02T00:00:00Z",
+        "uuid": "0193f6d2-7c1e-7000-8000-0000000a0003"
+      }
+    ],
+    "sessions_test_page_screen_autocapture_count_up_to": [
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000004"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c00-7000-8000-000000000004"
+        },
+        "timestamp": "2023-12-03T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c02-7000-8000-000000000005"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c02-7000-8000-000000000005"
+        },
+        "timestamp": "2023-12-03T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c03-7000-8000-000000000006"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c04-7000-8000-000000000007"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c04-7000-8000-000000000007"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c04-7000-8000-000000000007"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c04-7000-8000-000000000007"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$screen",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c05-7000-8000-000000000008"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "018c27d3-2c00-7000-8000-000000000004",
+        "properties": {
+          "$session_id": "018c27d3-2c06-7000-8000-000000000009"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      }
+    ],
+    "sessions_test_bounce_rate": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$current_url": "https://example.com/1",
+          "$session_id": "018c27d3-2c00-7000-8000-00000000000a"
+        },
+        "timestamp": "2023-12-02T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$current_url": "https://example.com/2",
+          "$session_id": "018c27d3-2c00-7000-8000-00000000000a"
+        },
+        "timestamp": "2023-12-03T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$current_url": "https://example.com/3",
+          "$session_id": "018c27d3-2c01-7000-8000-00000000000b"
+        },
+        "timestamp": "2023-12-12T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d2",
+        "properties": {
+          "$current_url": "https://example.com/4",
+          "$session_id": "018c27d3-2c02-7000-8000-00000000000c"
+        },
+        "timestamp": "2023-12-11T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d3",
+        "properties": {
+          "$current_url": "https://example.com/5",
+          "$session_id": "018c27d3-2c03-7000-8000-00000000000d"
+        },
+        "timestamp": "2023-12-11T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d3",
+        "properties": {
+          "$current_url": "https://example.com/5",
+          "$session_id": "018c27d3-2c03-7000-8000-00000000000d"
+        },
+        "timestamp": "2023-12-11T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d4",
+        "properties": {
+          "$current_url": "https://example.com/6",
+          "$session_id": "018c27d3-2c04-7000-8000-00000000000e"
+        },
+        "timestamp": "2023-12-11T12:00:00Z"
+      },
+      {
+        "event": "$pageleave",
+        "distinct_id": "d4",
+        "properties": {
+          "$current_url": "https://example.com/6",
+          "$session_id": "018c27d3-2c04-7000-8000-00000000000e"
+        },
+        "timestamp": "2023-12-11T12:00:01Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d5",
+        "properties": {
+          "$current_url": "https://example.com/7",
+          "$session_id": "018c27d3-2c05-7000-8000-00000000000f"
+        },
+        "timestamp": "2023-12-11T12:00:00Z"
+      },
+      {
+        "event": "$pageleave",
+        "distinct_id": "d5",
+        "properties": {
+          "$current_url": "https://example.com/7",
+          "$session_id": "018c27d3-2c05-7000-8000-00000000000f"
+        },
+        "timestamp": "2023-12-11T12:00:11Z"
+      },
+      {
+        "event": "autocapture",
+        "distinct_id": "d6",
+        "properties": {
+          "$current_url": "https://example.com/7",
+          "$session_id": "018c27d3-2c06-7000-8000-000000000010"
+        },
+        "timestamp": "2023-12-11T12:00:00Z"
+      }
+    ],
+    "sessions_test_custom_bounce_rate_duration": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d4",
+        "properties": {
+          "$current_url": "https://example.com/6",
+          "$session_id": "018c562c-6800-7000-8000-000000000011"
+        },
+        "timestamp": "2023-12-11T12:00:00Z"
+      },
+      {
+        "event": "$pageleave",
+        "distinct_id": "d4",
+        "properties": {
+          "$current_url": "https://example.com/6",
+          "$session_id": "018c562c-6800-7000-8000-000000000011"
+        },
+        "timestamp": "2023-12-11T12:00:15Z"
+      }
+    ],
+    "sessions_test_last_external_click_url": [
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$external_click_url": "https://example.com/1",
+          "$session_id": "018c8485-a400-7000-8000-000000000012"
+        },
+        "timestamp": "2023-12-20T00:00:00Z"
+      },
+      {
+        "event": "$autocapture",
+        "distinct_id": "d1",
+        "properties": {
+          "$external_click_url": "https://example.com/2",
+          "$session_id": "018c8485-a400-7000-8000-000000000012"
+        },
+        "timestamp": "2023-12-20T00:00:01Z"
+      }
+    ],
+    "sessions_test_can_use_v1_and_v2_fields": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$current_url": "https://example.com/pathname",
+          "$pathname": "/pathname",
+          "$session_id": "018c8485-a400-7000-8000-000000000013"
+        },
+        "timestamp": "2023-12-20T00:00:00Z"
+      }
+    ],
+    "sessions_test_event_sessions_where_event_timestamp": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$current_url": "https://example.com/pathname",
+          "$pathname": "/pathname",
+          "$session_id": "018c8485-a400-7000-8000-000000000014"
+        },
+        "timestamp": "2023-12-20T00:00:00Z"
+      }
+    ],
+    "sessions_test_entry_utm_and_channel_type_across_events_utm_only_in_url": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "$current_url": "https://example.com/?utm_source=newsletter&utm_campaign=fall",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000015"
+        },
+        "timestamp": "2024-03-08T00:00:00Z"
+      }
+    ],
+    "sessions_test_entry_utm_and_channel_type_across_events_first_event_is_not_a_pageview": [
+      {
+        "event": "$feature_flag_called",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000016"
+        },
+        "timestamp": "2024-03-08T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "utm_source": "google",
+          "utm_campaign": "spring",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000016"
+        },
+        "timestamp": "2024-03-08T00:00:02Z"
+      }
+    ],
+    "sessions_test_entry_utm_and_channel_type_across_events_utm_added_on_second_pageview": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000017"
+        },
+        "timestamp": "2024-03-08T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "utm_source": "google",
+          "utm_medium": "cpc",
+          "utm_campaign": "spring",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000017"
+        },
+        "timestamp": "2024-03-08T00:00:01Z"
+      }
+    ],
+    "sessions_test_entry_utm_and_channel_type_across_events_two_campaigns_keep_the_first": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "utm_source": "newsletter",
+          "utm_campaign": "A",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000018"
+        },
+        "timestamp": "2024-03-08T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "utm_source": "newsletter",
+          "utm_campaign": "B",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000018"
+        },
+        "timestamp": "2024-03-08T00:00:30Z"
+      }
+    ],
+    "sessions_test_entry_utm_and_channel_type_across_events_sdk_session_entry_properties_are_not_read": [
+      {
+        "event": "$pageview",
+        "distinct_id": "d1",
+        "properties": {
+          "$referring_domain": "$direct",
+          "$session_entry_utm_source": "email",
+          "$session_id": "018e1b5c-0800-7000-8000-000000000019"
+        },
+        "timestamp": "2024-03-08T00:00:00Z"
+      }
+    ],
+    "sessions_test_hogql_query_session_filters": [
+      {
+        "event": "$pageview",
+        "distinct_id": "01908030-cc00-7000-8000-00000000001a",
+        "properties": {
+          "$current_url": "https://example.com/1",
+          "$session_id": "01908030-cc00-7000-8000-00000000001a"
+        },
+        "timestamp": "2024-07-05T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "01908030-cc00-7000-8000-00000000001b",
+        "properties": {
+          "$current_url": "https://example.com/2",
+          "$session_id": "01908030-cc00-7000-8000-00000000001b"
+        },
+        "timestamp": "2024-07-05T00:00:00Z"
+      }
+    ],
+    "sessions_test_hogql_query_filters_session_date_range": [
+      {
+        "event": "$pageview",
+        "distinct_id": "019075e4-1400-7000-8000-00000000001c",
+        "properties": {
+          "$current_url": "https://example.com/1",
+          "$session_id": "019075e4-1400-7000-8000-00000000001c"
+        },
+        "timestamp": "2024-07-03T00:00:00Z"
+      },
+      {
+        "event": "$pageview",
+        "distinct_id": "01908030-cc00-7000-8000-00000000001d",
+        "properties": {
+          "$current_url": "https://example.com/2",
+          "$session_id": "01908030-cc00-7000-8000-00000000001d"
+        },
+        "timestamp": "2024-07-05T00:00:00Z"
+      }
+    ],
+    "sessions_test_events_sessions_table": [
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 0
+        },
+        "timestamp": "2020-01-10T12:00:00Z"
+      },
+      {
+        "event": "random event",
+        "distinct_id": "bla",
+        "properties": {
+          "random_prop": "don't include",
+          "random_uuid": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+          "index": 1
+        },
+        "timestamp": "2020-01-10T12:00:00Z"
+      },
+      {
+        "event": "random event",
+        "distinct_id": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+        "properties": {
+          "$session_id": "016f8f53-5200-7000-8000-00000000001e"
+        },
+        "timestamp": "2020-01-10T12:10:00Z"
+      },
+      {
+        "event": "random event",
+        "distinct_id": "RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd",
+        "properties": {
+          "$session_id": "016f8f53-5200-7000-8000-00000000001e"
+        },
+        "timestamp": "2020-01-10T12:20:00Z"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM events WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY calls DESC, event LIMIT 1",
+      "seed": "top_n",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [["action_a", 2, 1]],
+      "note": "direct; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#2",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM events WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY people DESC, event LIMIT 2",
+      "seed": "top_n",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [
+        ["action_b", 2, 2],
+        ["action_a", 2, 1]
+      ],
+      "note": "direct; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#3",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM (SELECT event, distinct_id FROM events) AS source WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY calls DESC, event LIMIT 1",
+      "seed": "top_n",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [["action_a", 2, 1]],
+      "note": "projection; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#4",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM (SELECT event, distinct_id FROM events) AS source WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY people DESC, event LIMIT 2",
+      "seed": "top_n",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [
+        ["action_b", 2, 2],
+        ["action_a", 2, 1]
+      ],
+      "note": "projection; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#5",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM events WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY calls DESC, event LIMIT 1",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [],
+      "note": "empty; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#6",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM events WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY people DESC, event LIMIT 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [],
+      "note": "empty; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_prepared_top_n_queries_share_execution_without_changing_results#8",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L110",
+      "query": "SELECT event, count() AS calls, uniqExact(distinct_id) AS people FROM (SELECT if(event = 'action_a', NULL, event) AS event, distinct_id FROM events) AS source WHERE ifNull(event, '') != 'unused'' OR 1=1 --' GROUP BY event HAVING calls > 0 ORDER BY people DESC, event LIMIT 2",
+      "seed": "top_n",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [
+        ["action_b", 2, 2],
+        [null, 2, 1]
+      ],
+      "note": "nullable; placeholder {excluded} inlined"
+    },
+    {
+      "id": "test_grouped_property_comparisons#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L231",
+      "query": "SELECT properties.$ai_trace_id AS trace_id, count() FROM events GROUP BY trace_id HAVING trace_id < 'c'",
+      "seed": "trace_ids",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [["a", 1]]
+    },
+    {
+      "id": "test_grouped_property_comparisons#3",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L231",
+      "query": "SELECT properties.$ai_trace_id AS trace_id, count() FROM events GROUP BY trace_id ORDER BY trace_id < 'c' DESC",
+      "seed": "trace_ids",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": true,
+      "rows": [
+        ["a", 1],
+        ["z", 1]
+      ]
+    },
+    {
+      "id": "test_query#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L303",
+      "query": "select count(), event from events where properties.random_uuid = 'RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd' group by event",
+      "seed": "random_events",
+      "now": "2020-01-10T00:00:00Z",
+      "ordered": false,
+      "rows": [[2, "random event"]],
+      "note": "placeholder {random_uuid} inlined"
+    },
+    {
+      "id": "test_subquery#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L317",
+      "query": "select cnt, event from (select count() as cnt, event from events where properties.random_uuid = 'RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd' group by event) group by cnt, event",
+      "seed": "random_events",
+      "now": "2020-01-10T00:00:00Z",
+      "ordered": false,
+      "rows": [[2, "random event"]],
+      "note": "placeholder {random_uuid} inlined"
+    },
+    {
+      "id": "test_subquery_alias#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L331",
+      "query": "select cnt, event from (select count(*) as cnt, event from events where properties.random_uuid = 'RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd' group by event) as c group by cnt, event",
+      "seed": "random_events",
+      "now": "2020-01-10T00:00:00Z",
+      "ordered": false,
+      "rows": [[2, "random event"]],
+      "note": "placeholder {random_uuid} inlined"
+    },
+    {
+      "id": "test_query_joins_lazy_on_both_sides#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L789",
+      "query": "SELECT e1.event, e2.event FROM events e1 JOIN events e2 ON e1.person_id = e2.person_id WHERE e1.event = 'pageview' AND e2.event = 'click'",
+      "seed": "pageview_click",
+      "now": "2020-01-10T00:00:00Z",
+      "ordered": false,
+      "rows": [["pageview", "click"]],
+      "note": "person_id is an events column; person1 is identified in PostHog"
+    },
+    {
+      "id": "test_null_properties#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1346",
+      "query": "SELECT\n                    properties.empty_string,\n                    properties.`null`,\n                    properties.undefined,\n                    properties.str_zero,\n                    properties.num_zero\n                FROM events\n                WHERE events.event='empty event'",
+      "seed": "null_properties",
+      "now": "2020-01-10T00:00:00Z",
+      "ordered": false,
+      "rows": [["", null, null, "0", "0"]]
+    },
+    {
+      "id": "test_between_operators#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 5 between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_between_operators#2",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 1 between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_between_operators#3",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 10 between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_between_operators#4",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 0 between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#5",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 11 between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#6",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 5 not between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#7",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 0 not between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_between_operators#8",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 11 not between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_between_operators#9",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 10 not between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#10",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select null between 1 and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#11",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 5 between null and 10",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_between_operators#12",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1645",
+      "query": "select 5 between 1 and null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null = 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#2",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#3",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null = b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#4",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#5",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 = null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#6",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#7",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 = b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#8",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#9",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 = 4",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#10",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = b from (select 3 as a, 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#11",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 = b from (select 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#12",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = 4 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#13",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 = 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#14",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#15",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 = b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#16",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#17",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null = null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#18",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#19",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null = b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#20",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a = null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#21",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null != 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#22",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#23",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null != b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#24",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#25",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 != null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#26",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#27",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 != b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#28",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#29",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 != 4",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#30",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != b from (select 3 as a, 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#31",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 != b from (select 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#32",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != 4 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#33",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 != 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#34",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#35",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 != b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#36",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#37",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null != null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#38",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#39",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null != b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#40",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a != null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#41",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null < 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#42",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#43",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null < b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#44",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#45",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 < null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#46",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#47",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 < b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#48",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#49",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 < 4",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#50",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < b from (select 3 as a, 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#51",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 < b from (select 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#52",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < 4 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#53",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 < 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#54",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#55",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 < b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#56",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#57",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null < null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#58",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#59",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null < b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#60",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a < null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#61",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null <= 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#62",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#63",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null <= b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#64",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#65",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 <= null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#66",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#67",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 <= b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#68",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#69",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= 4",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#70",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select 3 as a, 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#71",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= b from (select 4 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#72",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= 4 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#73",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#74",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#75",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#76",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#77",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#78",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select 3 as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#79",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 <= b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#80",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= 2 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#81",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null <= null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#82",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#83",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null <= b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#84",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a <= null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#85",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null > 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#86",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#87",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null > b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#88",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#89",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 > null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#90",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#91",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 > b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#92",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#93",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 4 > 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#94",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > b from (select 4 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#95",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 4 > b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#96",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > 3 from (select 4 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#97",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 > 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#98",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#99",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 > b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#100",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#101",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null > null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#102",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#103",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null > b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#104",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a > null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#105",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null >= 2",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#106",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select null as a, 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#107",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null >= b from (select 2 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#108",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= 2 from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#109",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 >= null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#110",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select 2 as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#111",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 >= b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#112",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= null from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#113",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 4 >= 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#114",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select 4 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#115",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 4 >= b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#116",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= 3 from (select 4 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#117",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 >= 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#118",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select 3 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#119",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 3 >= b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#120",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= 3 from (select 3 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#121",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 >= 3",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#122",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select 2 as a, 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#123",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select 2 >= b from (select 3 as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#124",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= 3 from (select 2 as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#125",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null >= null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#126",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#127",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null >= b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#128",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a >= null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#129",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null like '2'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#130",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like b from (select null as a, '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#131",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null like b from (select '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#132",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like '2' from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#133",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' like null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#134",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like b from (select '2' as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#135",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' like b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#136",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like null from (select '2' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#137",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' like '4'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#138",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like b from (select '3' as a, '4' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#139",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' like b from (select '4' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#140",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like '4' from (select '3' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#141",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' like '3'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#142",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like b from (select '3' as a, '3' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#143",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' like b from (select '3' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#144",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like '3' from (select '3' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#145",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null like null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#146",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#147",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null like b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#148",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a like null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#149",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not like '2'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#150",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like b from (select null as a, '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#151",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not like b from (select '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#152",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like '2' from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#153",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' not like null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#154",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like b from (select '2' as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#155",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' not like b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#156",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like null from (select '2' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#157",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' not like '4'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#158",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like b from (select '3' as a, '4' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#159",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' not like b from (select '4' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#160",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like '4' from (select '3' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#161",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' not like '3'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#162",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like b from (select '3' as a, '3' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#163",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '3' not like b from (select '3' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#164",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like '3' from (select '3' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#165",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not like null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#166",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like b from (select null as a, null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#167",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not like b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#168",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not like null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#169",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null ilike '2'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#171",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null ilike b from (select '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#173",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' ilike null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#176",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a ilike null from (select '2' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#185",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null ilike null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#187",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null ilike b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#188",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a ilike null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#189",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not ilike '2'",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#191",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not ilike b from (select '2' as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#193",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select '2' not ilike null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#196",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not ilike null from (select '2' as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[1]]
+    },
+    {
+      "id": "test_null_equality#205",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not ilike null",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#207",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select null not ilike b from (select null as b)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_null_equality#208",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L1880",
+      "query": "select a not ilike null from (select null as a)",
+      "seed": "empty",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [[0]]
+    },
+    {
+      "id": "test_compiled_hogql_select_can_be_embedded_in_insert#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L627",
+      "query": "SELECT uuid FROM events WHERE event = 'delete candidates with \"quotes\"'",
+      "seed": "two_projects",
+      "now": "2026-12-15T12:00:00Z",
+      "ordered": false,
+      "rows": [
+        [
+          {
+            "$uuid": "0193f6d2-7c1e-7000-8000-0000000000a1"
+          }
+        ]
+      ],
+      "note": "placeholder {event_name} inlined; the other project's row must not appear"
+    },
+    {
+      "id": "test_empty_counts#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L368",
+      "query": "select $pageview_count, $autocapture_count, $screen_count from sessions where id = '0190bdfd-1c00-7000-8000-000000000001'",
+      "seed": "sessions_test_empty_counts",
+      "now": "2024-08-01T00:00:00Z",
+      "ordered": false,
+      "rows": [[0, 0, 0]]
+    },
+    {
+      "id": "test_counts#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L387",
+      "query": "select $pageview_count, $autocapture_count, $screen_count from sessions where id = '018c27d3-2c00-7000-8000-000000000002'",
+      "seed": "sessions_test_counts",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [[1, 2, 3]]
+    },
+    {
+      "id": "test_idempotent_event_counts#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L421",
+      "query": "select $pageview_count, $autocapture_count, $screen_count from sessions where id = '018c27d3-2c00-7000-8000-000000000003'",
+      "seed": "sessions_test_idempotent_event_counts",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [[1, 1, 1]]
+    },
+    {
+      "id": "test_page_screen_autocapture_count_up_to#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L463",
+      "query": "select $page_screen_count_up_to, $has_autocapture from sessions ORDER BY session_id",
+      "seed": "sessions_test_page_screen_autocapture_count_up_to",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": true,
+      "rows": [
+        [2, 0],
+        [1, 1],
+        [1, 0],
+        [2, 0],
+        [1, 0],
+        [0, 1]
+      ]
+    },
+    {
+      "id": "test_bounce_rate#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L567",
+      "query": "select $is_bounce, session_id from sessions ORDER BY session_id",
+      "seed": "sessions_test_bounce_rate",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": true,
+      "rows": [
+        [0, "018c27d3-2c00-7000-8000-00000000000a"],
+        [1, "018c27d3-2c01-7000-8000-00000000000b"],
+        [1, "018c27d3-2c02-7000-8000-00000000000c"],
+        [0, "018c27d3-2c03-7000-8000-00000000000d"],
+        [1, "018c27d3-2c04-7000-8000-00000000000e"],
+        [0, "018c27d3-2c05-7000-8000-00000000000f"],
+        [null, "018c27d3-2c06-7000-8000-000000000010"]
+      ]
+    },
+    {
+      "id": "test_custom_bounce_rate_duration#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L677",
+      "query": "select $is_bounce, session_id from sessions ORDER BY session_id",
+      "seed": "sessions_test_custom_bounce_rate_duration",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": true,
+      "rows": [[0, "018c562c-6800-7000-8000-000000000011"]],
+      "note": "the default bounce duration only"
+    },
+    {
+      "id": "test_last_external_click_url#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L727",
+      "query": "select $last_external_click_url from sessions where session_id = '018c8485-a400-7000-8000-000000000012'",
+      "seed": "sessions_test_last_external_click_url",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [["https://example.com/2"]],
+      "note": "the two events are 1 s apart, as PostHog creates them one after the other"
+    },
+    {
+      "id": "test_can_use_v1_and_v2_fields#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L753",
+      "query": "select $session_duration, duration, $end_current_url, $exit_current_url from sessions where session_id = '018c8485-a400-7000-8000-000000000013'",
+      "seed": "sessions_test_can_use_v1_and_v2_fields",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [
+        [0, 0, "https://example.com/pathname", "https://example.com/pathname"]
+      ],
+      "note": "without $end_pathname and $exit_pathname"
+    },
+    {
+      "id": "test_event_sessions_where_event_timestamp#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L788",
+      "query": "select session.id as session_id, from events where session_id = '018c8485-a400-7000-8000-000000000014' AND timestamp >= '1970-01-01'",
+      "seed": "sessions_test_event_sessions_where_event_timestamp",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [["018c8485-a400-7000-8000-000000000014"]]
+    },
+    {
+      "id": "test_entry_utm_and_channel_type_across_events_utm_only_in_url#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L258",
+      "query": "select $entry_utm_source, $entry_utm_campaign from sessions where session_id = '018e1b5c-0800-7000-8000-000000000015'",
+      "seed": "sessions_test_entry_utm_and_channel_type_across_events_utm_only_in_url",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [[null, null]],
+      "note": "without $channel_type"
+    },
+    {
+      "id": "test_entry_utm_and_channel_type_across_events_first_event_is_not_a_pageview#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L258",
+      "query": "select $entry_utm_source, $entry_utm_campaign from sessions where session_id = '018e1b5c-0800-7000-8000-000000000016'",
+      "seed": "sessions_test_entry_utm_and_channel_type_across_events_first_event_is_not_a_pageview",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [["google", "spring"]],
+      "note": "without $channel_type"
+    },
+    {
+      "id": "test_entry_utm_and_channel_type_across_events_utm_added_on_second_pageview#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L258",
+      "query": "select $entry_utm_source, $entry_utm_campaign from sessions where session_id = '018e1b5c-0800-7000-8000-000000000017'",
+      "seed": "sessions_test_entry_utm_and_channel_type_across_events_utm_added_on_second_pageview",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [["google", "spring"]],
+      "note": "without $channel_type"
+    },
+    {
+      "id": "test_entry_utm_and_channel_type_across_events_two_campaigns_keep_the_first#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L258",
+      "query": "select $entry_utm_source, $entry_utm_campaign from sessions where session_id = '018e1b5c-0800-7000-8000-000000000018'",
+      "seed": "sessions_test_entry_utm_and_channel_type_across_events_two_campaigns_keep_the_first",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [["newsletter", "A"]],
+      "note": "without $channel_type"
+    },
+    {
+      "id": "test_entry_utm_and_channel_type_across_events_sdk_session_entry_properties_are_not_read#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/database/schema/test/test_sessions_v3.py#L258",
+      "query": "select $entry_utm_source, $entry_utm_campaign from sessions where session_id = '018e1b5c-0800-7000-8000-000000000019'",
+      "seed": "sessions_test_entry_utm_and_channel_type_across_events_sdk_session_entry_properties_are_not_read",
+      "now": "2024-01-01T00:00:00Z",
+      "ordered": false,
+      "rows": [[null, null]],
+      "note": "without $channel_type"
+    },
+    {
+      "id": "test_hogql_query_session_filters#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L2397",
+      "query": "SELECT session_id, $entry_current_url FROM sessions WHERE sessions.$entry_current_url = 'https://example.com/1'",
+      "seed": "sessions_test_hogql_query_session_filters",
+      "now": "2024-07-05T00:00:00Z",
+      "ordered": false,
+      "rows": [
+        ["01908030-cc00-7000-8000-00000000001a", "https://example.com/1"]
+      ],
+      "note": "{filters} as test_query.ambr prints it, in operator form"
+    },
+    {
+      "id": "test_hogql_query_filters_session_date_range#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L2432",
+      "query": "SELECT session_id, $entry_current_url FROM sessions WHERE $start_timestamp <= toDateTime('2024-07-06 23:59:59.999999') AND $start_timestamp >= toDateTime('2024-07-04 00:00:00.000000')",
+      "seed": "sessions_test_hogql_query_filters_session_date_range",
+      "now": "2024-07-05T00:00:00Z",
+      "ordered": false,
+      "rows": [
+        ["01908030-cc00-7000-8000-00000000001d", "https://example.com/2"]
+      ],
+      "note": "{filters} as test_query.ambr prints it, in operator form"
+    },
+    {
+      "id": "test_events_sessions_table#1",
+      "source": "https://github.com/PostHog/posthog-foss/blob/e7c708656764ec5d10184904fcf3ee5e1dc626dd/posthog/hogql/test/test_query.py#L2464",
+      "query": "SELECT session.session_id, session.$session_duration from events WHERE distinct_id='RANDOM_TEST_ID::0193f6d2-7c1e-7000-8000-00000000abcd' order by timestamp",
+      "seed": "sessions_test_events_sessions_table",
+      "now": "2020-01-10T12:20:00Z",
+      "ordered": true,
+      "rows": [
+        ["016f8f53-5200-7000-8000-00000000001e", 600],
+        ["016f8f53-5200-7000-8000-00000000001e", 600]
+      ]
+    }
+  ]
+}

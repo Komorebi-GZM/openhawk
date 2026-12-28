@@ -1,0 +1,56 @@
+diff --git a/esm/index.mjs b/esm/index.mjs
+--- a/esm/index.mjs
++++ b/esm/index.mjs
+@@ -251,6 +251,7 @@
+         // pre-increment to account for original deficit of 1
+         var fpos = (++bt << 3) - 8 + msb(lb);
+         for (;;) {
++            if (wc > 254) err(0);
+             fpos -= btr1;
+             if (fpos < epos)
+                 break;
+@@ -444,6 +445,7 @@
+         var buf = out ? out.subarray(st.y, st.y + st.m) : new u8(st.m);
+         // starting point for literals
+         var spl = buf.length - lss;
++        if (spl < 0) err(0);
+         if (lbt == 0)
+             buf.set(dat.subarray(bt, bt += lss), spl);
+         else if (lbt == 1)
+@@ -542,6 +544,8 @@
+                     else
+                         off = st.o[0];
+                 }
++                // Every sequence must fit before the remaining literals.
++                if (!(ll <= buf.length - spl && oubt + ml <= spl && ml >= 3)) err(0);
+                 for (var i = 0; i < ll; ++i) {
+                     buf[oubt + i] = buf[spl + i];
+                 }
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -252,6 +252,7 @@
+         // pre-increment to account for original deficit of 1
+         var fpos = (++bt << 3) - 8 + msb(lb);
+         for (;;) {
++            if (wc > 254) err(0);
+             fpos -= btr1;
+             if (fpos < epos)
+                 break;
+@@ -445,6 +446,7 @@
+         var buf = out ? out.subarray(st.y, st.y + st.m) : new u8(st.m);
+         // starting point for literals
+         var spl = buf.length - lss;
++        if (spl < 0) err(0);
+         if (lbt == 0)
+             buf.set(dat.subarray(bt, bt += lss), spl);
+         else if (lbt == 1)
+@@ -543,6 +545,8 @@
+                     else
+                         off = st.o[0];
+                 }
++                // Every sequence must fit before the remaining literals.
++                if (!(ll <= buf.length - spl && oubt + ml <= spl && ml >= 3)) err(0);
+                 for (var i = 0; i < ll; ++i) {
+                     buf[oubt + i] = buf[spl + i];
+                 }

@@ -1,0 +1,1527 @@
+{
+  "commit": "e7c708656764ec5d10184904fcf3ee5e1dc626dd",
+  "tools": {
+    "projects-get": {
+      "title": "Get projects",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [],
+        "required": []
+      },
+      "output": {
+        "rows": {
+          "required": [
+            "access_control",
+            "completed_snippet_onboarding",
+            "has_completed_onboarding_for",
+            "id",
+            "ingested_event",
+            "is_demo",
+            "name",
+            "organization",
+            "project_id",
+            "tags",
+            "timezone",
+            "uuid"
+          ],
+          "optional": []
+        }
+      }
+    },
+    "project-get": {
+      "title": "Get project",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["id"],
+        "required": []
+      },
+      "output": {
+        "body": {
+          "required": [],
+          "optional": [
+            "access_control",
+            "anonymize_ips",
+            "api_host",
+            "api_token",
+            "app_urls",
+            "autocapture_exceptions_errors_to_ignore",
+            "autocapture_exceptions_opt_in",
+            "autocapture_opt_out",
+            "autocapture_web_vitals_allowed_metrics",
+            "autocapture_web_vitals_opt_in",
+            "available_error_tracking_ai_features",
+            "base_currency",
+            "business_model",
+            "capture_console_log_opt_in",
+            "capture_dead_clicks",
+            "capture_performance_opt_in",
+            "completed_snippet_onboarding",
+            "conversations_enabled",
+            "conversations_settings",
+            "cookieless_server_hash_mode",
+            "created_at",
+            "customer_analytics_config",
+            "data_attributes",
+            "default_data_theme",
+            "default_evaluation_contexts_enabled",
+            "deletion_scheduled_at",
+            "effective_membership_level",
+            "extra_settings",
+            "feature_flag_confirmation_enabled",
+            "feature_flag_confirmation_message",
+            "feature_flag_policy_config",
+            "flag_calls_only_in_flag_evaluations",
+            "flag_evaluations_mode",
+            "flags_persistence_default",
+            "group_types",
+            "has_completed_onboarding_for",
+            "has_group_types",
+            "heatmaps_opt_in",
+            "home_tab_dashboard",
+            "human_friendly_comparison_periods",
+            "id",
+            "ingested_event",
+            "inject_web_apps",
+            "is_ai_data_processing_approved",
+            "is_demo",
+            "is_pending_deletion",
+            "logo_media_id",
+            "logs_settings",
+            "managed_viewsets",
+            "marketing_analytics_config",
+            "modifiers",
+            "name",
+            "organization",
+            "path_cleaning_filters",
+            "person_display_name_properties",
+            "person_on_events_querying_enabled",
+            "primary_dashboard",
+            "proactive_tasks_enabled",
+            "product_description",
+            "product_intents",
+            "project_id",
+            "realtime_cohorts",
+            "receive_org_level_activity_logs",
+            "recording_domains",
+            "require_evaluation_contexts",
+            "revenue_analytics_config",
+            "session_recording_event_trigger_config",
+            "session_recording_linked_flag",
+            "session_recording_masking_config",
+            "session_recording_minimum_duration_milliseconds",
+            "session_recording_network_payload_capture_config",
+            "session_recording_opt_in",
+            "session_recording_retention_period",
+            "session_recording_sample_rate",
+            "session_recording_trigger_groups",
+            "session_recording_trigger_match_type_config",
+            "session_recording_url_blocklist_config",
+            "session_recording_url_trigger_config",
+            "session_replay_config",
+            "survey_config",
+            "surveys_opt_in",
+            "tags",
+            "test_account_filters",
+            "test_account_filters_default_checked",
+            "timezone",
+            "updated_at",
+            "user_access_level",
+            "uuid",
+            "web_analytics_pre_aggregated_tables_enabled",
+            "week_start_day",
+            "workflows_config"
+          ]
+        }
+      }
+    },
+    "project-create": {
+      "title": "Create project",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": ["name"],
+        "required": []
+      },
+      "output": {
+        "body": {
+          "required": ["api_token", "created_at", "id", "name", "organization"],
+          "optional": []
+        }
+      }
+    },
+    "project-settings-update": {
+      "title": "Update project settings",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "access_control",
+          "anonymize_ips",
+          "app_urls",
+          "autocapture_exceptions_errors_to_ignore",
+          "autocapture_exceptions_opt_in",
+          "autocapture_opt_out",
+          "autocapture_web_vitals_allowed_metrics",
+          "autocapture_web_vitals_opt_in",
+          "base_currency",
+          "business_model",
+          "capture_console_log_opt_in",
+          "capture_dead_clicks",
+          "capture_performance_opt_in",
+          "completed_snippet_onboarding",
+          "conversations_enabled",
+          "conversations_settings",
+          "cookieless_server_hash_mode",
+          "customer_analytics_config",
+          "data_attributes",
+          "default_data_theme",
+          "default_evaluation_contexts_enabled",
+          "extra_settings",
+          "feature_flag_confirmation_enabled",
+          "feature_flag_confirmation_message",
+          "feature_flag_policy_config",
+          "flags_persistence_default",
+          "has_completed_onboarding_for",
+          "heatmaps_opt_in",
+          "home_tab_dashboard",
+          "human_friendly_comparison_periods",
+          "id",
+          "inject_web_apps",
+          "is_demo",
+          "live_events_columns",
+          "logo_media_id",
+          "logs_settings",
+          "marketing_analytics_config",
+          "modifiers",
+          "name",
+          "onboarding_tasks",
+          "path_cleaning_filters",
+          "person_display_name_properties",
+          "primary_dashboard",
+          "proactive_tasks_enabled",
+          "product_description",
+          "receive_org_level_activity_logs",
+          "require_evaluation_contexts",
+          "revenue_analytics_config",
+          "session_recording_event_trigger_config",
+          "session_recording_linked_flag",
+          "session_recording_masking_config",
+          "session_recording_minimum_duration_milliseconds",
+          "session_recording_network_payload_capture_config",
+          "session_recording_opt_in",
+          "session_recording_retention_period",
+          "session_recording_sample_rate",
+          "session_recording_trigger_groups",
+          "session_recording_trigger_match_type_config",
+          "session_recording_url_blocklist_config",
+          "session_recording_url_trigger_config",
+          "session_replay_config",
+          "survey_config",
+          "surveys_opt_in",
+          "tags",
+          "test_account_filters",
+          "test_account_filters_default_checked",
+          "timezone",
+          "web_analytics_pre_aggregated_tables_enabled",
+          "week_start_day",
+          "workflows_config"
+        ],
+        "required": []
+      },
+      "output": {
+        "body": {
+          "required": [
+            "api_host",
+            "available_error_tracking_ai_features",
+            "available_setup_task_ids",
+            "created_at",
+            "deletion_scheduled_at",
+            "effective_membership_level",
+            "flag_calls_only_in_flag_evaluations",
+            "flag_evaluations_mode",
+            "group_types",
+            "has_group_types",
+            "id",
+            "ingested_event",
+            "is_ai_data_processing_approved",
+            "is_pending_deletion",
+            "managed_viewsets",
+            "organization",
+            "person_on_events_querying_enabled",
+            "product_intents",
+            "project_id",
+            "realtime_cohorts",
+            "updated_at",
+            "user_access_level",
+            "uuid"
+          ],
+          "optional": [
+            "access_control",
+            "anonymize_ips",
+            "app_urls",
+            "autocapture_exceptions_errors_to_ignore",
+            "autocapture_exceptions_opt_in",
+            "autocapture_opt_out",
+            "autocapture_web_vitals_allowed_metrics",
+            "autocapture_web_vitals_opt_in",
+            "base_currency",
+            "business_model",
+            "capture_console_log_opt_in",
+            "capture_dead_clicks",
+            "capture_performance_opt_in",
+            "completed_snippet_onboarding",
+            "conversations_enabled",
+            "conversations_settings",
+            "cookieless_server_hash_mode",
+            "customer_analytics_config",
+            "data_attributes",
+            "default_data_theme",
+            "default_evaluation_contexts_enabled",
+            "extra_settings",
+            "feature_flag_confirmation_enabled",
+            "feature_flag_confirmation_message",
+            "feature_flag_policy_config",
+            "flags_persistence_default",
+            "has_completed_onboarding_for",
+            "heatmaps_opt_in",
+            "home_tab_dashboard",
+            "human_friendly_comparison_periods",
+            "inject_web_apps",
+            "is_demo",
+            "live_events_columns",
+            "logo_media_id",
+            "logs_settings",
+            "marketing_analytics_config",
+            "modifiers",
+            "name",
+            "onboarding_tasks",
+            "path_cleaning_filters",
+            "person_display_name_properties",
+            "primary_dashboard",
+            "proactive_tasks_enabled",
+            "product_description",
+            "receive_org_level_activity_logs",
+            "recording_domains",
+            "require_evaluation_contexts",
+            "revenue_analytics_config",
+            "session_recording_event_trigger_config",
+            "session_recording_linked_flag",
+            "session_recording_masking_config",
+            "session_recording_minimum_duration_milliseconds",
+            "session_recording_network_payload_capture_config",
+            "session_recording_opt_in",
+            "session_recording_retention_period",
+            "session_recording_sample_rate",
+            "session_recording_trigger_groups",
+            "session_recording_trigger_match_type_config",
+            "session_recording_url_blocklist_config",
+            "session_recording_url_trigger_config",
+            "session_replay_config",
+            "survey_config",
+            "surveys_opt_in",
+            "tags",
+            "test_account_filters",
+            "test_account_filters_default_checked",
+            "timezone",
+            "web_analytics_pre_aggregated_tables_enabled",
+            "week_start_day",
+            "workflows_config"
+          ]
+        }
+      }
+    },
+    "persons-list": {
+      "title": "List persons",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "client_query_id",
+          "distinct_id",
+          "email",
+          "limit",
+          "offset",
+          "search"
+        ],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl"],
+          "optional": ["count", "next", "previous", "results"]
+        },
+        "rows": {
+          "required": [
+            "created_at",
+            "distinct_ids",
+            "id",
+            "last_seen_at",
+            "name",
+            "uuid"
+          ],
+          "optional": ["properties"]
+        }
+      }
+    },
+    "persons-retrieve": {
+      "title": "Get person",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_posthogUrl",
+            "created_at",
+            "distinct_ids",
+            "id",
+            "last_seen_at",
+            "name",
+            "uuid"
+          ],
+          "optional": ["properties"]
+        }
+      }
+    },
+    "persons-bulk-delete": {
+      "title": "Bulk delete persons",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "delete_events",
+          "delete_recordings",
+          "distinct_ids",
+          "ids",
+          "keep_person"
+        ],
+        "required": []
+      },
+      "output": {
+        "body": {
+          "required": [
+            "events_queued_for_deletion",
+            "persons_deleted",
+            "persons_found",
+            "persons_queued_for_deletion",
+            "recordings_queued_for_deletion"
+          ],
+          "optional": ["deletion_errors"]
+        }
+      }
+    },
+    "groups-types-list": {
+      "title": "List group types",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "results"],
+          "optional": []
+        },
+        "rows": {
+          "required": ["group_type", "group_type_index"],
+          "optional": [
+            "created_at",
+            "default_columns",
+            "detail_dashboard",
+            "name_plural",
+            "name_singular"
+          ]
+        }
+      }
+    },
+    "groups-list": {
+      "title": "List groups",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["cursor", "group_key", "group_type_index", "search"],
+        "required": ["group_type_index"]
+      },
+      "output": {
+        "page": {
+          "required": ["next", "previous", "results"],
+          "optional": []
+        },
+        "rows": {
+          "required": [
+            "created_at",
+            "group_key",
+            "group_properties",
+            "group_type_index"
+          ],
+          "optional": []
+        }
+      }
+    },
+    "groups-find": {
+      "title": "Find a group",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["group_key", "group_type_index", "skip_create_notebook"],
+        "required": ["group_key", "group_type_index"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "created_at",
+            "group_key",
+            "group_properties",
+            "group_type_index",
+            "notebook"
+          ],
+          "optional": []
+        }
+      }
+    },
+    "query-error-tracking-issues-list": {
+      "title": "Query error tracking issues list",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "assignee",
+          "dateRange",
+          "filePath",
+          "filterGroup",
+          "filterTestAccounts",
+          "fingerprint",
+          "firstSeenAfter",
+          "library",
+          "limit",
+          "offset",
+          "orderBy",
+          "orderDirection",
+          "personId",
+          "release",
+          "searchQuery",
+          "status",
+          "url",
+          "user",
+          "volumeResolution"
+        ],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "hasMore", "limit", "offset", "results"],
+          "optional": ["nextOffset"]
+        },
+        "rows": {
+          "required": ["_posthogUrl", "id"],
+          "optional": [
+            "aggregations",
+            "assignee",
+            "description",
+            "first_seen",
+            "last_seen",
+            "library",
+            "name",
+            "severity",
+            "source",
+            "status"
+          ]
+        },
+        "aggregations": {
+          "required": [],
+          "optional": [
+            "occurrences",
+            "sessions",
+            "users",
+            "volumeRange",
+            "volume_buckets"
+          ]
+        }
+      }
+    },
+    "query-error-tracking-issue": {
+      "title": "Query error tracking issue",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "dateRange",
+          "filterTestAccounts",
+          "includeBreakdown",
+          "includeSparkline",
+          "issueId",
+          "volumeResolution"
+        ],
+        "required": ["issueId"]
+      },
+      "output": {
+        "body": {
+          "required": ["_posthogUrl", "id", "summary_status"],
+          "optional": [
+            "aggregations",
+            "assignee",
+            "breakdown",
+            "description",
+            "external_issues",
+            "first_release",
+            "first_seen",
+            "function",
+            "impact",
+            "last_seen",
+            "latest_release",
+            "library",
+            "missing_symbols",
+            "name",
+            "severity",
+            "source",
+            "sparkline",
+            "status",
+            "summary",
+            "summary_reason",
+            "top_in_app_frame",
+            "trend"
+          ]
+        }
+      }
+    },
+    "query-error-tracking-issue-events": {
+      "title": "Query error tracking issue events",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "dateRange",
+          "filterGroup",
+          "filterTestAccounts",
+          "include",
+          "issueId",
+          "limit",
+          "offset",
+          "onlyAppFrames",
+          "orderDirection",
+          "searchQuery"
+        ],
+        "required": ["issueId"]
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "hasMore", "limit", "offset", "results"],
+          "optional": ["nextOffset"]
+        },
+        "rows": {
+          "required": [],
+          "optional": ["distinct_id", "properties", "timestamp", "uuid"]
+        }
+      }
+    },
+    "error-tracking-issues-partial-update": {
+      "title": "Update error tracking issue",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "description",
+          "id",
+          "name",
+          "resolved_until",
+          "severity",
+          "status"
+        ],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_posthogUrl",
+            "assignee",
+            "cohort",
+            "description",
+            "external_issues",
+            "first_seen",
+            "id",
+            "latest_release",
+            "name",
+            "resolved_at",
+            "resolved_until",
+            "severity",
+            "status"
+          ],
+          "optional": ["tags"]
+        }
+      }
+    },
+    "error-tracking-releases-list": {
+      "title": "List error tracking releases",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["limit", "offset", "project", "version"],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "count", "results"],
+          "optional": ["next", "previous"]
+        },
+        "rows": {
+          "required": [
+            "created_at",
+            "hash_id",
+            "id",
+            "metadata",
+            "project",
+            "version"
+          ],
+          "optional": []
+        }
+      }
+    },
+    "error-tracking-releases-retrieve": {
+      "title": "Get error tracking release",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "created_at",
+            "hash_id",
+            "id",
+            "metadata",
+            "project",
+            "version"
+          ],
+          "optional": []
+        }
+      }
+    },
+    "query-session-recordings-list": {
+      "title": "List session recordings",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "after",
+          "date_from",
+          "date_to",
+          "filter_test_accounts",
+          "kind",
+          "limit",
+          "order",
+          "order_direction",
+          "person_uuid",
+          "properties",
+          "session_ids"
+        ],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": [
+            "_posthogUrl",
+            "has_next",
+            "next_cursor",
+            "query",
+            "results"
+          ],
+          "optional": []
+        },
+        "rows": {
+          "required": [
+            "active_seconds",
+            "activity_score",
+            "click_count",
+            "console_error_count",
+            "console_log_count",
+            "console_warn_count",
+            "distinct_id",
+            "end_time",
+            "event_count",
+            "expiry_time",
+            "external_references",
+            "id",
+            "inactive_seconds",
+            "keypress_count",
+            "matches_filters",
+            "mouse_activity_count",
+            "ongoing",
+            "recording_duration",
+            "recording_ttl",
+            "retention_period_days",
+            "snapshot_library",
+            "snapshot_source",
+            "start_time",
+            "start_url",
+            "total_size",
+            "viewed",
+            "viewers"
+          ],
+          "optional": ["person"]
+        }
+      }
+    },
+    "session-recording-get": {
+      "title": "Get session recording",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_posthogUrl",
+            "active_seconds",
+            "activity_score",
+            "click_count",
+            "console_error_count",
+            "console_log_count",
+            "console_warn_count",
+            "distinct_id",
+            "end_time",
+            "event_count",
+            "expiry_time",
+            "external_references",
+            "id",
+            "inactive_seconds",
+            "keypress_count",
+            "matches_filters",
+            "mouse_activity_count",
+            "ongoing",
+            "recording_duration",
+            "recording_ttl",
+            "retention_period_days",
+            "snapshot_library",
+            "snapshot_source",
+            "start_time",
+            "start_url",
+            "total_size",
+            "viewed",
+            "viewers"
+          ],
+          "optional": ["person"]
+        }
+      }
+    },
+    "session-recording-delete": {
+      "title": "Delete session recording",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {}
+    },
+    "execute-sql": {
+      "title": "Execute SQL query",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "connectionId",
+          "context",
+          "filters",
+          "query",
+          "sendRawQuery",
+          "truncate"
+        ],
+        "required": ["query"]
+      },
+      "output": {}
+    },
+    "dashboards-get-all": {
+      "title": "Get all dashboards",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "created_by",
+          "exclude_generated",
+          "folder",
+          "limit",
+          "offset",
+          "ordering",
+          "pinned",
+          "search",
+          "tags"
+        ],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "count", "results"],
+          "optional": ["next", "previous"]
+        },
+        "rows": {
+          "required": [
+            "_posthogUrl",
+            "created_at",
+            "created_by",
+            "creation_mode",
+            "deleted",
+            "description",
+            "file_system_id",
+            "file_system_path",
+            "folder",
+            "id",
+            "is_shared",
+            "last_accessed_at",
+            "last_refresh",
+            "last_viewed_at",
+            "name",
+            "pinned",
+            "search_match_type",
+            "team_id",
+            "user_access_level"
+          ],
+          "optional": ["tags"]
+        }
+      }
+    },
+    "dashboard-get": {
+      "title": "Get dashboard",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "expand",
+          "filters_override",
+          "id",
+          "include_dashboards",
+          "variables_override"
+        ],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [],
+          "optional": [
+            "_create_in_folder",
+            "_posthogUrl",
+            "created_at",
+            "created_by",
+            "customization",
+            "delete_insights",
+            "description",
+            "file_system_id",
+            "file_system_path",
+            "filters",
+            "folder",
+            "grid_spacing",
+            "group_display",
+            "group_titles",
+            "groups",
+            "id",
+            "is_shared",
+            "last_accessed_at",
+            "last_refresh",
+            "last_viewed_at",
+            "layout_compaction",
+            "name",
+            "persisted_filters",
+            "persisted_variables",
+            "pinned",
+            "skipped_insights",
+            "tags",
+            "team_id",
+            "tiles",
+            "use_dashboard",
+            "use_template",
+            "variables"
+          ]
+        }
+      }
+    },
+    "dashboard-create": {
+      "title": "Create dashboard",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "breakdown_colors",
+          "data_color_theme_id",
+          "delete_insights",
+          "description",
+          "grid_spacing",
+          "group_display",
+          "groups",
+          "include_dashboards",
+          "layout_compaction",
+          "name",
+          "pinned",
+          "quick_filter_ids",
+          "tags",
+          "use_dashboard",
+          "use_template"
+        ],
+        "required": []
+      },
+      "output": {
+        "body": {
+          "required": ["_agentNote"],
+          "optional": [
+            "_create_in_folder",
+            "_posthogUrl",
+            "created_at",
+            "created_by",
+            "customization",
+            "delete_insights",
+            "description",
+            "file_system_id",
+            "file_system_path",
+            "filters",
+            "folder",
+            "grid_spacing",
+            "group_display",
+            "group_titles",
+            "groups",
+            "id",
+            "is_shared",
+            "last_accessed_at",
+            "last_refresh",
+            "last_viewed_at",
+            "layout_compaction",
+            "name",
+            "persisted_filters",
+            "persisted_variables",
+            "pinned",
+            "skipped_insights",
+            "tags",
+            "team_id",
+            "tiles",
+            "use_dashboard",
+            "use_template",
+            "variables"
+          ]
+        }
+      }
+    },
+    "dashboard-update": {
+      "title": "Update dashboard",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "breakdown_colors",
+          "data_color_theme_id",
+          "delete_insights",
+          "description",
+          "filters",
+          "grid_spacing",
+          "group_display",
+          "groups",
+          "id",
+          "include_dashboards",
+          "layout_compaction",
+          "name",
+          "pinned",
+          "quick_filter_ids",
+          "tags",
+          "tiles",
+          "use_dashboard",
+          "use_template"
+        ],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [],
+          "optional": [
+            "_posthogUrl",
+            "description",
+            "filters",
+            "grid_spacing",
+            "group_display",
+            "groups",
+            "id",
+            "layout_compaction",
+            "name",
+            "pinned",
+            "tags",
+            "tiles",
+            "variables"
+          ]
+        }
+      }
+    },
+    "dashboard-delete": {
+      "title": "Delete dashboard",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "created_at",
+            "created_by",
+            "creation_mode",
+            "customization",
+            "file_system_id",
+            "file_system_path",
+            "filters",
+            "folder",
+            "id",
+            "is_shared",
+            "last_accessed_at",
+            "last_viewed_at",
+            "persisted_filters",
+            "persisted_variables",
+            "skipped_insights",
+            "team_id",
+            "tiles",
+            "user_access_level",
+            "variables"
+          ],
+          "optional": [
+            "_create_in_folder",
+            "breakdown_colors",
+            "data_color_theme_id",
+            "delete_insights",
+            "deleted",
+            "description",
+            "grid_spacing",
+            "group_display",
+            "group_titles",
+            "groups",
+            "last_refresh",
+            "layout_compaction",
+            "name",
+            "pinned",
+            "quick_filter_ids",
+            "tags",
+            "use_dashboard",
+            "use_template"
+          ]
+        }
+      }
+    },
+    "insights-list": {
+      "title": "Get all insights",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "created_by",
+          "created_date_from",
+          "created_date_to",
+          "dashboards",
+          "date_from",
+          "date_to",
+          "display",
+          "exclude_bi",
+          "favorited",
+          "include_dashboards",
+          "insight",
+          "last_viewed_date_from",
+          "last_viewed_date_to",
+          "limit",
+          "offset",
+          "order",
+          "saved",
+          "search",
+          "short_id",
+          "tags",
+          "user"
+        ],
+        "required": []
+      },
+      "output": {
+        "page": {
+          "required": ["_posthogUrl", "count", "results"],
+          "optional": ["next", "previous"]
+        },
+        "rows": {
+          "required": [
+            "_posthogUrl",
+            "alerts",
+            "created_at",
+            "created_by",
+            "id",
+            "last_modified_at",
+            "last_modified_by",
+            "last_viewed_at",
+            "short_id"
+          ],
+          "optional": [
+            "dashboards",
+            "derived_name",
+            "description",
+            "favorited",
+            "name",
+            "tags"
+          ]
+        }
+      }
+    },
+    "insight-get": {
+      "title": "Get insight",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "input": {
+        "properties": [
+          "filters_override",
+          "id",
+          "include_dashboards",
+          "variables_override"
+        ],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_posthogUrl",
+            "action_names",
+            "alerts",
+            "cache_target_age",
+            "created_at",
+            "created_by",
+            "dashboard_tiles",
+            "filter_override_context",
+            "id",
+            "is_sample",
+            "last_modified_at",
+            "last_modified_by",
+            "last_refresh",
+            "last_viewed_at",
+            "next_allowed_client_refresh",
+            "query_scan",
+            "resolved_compare_date_range",
+            "resolved_date_range",
+            "search_match_type",
+            "short_id",
+            "timezone",
+            "updated_at",
+            "user_access_level",
+            "warnings"
+          ],
+          "optional": [
+            "_create_in_folder",
+            "dashboards",
+            "deleted",
+            "derived_name",
+            "description",
+            "favorited",
+            "name",
+            "order",
+            "query",
+            "saved",
+            "tags"
+          ]
+        }
+      }
+    },
+    "insight-create": {
+      "title": "Create insight",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "dashboards",
+          "description",
+          "favorited",
+          "name",
+          "query",
+          "tags"
+        ],
+        "required": ["query"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_agentNote",
+            "_posthogUrl",
+            "action_names",
+            "alerts",
+            "cache_target_age",
+            "created_at",
+            "created_by",
+            "dashboard_tiles",
+            "filter_override_context",
+            "id",
+            "is_sample",
+            "last_modified_at",
+            "last_modified_by",
+            "last_refresh",
+            "last_viewed_at",
+            "next_allowed_client_refresh",
+            "query_scan",
+            "resolved_compare_date_range",
+            "resolved_date_range",
+            "search_match_type",
+            "short_id",
+            "timezone",
+            "updated_at",
+            "user_access_level",
+            "warnings"
+          ],
+          "optional": [
+            "_create_in_folder",
+            "dashboards",
+            "deleted",
+            "derived_name",
+            "description",
+            "favorited",
+            "name",
+            "order",
+            "query",
+            "saved",
+            "tags"
+          ]
+        }
+      }
+    },
+    "insight-update": {
+      "title": "Update insight",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": [
+          "dashboards",
+          "description",
+          "favorited",
+          "id",
+          "name",
+          "query",
+          "tags"
+        ],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "_agentNote",
+            "_posthogUrl",
+            "action_names",
+            "alerts",
+            "cache_target_age",
+            "created_at",
+            "created_by",
+            "dashboard_tiles",
+            "filter_override_context",
+            "id",
+            "is_sample",
+            "last_modified_at",
+            "last_modified_by",
+            "last_refresh",
+            "last_viewed_at",
+            "next_allowed_client_refresh",
+            "query_scan",
+            "resolved_compare_date_range",
+            "resolved_date_range",
+            "search_match_type",
+            "short_id",
+            "timezone",
+            "updated_at",
+            "user_access_level",
+            "warnings"
+          ],
+          "optional": [
+            "_create_in_folder",
+            "dashboards",
+            "deleted",
+            "derived_name",
+            "description",
+            "favorited",
+            "name",
+            "order",
+            "query",
+            "saved",
+            "tags"
+          ]
+        }
+      }
+    },
+    "insight-delete": {
+      "title": "Delete insight",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "input": {
+        "properties": ["id"],
+        "required": ["id"]
+      },
+      "output": {
+        "body": {
+          "required": [
+            "action_names",
+            "alerts",
+            "cache_target_age",
+            "columns",
+            "created_at",
+            "created_by",
+            "dashboard_tiles",
+            "filter_override_context",
+            "hasMore",
+            "hogql",
+            "id",
+            "is_cached",
+            "is_sample",
+            "last_modified_at",
+            "last_modified_by",
+            "last_refresh",
+            "last_viewed_at",
+            "next_allowed_client_refresh",
+            "query_scan",
+            "query_status",
+            "resolved_compare_date_range",
+            "resolved_date_range",
+            "result",
+            "search_match_type",
+            "short_id",
+            "timezone",
+            "types",
+            "updated_at",
+            "user_access_level",
+            "warnings"
+          ],
+          "optional": [
+            "_create_in_folder",
+            "dashboards",
+            "deleted",
+            "derived_name",
+            "description",
+            "favorited",
+            "name",
+            "order",
+            "query",
+            "saved",
+            "tags"
+          ]
+        }
+      }
+    }
+  }
+}

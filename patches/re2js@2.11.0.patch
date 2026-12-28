@@ -1,0 +1,26 @@
+diff --git a/build/index.cjs b/build/index.cjs
+--- a/build/index.cjs
++++ b/build/index.cjs
+@@ -5748,7 +5748,8 @@
+ 		this.namedGroups = Object.create(null);
+ 		this.machinePool = [];
+ 		this.lazyDFA = null;
+-		this.onepass = OnePass.compile(this.prog);
++		// A one-pass copy takes up to 9 KB for each step.
++		this.onepass = null;
+ 		this.prefilter = null;
+ 	}
+ 	get dfa() {
+diff --git a/build/index.js b/build/index.js
+--- a/build/index.js
++++ b/build/index.js
+@@ -5747,7 +5747,8 @@
+ 		this.namedGroups = Object.create(null);
+ 		this.machinePool = [];
+ 		this.lazyDFA = null;
+-		this.onepass = OnePass.compile(this.prog);
++		// A one-pass copy takes up to 9 KB for each step.
++		this.onepass = null;
+ 		this.prefilter = null;
+ 	}
+ 	get dfa() {

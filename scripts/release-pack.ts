@@ -1,0 +1,52 @@
+import { Console, Effect, FileSystem, Path } from "effect";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
+
+// oxlint-disable-next-line import/no-unassigned-import
+import "../everyapp.config.ts";
+import { ScriptFailure, runCommand, runScript } from "./script-main.ts";
+
+const changes = Effect.fn("changes")(function* changes(cwd: string) {
+  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+  return yield* spawner.string(
+    ChildProcess.make("git", ["status", "--porcelain"], { cwd }),
+  );
+});
+
+runScript(
+  Effect.scoped(
+    Effect.gen(function* releasePack() {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const root = path.resolve(import.meta.dirname, "..");
+      const tarball = path.join(root, "everyapp-release.tar.gz");
+      if ((yield* changes(root)) !== "") {
+        return yield* new ScriptFailure({
+          message: "Commit your changes first: a release is packed from HEAD.",
+        });
+      }
+
+      const temporary = yield* fs.makeTempDirectoryScoped({
+        prefix: "openhawk-release-",
+      });
+      const copy = path.join(temporary, "openhawk");
+      yield* runCommand("git", ["clone", "--quiet", root, copy], {});
+      yield* runCommand("pnpm", ["install", "--frozen-lockfile"], {}, copy);
+
+      yield* runCommand("pnpm", ["db:generate"], {}, copy);
+      if ((yield* changes(copy)) !== "") {
+        return yield* new ScriptFailure({
+          message:
+            "The schema has changes no migration covers. Run `pnpm db:generate` and commit the result.",
+        });
+      }
+
+      yield* runCommand(
+        "pnpm",
+        ["exec", "everyapp", "release", "--out", tarball],
+        {},
+        copy,
+      );
+      return yield* Console.log(`Packed ${tarball}`);
+    }),
+  ),
+);

@@ -1,0 +1,25 @@
+name: Something isn't working
+description: Report a problem.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens now?
+      description: Include the steps to reproduce it. Report one problem per issue.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What should happen?
+      description: Say what you want to see, not how to build it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Error text, screenshots, your posthog-js or posthog-node version, D1 or PlanetScale, and whether you use EveryApp. Remove tokens, API keys and people's data.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://discord.gg/c9uGs3cFXr
+    about: Ask setup and usage questions in Discord.
+  - name: Security problems
+    url: https://github.com/every-app/openhawk/security/advisories/new
+    about: Report them privately, not in an issue.

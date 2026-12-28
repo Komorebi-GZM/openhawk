@@ -1,0 +1,25 @@
+name: Feature request
+description: Ask for something OpenHawk can't do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens now?
+      description: Say what you're trying to do and what stops you.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What should happen?
+      description: Say what you want to see, not how to build it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Links or screenshots. If PostHog has this feature, link to it.
+    validations:
+      required: false

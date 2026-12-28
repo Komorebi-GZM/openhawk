@@ -1,0 +1,774 @@
+[
+  {
+    "sdk": "posthog-python 2.5.0",
+    "requests": [
+      {
+        "path": "/batch/",
+        "body": {
+          "batch": [
+            {
+              "timestamp": "2026-12-23T21:51:40.782026+00:00",
+              "context": {},
+              "distinct_id": "user-1",
+              "$set": {
+                "email": "zoe@example.com"
+              },
+              "event": "$identify",
+              "properties": {
+                "$lib": "posthog-python",
+                "$lib_version": "2.5.0"
+              }
+            },
+            {
+              "properties": {
+                "distinct_id": "anon-1",
+                "alias": "user-1",
+                "$lib": "posthog-python",
+                "$lib_version": "2.5.0"
+              },
+              "timestamp": "2026-12-23T21:51:40.782054+00:00",
+              "context": {},
+              "event": "$create_alias",
+              "distinct_id": "anon-1"
+            },
+            {
+              "event": "$groupidentify",
+              "properties": {
+                "$group_type": "company",
+                "$group_key": "acme",
+                "$group_set": {
+                  "name": "Acme"
+                },
+                "$lib": "posthog-python",
+                "$lib_version": "2.5.0"
+              },
+              "distinct_id": "$company_acme",
+              "timestamp": "2026-12-23T21:51:40.782103+00:00",
+              "context": {}
+            },
+            {
+              "properties": {
+                "total": 5,
+                "$groups": {
+                  "company": "acme"
+                },
+                "$lib": "posthog-python",
+                "$lib_version": "2.5.0"
+              },
+              "timestamp": "2026-12-23T21:51:40.782113+00:00",
+              "context": {},
+              "distinct_id": "user-1",
+              "event": "order paid"
+            }
+          ],
+          "sentAt": "2026-12-23T21:51:41.282079+00:00",
+          "api_key": "phc_a"
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$lib": "posthog-python",
+          "$lib_version": "2.5.0",
+          "$set": {
+            "email": "zoe@example.com"
+          }
+        }
+      },
+      {
+        "event": "$create_alias",
+        "distinctId": "anon-1",
+        "properties": {
+          "$lib_version": "2.5.0",
+          "alias": "user-1",
+          "distinct_id": "anon-1",
+          "$lib": "posthog-python"
+        }
+      },
+      {
+        "event": "$groupidentify",
+        "distinctId": "$company_acme",
+        "properties": {
+          "$lib_version": "2.5.0",
+          "$group_set": {
+            "name": "Acme"
+          },
+          "$group_type": "company",
+          "$lib": "posthog-python",
+          "$group_key": "acme"
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "total": 5,
+          "$lib_version": "2.5.0",
+          "$lib": "posthog-python",
+          "$groups": {
+            "company": "acme"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "posthog-ruby 1.3.0",
+    "requests": [
+      {
+        "path": "/batch/",
+        "body": {
+          "api_key": "phc_a",
+          "batch": [
+            {
+              "timestamp": "2026-12-23T22:04:18.843+00:00",
+              "library": "posthog-ruby",
+              "library_version": "1.3.0",
+              "messageId": "152eaf36-ed4e-4fd0-b5c1-224367ad97f0",
+              "distinct_id": "user-1",
+              "properties": {
+                "email": "zoe@example.com",
+                "$lib": "posthog-ruby",
+                "$lib_version": "1.3.0"
+              },
+              "type": "identify",
+              "event": "$identify",
+              "$set": {
+                "email": "zoe@example.com"
+              }
+            },
+            {
+              "timestamp": "2026-12-23T22:04:18.843+00:00",
+              "library": "posthog-ruby",
+              "library_version": "1.3.0",
+              "messageId": "2ee0a16c-87f3-4024-820b-a9b88366dc45",
+              "distinct_id": "user-1",
+              "properties": {
+                "distinct_id": "user-1",
+                "alias": "anon-1",
+                "$lib": "posthog-ruby",
+                "$lib_version": "1.3.0"
+              },
+              "type": "alias",
+              "event": "$create_alias"
+            },
+            {
+              "timestamp": "2026-12-23T22:04:18.843+00:00",
+              "library": "posthog-ruby",
+              "library_version": "1.3.0",
+              "messageId": "0062c235-7752-457e-a9a5-7ef66e6d56ea",
+              "distinct_id": "user-1",
+              "properties": {
+                "total": 5,
+                "$lib": "posthog-ruby",
+                "$lib_version": "1.3.0"
+              },
+              "type": "capture",
+              "event": "order paid"
+            }
+          ]
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$lib_version": "1.3.0",
+          "email": "zoe@example.com",
+          "$lib": "posthog-ruby",
+          "$set": {
+            "email": "zoe@example.com"
+          }
+        }
+      },
+      {
+        "event": "$create_alias",
+        "distinctId": "user-1",
+        "properties": {
+          "alias": "anon-1",
+          "distinct_id": "user-1",
+          "$lib": "posthog-ruby",
+          "$lib_version": "1.3.0"
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "total": 5,
+          "$lib": "posthog-ruby",
+          "$lib_version": "1.3.0"
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "posthog-php 2.1.0",
+    "requests": [
+      {
+        "path": "/batch/",
+        "body": {
+          "batch": [
+            {
+              "properties": {
+                "email": "zoe@example.com",
+                "$lib": "posthog-php",
+                "$lib_version": "2.1.0",
+                "$lib_consumer": "LibCurl"
+              },
+              "type": "identify",
+              "$set": {
+                "email": "zoe@example.com"
+              },
+              "library": "posthog-php",
+              "library_version": "2.1.0",
+              "library_consumer": "LibCurl",
+              "distinct_id": "user-1",
+              "timestamp": "2026-12-23T21:59:15+00:00",
+              "event": "$identify"
+            },
+            {
+              "properties": {
+                "$lib": "posthog-php",
+                "$lib_version": "2.1.0",
+                "$lib_consumer": "LibCurl",
+                "distinct_id": "user-1",
+                "alias": "anon-1"
+              },
+              "library": "posthog-php",
+              "library_version": "2.1.0",
+              "library_consumer": "LibCurl",
+              "distinct_id": null,
+              "timestamp": "2026-12-23T21:59:15+00:00",
+              "type": "alias",
+              "event": "$create_alias"
+            },
+            {
+              "event": "$groupidentify",
+              "properties": {
+                "$group_type": "company",
+                "$group_key": "acme",
+                "$group_set": {
+                  "name": "Acme"
+                },
+                "$lib": "posthog-php",
+                "$lib_version": "2.1.0",
+                "$lib_consumer": "LibCurl"
+              },
+              "library": "posthog-php",
+              "library_version": "2.1.0",
+              "library_consumer": "LibCurl",
+              "distinct_id": "$company_acme",
+              "timestamp": "2026-12-23T21:59:15+00:00",
+              "type": "capture"
+            },
+            {
+              "event": "order paid",
+              "properties": {
+                "total": 5,
+                "$lib": "posthog-php",
+                "$lib_version": "2.1.0",
+                "$lib_consumer": "LibCurl"
+              },
+              "$groups": {
+                "company": "acme"
+              },
+              "library": "posthog-php",
+              "library_version": "2.1.0",
+              "library_consumer": "LibCurl",
+              "distinct_id": "user-1",
+              "timestamp": "2026-12-23T21:59:15+00:00",
+              "type": "capture"
+            }
+          ],
+          "api_key": "phc_a"
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$lib_consumer": "LibCurl",
+          "$lib_version": "2.1.0",
+          "$lib": "posthog-php",
+          "email": "zoe@example.com",
+          "$set": {
+            "email": "zoe@example.com"
+          }
+        }
+      },
+      {
+        "event": "$create_alias",
+        "distinctId": "user-1",
+        "properties": {
+          "$lib_consumer": "LibCurl",
+          "distinct_id": "user-1",
+          "$lib_version": "2.1.0",
+          "$lib": "posthog-php",
+          "alias": "anon-1"
+        }
+      },
+      {
+        "event": "$groupidentify",
+        "distinctId": "$company_acme",
+        "properties": {
+          "$group_key": "acme",
+          "$lib": "posthog-php",
+          "$lib_version": "2.1.0",
+          "$lib_consumer": "LibCurl",
+          "$group_set": {
+            "name": "Acme"
+          },
+          "$group_type": "company"
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "$lib_consumer": "LibCurl",
+          "$lib": "posthog-php",
+          "total": 5,
+          "$lib_version": "2.1.0"
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "posthog-java 1.1.1",
+    "requests": [
+      {
+        "path": "/batch",
+        "body": {
+          "api_key": "phc_a",
+          "batch": [
+            {
+              "$lib": "posthog-java",
+              "distinct_id": "user-1",
+              "event": "$identify",
+              "uuid": "a022887f-67a1-4266-b8d2-d9d04d4d72d8",
+              "properties": {
+                "$set": {
+                  "email": "zoe@example.com"
+                },
+                "$set_once": {
+                  "first_plan": "free"
+                }
+              },
+              "timestamp": "2026-12-23T22:01:36.846506815Z"
+            },
+            {
+              "$lib": "posthog-java",
+              "distinct_id": "user-1",
+              "event": "$create_alias",
+              "uuid": "f6d96d56-58f7-4944-b7a0-9d77dbb4fd8e",
+              "properties": {
+                "alias": "anon-1",
+                "distinct_id": "user-1"
+              },
+              "timestamp": "2026-12-23T22:01:36.847122665Z"
+            },
+            {
+              "$lib": "posthog-java",
+              "distinct_id": "user-1",
+              "event": "$groupidentify",
+              "uuid": "347efbb3-446c-45bb-928c-8804ac66e8c0",
+              "properties": {
+                "$group_type": "company",
+                "$group_set": {
+                  "name": "Acme"
+                },
+                "$group_key": "acme"
+              },
+              "timestamp": "2026-12-23T22:01:36.847400265Z"
+            },
+            {
+              "$lib": "posthog-java",
+              "distinct_id": "user-1",
+              "event": "order paid",
+              "uuid": "86d30d8c-2733-45f8-b5cb-49558aa135f6",
+              "properties": {
+                "total": 5,
+                "$groups": {
+                  "company": "acme"
+                }
+              },
+              "timestamp": "2026-12-23T22:01:36.847432033Z"
+            }
+          ]
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$set": {
+            "email": "zoe@example.com"
+          },
+          "$set_once": {
+            "first_plan": "free"
+          }
+        }
+      },
+      {
+        "event": "$create_alias",
+        "distinctId": "user-1",
+        "properties": {
+          "alias": "anon-1",
+          "distinct_id": "user-1"
+        }
+      },
+      {
+        "event": "$groupidentify",
+        "distinctId": "user-1",
+        "properties": {
+          "$group_set": {
+            "name": "Acme"
+          },
+          "$group_type": "company",
+          "$group_key": "acme"
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "$groups": {
+            "company": "acme"
+          },
+          "total": 5
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "PostHog .NET 2.2.2",
+    "requests": [
+      {
+        "path": "/capture",
+        "body": {
+          "event": "$identify",
+          "distinct_id": "user-1",
+          "properties": {
+            "$set": {
+              "email": "zoe@example.com"
+            },
+            "$set_once": {
+              "first_plan": "free"
+            },
+            "$lib": "posthog-dotnet",
+            "$lib_version": "2.2.2",
+            "$os": "Ubuntu 24.04.5 LTS",
+            "$framework": ".NET 8.0.34",
+            "$arch": "X64",
+            "$geoip_disable": true
+          },
+          "api_key": "phc_a",
+          "timestamp": "2026-12-23T22:02:15.4923401+00:00"
+        }
+      },
+      {
+        "path": "/capture",
+        "body": {
+          "event": "$create_alias",
+          "distinct_id": "anon-1",
+          "properties": {
+            "distinct_id": "anon-1",
+            "alias": "user-1",
+            "$lib": "posthog-dotnet",
+            "$lib_version": "2.2.2",
+            "$os": "Ubuntu 24.04.5 LTS",
+            "$framework": ".NET 8.0.34",
+            "$arch": "X64",
+            "$geoip_disable": true
+          },
+          "api_key": "phc_a",
+          "timestamp": "2026-12-23T22:02:15.6305101+00:00"
+        }
+      },
+      {
+        "path": "/capture",
+        "body": {
+          "event": "$groupidentify",
+          "distinct_id": "$company_acme",
+          "properties": {
+            "$group_type": "company",
+            "$group_key": "acme",
+            "$group_set": {
+              "name": "Acme"
+            },
+            "$lib": "posthog-dotnet",
+            "$lib_version": "2.2.2",
+            "$os": "Ubuntu 24.04.5 LTS",
+            "$framework": ".NET 8.0.34",
+            "$arch": "X64",
+            "$geoip_disable": true
+          },
+          "api_key": "phc_a",
+          "timestamp": "2026-12-23T22:02:15.6615698+00:00"
+        }
+      },
+      {
+        "path": "/batch",
+        "body": {
+          "api_key": "phc_a",
+          "historical_migrations": false,
+          "batch": [
+            {
+              "event": "order paid",
+              "properties": {
+                "total": 5,
+                "distinct_id": "user-1",
+                "$lib": "posthog-dotnet",
+                "$lib_version": "2.2.2",
+                "$geoip_disable": true,
+                "$groups": {
+                  "company": "acme"
+                }
+              },
+              "timestamp": "2026-12-23T22:02:15.6908513+00:00"
+            }
+          ]
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$arch": "X64",
+          "$set": {
+            "email": "zoe@example.com"
+          },
+          "$set_once": {
+            "first_plan": "free"
+          },
+          "$os": "Ubuntu 24.04.5 LTS",
+          "$lib_version": "2.2.2",
+          "$geoip_disable": true,
+          "$framework": ".NET 8.0.34",
+          "$lib": "posthog-dotnet"
+        }
+      },
+      {
+        "event": "$create_alias",
+        "distinctId": "anon-1",
+        "properties": {
+          "$lib": "posthog-dotnet",
+          "$arch": "X64",
+          "distinct_id": "anon-1",
+          "alias": "user-1",
+          "$os": "Ubuntu 24.04.5 LTS",
+          "$framework": ".NET 8.0.34",
+          "$lib_version": "2.2.2",
+          "$geoip_disable": true
+        }
+      },
+      {
+        "event": "$groupidentify",
+        "distinctId": "$company_acme",
+        "properties": {
+          "$lib": "posthog-dotnet",
+          "$arch": "X64",
+          "$group_set": {
+            "name": "Acme"
+          },
+          "$group_type": "company",
+          "$os": "Ubuntu 24.04.5 LTS",
+          "$framework": ".NET 8.0.34",
+          "$group_key": "acme",
+          "$lib_version": "2.2.2",
+          "$geoip_disable": true
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "$groups": {
+            "company": "acme"
+          },
+          "$geoip_disable": true,
+          "total": 5,
+          "distinct_id": "user-1",
+          "$lib": "posthog-dotnet",
+          "$lib_version": "2.2.2"
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "posthog-elixir 0.1.0",
+    "requests": [
+      {
+        "path": "/capture",
+        "body": {
+          "timestamp": null,
+          "api_key": "phc_a",
+          "event": "$identify",
+          "properties": {
+            "distinct_id": "user-1",
+            "$set": {
+              "email": "zoe@example.com"
+            },
+            "$anon_distinct_id": "anon-1"
+          }
+        }
+      },
+      {
+        "path": "/capture",
+        "body": {
+          "api_key": "phc_a",
+          "batch": [
+            {
+              "timestamp": null,
+              "event": "$groupidentify",
+              "properties": {
+                "distinct_id": "user-1",
+                "$group_type": "company",
+                "$group_key": "acme",
+                "$group_set": {
+                  "name": "Acme"
+                }
+              }
+            },
+            {
+              "timestamp": null,
+              "event": "order paid",
+              "properties": {
+                "distinct_id": "user-1",
+                "$groups": {
+                  "company": "acme"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$set": {
+            "email": "zoe@example.com"
+          },
+          "$anon_distinct_id": "anon-1",
+          "distinct_id": "user-1"
+        }
+      },
+      {
+        "event": "$groupidentify",
+        "distinctId": "user-1",
+        "properties": {
+          "distinct_id": "user-1",
+          "$group_key": "acme",
+          "$group_set": {
+            "name": "Acme"
+          },
+          "$group_type": "company"
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "$groups": {
+            "company": "acme"
+          },
+          "distinct_id": "user-1"
+        }
+      }
+    ]
+  },
+  {
+    "sdk": "posthog-rs 0.3.7",
+    "requests": [
+      {
+        "path": "/i/v0/e/",
+        "body": {
+          "api_key": "phc_a",
+          "event": "$identify",
+          "$distinct_id": "user-1",
+          "properties": {
+            "$lib_version__major": 0,
+            "$lib_version__minor": 3,
+            "$lib_version": "0.3.7",
+            "$anon_distinct_id": "anon-1",
+            "$set": {
+              "email": "zoe@example.com"
+            },
+            "$lib_version__patch": 7,
+            "$lib": "posthog-rs"
+          },
+          "timestamp": null
+        }
+      },
+      {
+        "path": "/i/v0/e/",
+        "body": [
+          {
+            "api_key": "phc_a",
+            "event": "order paid",
+            "$distinct_id": "user-1",
+            "properties": {
+              "$lib_version__patch": 7,
+              "$lib_version__minor": 3,
+              "$lib_version": "0.3.7",
+              "$lib": "posthog-rs",
+              "$lib_version__major": 0,
+              "$groups": {
+                "company": "acme"
+              },
+              "$process_person_profile": true
+            },
+            "timestamp": null
+          }
+        ]
+      }
+    ],
+    "stored": [
+      {
+        "event": "$identify",
+        "distinctId": "user-1",
+        "properties": {
+          "$anon_distinct_id": "anon-1",
+          "$set": {
+            "email": "zoe@example.com"
+          },
+          "$lib_version__patch": 7,
+          "$lib": "posthog-rs",
+          "$lib_version": "0.3.7",
+          "$lib_version__minor": 3,
+          "$lib_version__major": 0
+        }
+      },
+      {
+        "event": "order paid",
+        "distinctId": "user-1",
+        "properties": {
+          "$groups": {
+            "company": "acme"
+          },
+          "$process_person_profile": true,
+          "$lib_version": "0.3.7",
+          "$lib_version__patch": 7,
+          "$lib_version__minor": 3,
+          "$lib": "posthog-rs",
+          "$lib_version__major": 0
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+diff --git a/src/json.js b/src/json.js
+--- a/src/json.js
++++ b/src/json.js
+@@ -24,10 +24,12 @@ export function parseIcebergJson(text) {
+     if (text[i] !== '"') throw new Error(`expected " at ${i}`)
+     i++
+     let s = ''
++    let start = i
+     while (i < text.length) {
+       const c = text[i++]
+-      if (c === '"') return s
+-      if (c !== '\\') { s += c; continue }
++      if (c === '"') return s + text.slice(start, i - 1)
++      if (c !== '\\') continue
++      s += text.slice(start, i - 1)
+       const e = text[i++]
+       if (e === 'u') { s += String.fromCharCode(parseInt(text.slice(i, i + 4), 16)); i += 4 }
+       else if (e === 'n') s += '\n'
+@@ -36,6 +38,7 @@ export function parseIcebergJson(text) {
+       else if (e === 'b') s += '\b'
+       else if (e === 'f') s += '\f'
+       else s += e
++      start = i
+     }
+     throw new Error('unterminated string')
+   }

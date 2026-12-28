@@ -1,0 +1,5891 @@
+{
+  "source": "posthog/hogql/test/_test_parser.py",
+  "parser": "hogql-parser 1.3.85 (PostHog C++ parser, parse_select_json/parse_expr_json)",
+  "cases": [
+    {
+      "line": 170,
+      "kind": "expr",
+      "input": "nan",
+      "posthog": "ok",
+      "canonical": "\"NaN\""
+    },
+    {
+      "line": 1328,
+      "kind": "select",
+      "input": "select count() from events group by tool, window",
+      "posthog": "ok",
+      "canonical": "(select [count()] from[(t[\"events\"])] group[f[\"tool\"] f[\"window\"]])"
+    },
+    {
+      "line": 1857,
+      "kind": "select",
+      "input": "SELECT * FROM a(SELECT 1)",
+      "posthog": "error"
+    },
+    {
+      "line": 1858,
+      "kind": "select",
+      "input": "SELECT * FROM events(SELECT 1)",
+      "posthog": "error"
+    },
+    {
+      "line": 1859,
+      "kind": "select",
+      "input": "SELECT * FROM numbers(SELECT 1)",
+      "posthog": "error"
+    },
+    {
+      "line": 1860,
+      "kind": "select",
+      "input": "SELECT * FROM a(b, SELECT 1)",
+      "posthog": "error"
+    },
+    {
+      "line": 1869,
+      "kind": "select",
+      "input": "SELECT * FROM a((SELECT 1))",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1870,
+      "kind": "select",
+      "input": "SELECT * FROM a(1, 2)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1871,
+      "kind": "select",
+      "input": "SELECT * FROM a(b)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1872,
+      "kind": "select",
+      "input": "SELECT * FROM a(x := 1)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1877,
+      "kind": "select",
+      "input": "\n                SELECT event, timestamp, e.distinct_id, p.id, p.properties.email\n                FROM events e\n                LEFT JOIN person_distinct_id pdi\n                ON pdi.distinct_id = e.distinct_id\n                LEFT JOIN persons p\n                ON p.id = pdi.person_id\n                ",
+      "posthog": "ok",
+      "canonical": "(select [f[\"event\"] f[\"timestamp\"] f[\"e\",\"distinct_id\"] f[\"p\",\"id\"] f[\"p\",\"properties\",\"email\"]] from[(t[\"events\"] \"e\") (left t[\"person_distinct_id\"] \"pdi\" on (= f[\"pdi\",\"distinct_id\"] f[\"e\",\"distinct_id\"])) (left t[\"persons\"] \"p\" on (= f[\"p\",\"id\"] f[\"pdi\",\"person_id\"]))])"
+    },
+    {
+      "line": 2548,
+      "kind": "select",
+      "input": "((select 1) intersect (select 2)) limit 3, 4",
+      "posthog": "outsideSubset",
+      "construct": "set op INTERSECT"
+    },
+    {
+      "line": 2554,
+      "kind": "select",
+      "input": "(select 1 offset 5) limit 3",
+      "posthog": "ok",
+      "canonical": "(select [1] limit 3 offset 5)"
+    },
+    {
+      "line": 2593,
+      "kind": "select",
+      "input": "select 1 where 1 == {1 ? hogql_val_1 : hogql_val_2}",
+      "posthog": "ok",
+      "canonical": "(select [1] where (= 1 {if(1 f[\"hogql_val_1\"] f[\"hogql_val_2\"])}))"
+    },
+    {
+      "line": 3197,
+      "kind": "select",
+      "input": "select event from <HogQLQuery query='select event from events' />",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3207,
+      "kind": "select",
+      "input": "select event from (<HogQLQuery query='select event from events' />)",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3212,
+      "kind": "select",
+      "input": "select event from <OuterQuery><HogQLQuery query='select event from events' /></OuterQuery>",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3239,
+      "kind": "select",
+      "input": "select event from <OuterQuery></OuterQuery>",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3247,
+      "kind": "select",
+      "input": "select event from <OuterQuery q='b'><HogQLQuery query='select event from events' /></OuterQuery>",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3289,
+      "kind": "select",
+      "input": "select event from <HogQLQuery query='select event from events' /> as a",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3301,
+      "kind": "select",
+      "input": "select event from <HogQLQuery query='select event from events' /> a",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 3383,
+      "kind": "select",
+      "input": "select <span>Hello World</span> from events",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3402,
+      "kind": "select",
+      "input": "select <span>Hello {event}</span> from events",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3423,
+      "kind": "select",
+      "input": "select <strong>hello world <strong>banana</strong></strong>",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3453,
+      "kind": "select",
+      "input": "select <em /> from events",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3481,
+      "kind": "select",
+      "input": "select <strong>{event} <em>asd</em></strong> from events",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3512,
+      "kind": "select",
+      "input": "select <strong><a href='https://google.com'>Hello <em>{event}</em></a>{'a'}</strong> from events",
+      "posthog": "outsideSubset",
+      "construct": "HogQLXTag"
+    },
+    {
+      "line": 3637,
+      "kind": "select",
+      "input": "select extract('string', 'other string') from events",
+      "posthog": "ok",
+      "canonical": "(select [extract(\"string\" \"other string\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3650,
+      "kind": "select",
+      "input": "select trim(LEADING 'fish' FROM event), trim(TRAILING 'fish' FROM event), trim(BOTH 'fish' FROM event) from events",
+      "posthog": "ok",
+      "canonical": "(select [trimLeft(f[\"event\"] \"fish\") trimRight(f[\"event\"] \"fish\") trim(f[\"event\"] \"fish\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3653,
+      "kind": "select",
+      "input": "select trimLeft(event, 'fish'), trimRight(event, 'fish'), trim(event, 'fish') from events",
+      "posthog": "ok",
+      "canonical": "(select [trimLeft(f[\"event\"] \"fish\") trimRight(f[\"event\"] \"fish\") trim(f[\"event\"] \"fish\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3658,
+      "kind": "select",
+      "input": "select TRIM (LEADING 'fish' FROM event), TRIM (TRAILING 'fish' FROM event), TRIM (BOTH 'fish' FROM event) from events",
+      "posthog": "ok",
+      "canonical": "(select [trimLeft(f[\"event\"] \"fish\") trimRight(f[\"event\"] \"fish\") trim(f[\"event\"] \"fish\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3663,
+      "kind": "select",
+      "input": "select TRIM (LEADING f'fi{'a'}sh' FROM event) from events",
+      "posthog": "ok",
+      "canonical": "(select [trimLeft(f[\"event\"] concat(\"fi\" \"a\" \"sh\"))] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3681,
+      "kind": "expr",
+      "input": "f'hello {event}'",
+      "posthog": "ok",
+      "canonical": "concat(\"hello \" f[\"event\"])"
+    },
+    {
+      "line": 3684,
+      "kind": "select",
+      "input": "select f'hello {event}' from events",
+      "posthog": "ok",
+      "canonical": "(select [concat(\"hello \" f[\"event\"])] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3689,
+      "kind": "expr",
+      "input": "a = f'aa {1 + call('string')}aa'",
+      "posthog": "ok",
+      "canonical": "(= f[\"a\"] concat(\"aa \" (+ 1 call(\"string\")) \"aa\"))"
+    },
+    {
+      "line": 3708,
+      "kind": "expr",
+      "input": "a = f'aa {1 + call(f'fi{one(more, time, 'stringy')}sh')}aa'",
+      "posthog": "ok",
+      "canonical": "(= f[\"a\"] concat(\"aa \" (+ 1 call(concat(\"fi\" one(f[\"more\"] f[\"time\"] \"stringy\") \"sh\"))) \"aa\"))"
+    },
+    {
+      "line": 3759,
+      "kind": "expr",
+      "input": "f'strings\\' to {'strings'}'",
+      "posthog": "ok",
+      "canonical": "concat(\"strings' to \" \"strings\")"
+    },
+    {
+      "line": 3766,
+      "kind": "expr",
+      "input": "f'strings\\{ to {'strings'}'",
+      "posthog": "ok",
+      "canonical": "concat(\"strings{ to \" \"strings\")"
+    },
+    {
+      "line": 3850,
+      "kind": "expr",
+      "input": "f(x := 1)",
+      "posthog": "outsideSubset",
+      "construct": "NamedArgument"
+    },
+    {
+      "line": 4474,
+      "kind": "select",
+      "input": "WITH cte (a, b) AS (SELECT 1, 2) SELECT * FROM cte",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4482,
+      "kind": "select",
+      "input": "WITH RECURSIVE events AS (SELECT * FROM posthog_event) SELECT * FROM events;",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"events\"])] with{\"events\"=(select [f[\"*\"]] from[(t[\"posthog_event\"])])})"
+    },
+    {
+      "line": 4505,
+      "kind": "select",
+      "input": "WITH x AS (SELECT 1) SELECT * FROM x;",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"x\"])] with{\"x\"=(select [1])})"
+    },
+    {
+      "line": 4512,
+      "kind": "select",
+      "input": "WITH x AS MATERIALIZED (SELECT 1) SELECT * FROM x;",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4519,
+      "kind": "select",
+      "input": "WITH x AS NOT MATERIALIZED (SELECT 1) SELECT * FROM x;",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"x\"])] with{\"x\"=(select [1])})"
+    },
+    {
+      "line": 4555,
+      "kind": "select",
+      "input": "WITH RECURSIVE x(a, b) AS (SELECT 1, 2) SELECT * FROM x;",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4562,
+      "kind": "select",
+      "input": "WITH RECURSIVE x(a, b) USING KEY (a) AS (SELECT 1, 2) SELECT * FROM x;",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4570,
+      "kind": "select",
+      "input": "WITH RECURSIVE x(a, b, c) USING KEY (a, b) AS (SELECT 1, 2, 3) SELECT * FROM x;",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4578,
+      "kind": "select",
+      "input": "WITH RECURSIVE x USING KEY (a) AS (SELECT 1) SELECT * FROM x;",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 4900,
+      "kind": "select",
+      "input": "select a, where",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"] f[\"where\"]])"
+    },
+    {
+      "line": 4901,
+      "kind": "select",
+      "input": "select a, having",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"] f[\"having\"]])"
+    },
+    {
+      "line": 4902,
+      "kind": "select",
+      "input": "select a, window x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"] (as f[\"window\"] \"x\")])"
+    },
+    {
+      "line": 4903,
+      "kind": "select",
+      "input": "select 1, window from events",
+      "posthog": "ok",
+      "canonical": "(select [1 f[\"window\"]] from[(t[\"events\"])])"
+    },
+    {
+      "line": 4911,
+      "kind": "select",
+      "input": "SELECT 1 LIMIT 1+1 % WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 4912,
+      "kind": "select",
+      "input": "SELECT a, b LIMIT c AND d % WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 4913,
+      "kind": "select",
+      "input": "SELECT 1 LIMIT 1+1 % 2 WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 4914,
+      "kind": "select",
+      "input": "SELECT 1 LIMIT a%b % WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 4915,
+      "kind": "select",
+      "input": "SELECT 1 LIMIT 5 % 2 + 3",
+      "posthog": "ok",
+      "canonical": "(select [1] limit (+ (% 5 2) 3))"
+    },
+    {
+      "line": 4916,
+      "kind": "select",
+      "input": "SELECT 1 LIMIT 1+1 % OFFSET 3",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 4960,
+      "kind": "select",
+      "input": "select x limit a by c limit d ?? e",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] limitBy(f[\"a\"] - [f[\"c\"]]) limit ifNull(f[\"d\"] f[\"e\"]))"
+    },
+    {
+      "line": 4961,
+      "kind": "select",
+      "input": "select x limit a by c offset d ?? e",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] limitBy(f[\"a\"] - [f[\"c\"]]) offset ifNull(f[\"d\"] f[\"e\"]))"
+    },
+    {
+      "line": 4962,
+      "kind": "select",
+      "input": "select x limit a by c limit 1 + 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] limitBy(f[\"a\"] - [f[\"c\"]]) limit (+ 1 1))"
+    },
+    {
+      "line": 4980,
+      "kind": "select",
+      "input": "select 1, limit () -> 2",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 4981,
+      "kind": "select",
+      "input": "select 1, where () -> 2",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 4982,
+      "kind": "select",
+      "input": "select 1, offset () -> 3",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 4983,
+      "kind": "select",
+      "input": "select 1, limit ()",
+      "posthog": "ok",
+      "canonical": "(select [1 limit()])"
+    },
+    {
+      "line": 4991,
+      "kind": "select",
+      "input": "select 1 offset a or b",
+      "posthog": "ok",
+      "canonical": "(select [1] offset (or f[\"a\"] f[\"b\"]))"
+    },
+    {
+      "line": 4992,
+      "kind": "select",
+      "input": "select 1 offset a ignore nulls",
+      "posthog": "ok",
+      "canonical": "(select [1] offset f[\"a\"])"
+    },
+    {
+      "line": 4993,
+      "kind": "select",
+      "input": "(select 1) offset a ?? b",
+      "posthog": "ok",
+      "canonical": "(select [1] offset ifNull(f[\"a\"] f[\"b\"]))"
+    },
+    {
+      "line": 5001,
+      "kind": "select",
+      "input": "select 1 from a unpivot ((x) for (c) in (d))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 5002,
+      "kind": "select",
+      "input": "select 1 from a pivot (s for (c) in (1))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5010,
+      "kind": "select",
+      "input": "select 1 from a join b pivot (x for y in (z))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5011,
+      "kind": "select",
+      "input": "select 1 from a, b pivot (x for y in (z))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5012,
+      "kind": "select",
+      "input": "select 1 from a join b on x pivot (s for t in (u))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5013,
+      "kind": "select",
+      "input": "select 1 from (a join b) pivot (x for y in (z))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5101,
+      "kind": "select",
+      "input": "select q, qualify ?. q",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5102,
+      "kind": "select",
+      "input": "select q, prewhere ?. q",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5103,
+      "kind": "select",
+      "input": "select q, prewhere :: q",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"] (cast f[\"prewhere\"] q)])"
+    },
+    {
+      "line": 5104,
+      "kind": "select",
+      "input": "select q, having ?. r",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5109,
+      "kind": "select",
+      "input": "select q, having y",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"]] having f[\"y\"])"
+    },
+    {
+      "line": 5114,
+      "kind": "select",
+      "input": "select q, from",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"] f[\"from\"]])"
+    },
+    {
+      "line": 5114,
+      "kind": "select",
+      "input": "select q, from + 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"] (+ f[\"from\"] 1)])"
+    },
+    {
+      "line": 5114,
+      "kind": "select",
+      "input": "select q, from()",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"] from()])"
+    },
+    {
+      "line": 5119,
+      "kind": "select",
+      "input": "select q, from t",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"]] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5126,
+      "kind": "select",
+      "input": "select q, qualify * ?. q",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5127,
+      "kind": "select",
+      "input": "select q, where * :: r",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"]] where (cast f[\"*\"] r))"
+    },
+    {
+      "line": 5128,
+      "kind": "select",
+      "input": "select q, having * ?. r",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5129,
+      "kind": "select",
+      "input": "select q, offset * ?. r",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 5134,
+      "kind": "select",
+      "input": "select q, where * r",
+      "posthog": "ok",
+      "canonical": "(select [f[\"q\"] (* f[\"where\"] f[\"r\"])])"
+    },
+    {
+      "line": 5140,
+      "kind": "select",
+      "input": "select 1 from a unpivot (m for (n)() in (p))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 5141,
+      "kind": "select",
+      "input": "select 1 from a pivot (m for (n)() in (p))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5142,
+      "kind": "select",
+      "input": "select 1 from a unpivot (m for (n) in (p))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 5150,
+      "kind": "select",
+      "input": "select 1 from a window w as (range between preceding)",
+      "posthog": "outsideSubset",
+      "construct": "window_exprs"
+    },
+    {
+      "line": 5151,
+      "kind": "select",
+      "input": "select 1 from a window w as (range between 1 preceding and 2 following)",
+      "posthog": "outsideSubset",
+      "construct": "window_exprs"
+    },
+    {
+      "line": 5159,
+      "kind": "select",
+      "input": "select 1 from a unpivot (m for n in p in (r))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 5160,
+      "kind": "select",
+      "input": "select 1 from a pivot (m for n in p in (r))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5161,
+      "kind": "select",
+      "input": "select 1 from a unpivot (m in n for p in (r))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 5162,
+      "kind": "select",
+      "input": "select 1 from a pivot (m for n in (r))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5170,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t PIVOT (a FOR b IN (c)) FINAL)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5171,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t PIVOT (a FOR b IN (c)) SAMPLE 1)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5172,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t UNPIVOT (a FOR b IN (c)) FINAL)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5173,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (a FOR b IN (c)) FINAL",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5174,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (a FOR b IN (c)) AS x",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5175,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (a FOR b IN (c)) x",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5176,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (a FOR b IN (c)) AS x PIVOT (d FOR e IN (f))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5177,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (a FOR b IN (c)) JOIN u ON x",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5225,
+      "kind": "select",
+      "input": "select 1 as team_id from t",
+      "posthog": "error"
+    },
+    {
+      "line": 5226,
+      "kind": "select",
+      "input": "select 1 team_id from t",
+      "posthog": "error"
+    },
+    {
+      "line": 5227,
+      "kind": "select",
+      "input": "select team_id : 1 from t",
+      "posthog": "error"
+    },
+    {
+      "line": 5228,
+      "kind": "select",
+      "input": "select * from t as team_id",
+      "posthog": "error"
+    },
+    {
+      "line": 5229,
+      "kind": "select",
+      "input": "select * from t team_id",
+      "posthog": "error"
+    },
+    {
+      "line": 5235,
+      "kind": "select",
+      "input": "select 1 as \"team_id\" from t",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"team_id\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5236,
+      "kind": "select",
+      "input": "select 1 \"team_id\" from t",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"team_id\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5237,
+      "kind": "select",
+      "input": "select * from t as \"team_id\"",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"] \"team_id\")])"
+    },
+    {
+      "line": 5243,
+      "kind": "select",
+      "input": "SELECT 1 SETTINGS x = 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5243,
+      "kind": "select",
+      "input": "SELECT TOP 5 x FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5254,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS 1.5 PRECEDING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows 1.5 preceding -)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5255,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS '5' PRECEDING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows \"5\" preceding -)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5256,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS 2 PRECEDING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows 2 preceding -)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5425,
+      "kind": "expr",
+      "input": "a between 1 and 2",
+      "posthog": "ok",
+      "canonical": "(between f[\"a\"] 1 2)"
+    },
+    {
+      "line": 5492,
+      "kind": "select",
+      "input": "select 1 from f(y := 1 as x [1])",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5492,
+      "kind": "select",
+      "input": "select f(y := 1 as x [1])",
+      "posthog": "outsideSubset",
+      "construct": "NamedArgument"
+    },
+    {
+      "line": 5530,
+      "kind": "select",
+      "input": "select a, where * limit 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] where f[\"*\"] limit 1)"
+    },
+    {
+      "line": 5531,
+      "kind": "select",
+      "input": "select a, where * with totals",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] where f[\"*\"])"
+    },
+    {
+      "line": 5532,
+      "kind": "select",
+      "input": "select a, prewhere * with totals",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 5533,
+      "kind": "select",
+      "input": "select a, where * group by x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] where f[\"*\"] group[f[\"x\"]])"
+    },
+    {
+      "line": 5534,
+      "kind": "select",
+      "input": "select a, where * order by x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] where f[\"*\"] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 5535,
+      "kind": "select",
+      "input": "select a, having * limit 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] having f[\"*\"] limit 1)"
+    },
+    {
+      "line": 5536,
+      "kind": "select",
+      "input": "select a, qualify * limit 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] qualify f[\"*\"] limit 1)"
+    },
+    {
+      "line": 5582,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS a = b PRECEDING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows (= f[\"a\"] f[\"b\"]) preceding -)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5583,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS a AND b FOLLOWING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows (and f[\"a\"] f[\"b\"]) following -)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5584,
+      "kind": "select",
+      "input": "SELECT count() OVER (ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t",
+      "posthog": "ok",
+      "canonical": "(select [count() over(p:[];o:[];rows 1 preceding 1 following)] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5593,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ANTI ASOF JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5594,
+      "kind": "select",
+      "input": "SELECT 1 FROM a SEMI ASOF JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5595,
+      "kind": "select",
+      "input": "SELECT 1 FROM a SEMI ANTI JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5596,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ALL ANTI JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5597,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ALL ASOF JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5598,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ALL ANY JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5605,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ASOF JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join ASOF INNER JOIN"
+    },
+    {
+      "line": 5606,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ASOF ANTI JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join ASOF ANTI JOIN"
+    },
+    {
+      "line": 5607,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ASOF SEMI JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join ASOF SEMI JOIN"
+    },
+    {
+      "line": 5608,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ASOF LEFT JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join LEFT ASOF JOIN"
+    },
+    {
+      "line": 5609,
+      "kind": "select",
+      "input": "SELECT 1 FROM a SEMI LEFT JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join LEFT SEMI JOIN"
+    },
+    {
+      "line": 5616,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY ALL, b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"ALL\"] f[\"b\"]])"
+    },
+    {
+      "line": 5617,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY ALL.x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"ALL\",\"x\"]])"
+    },
+    {
+      "line": 5618,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY ALL + 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[(+ f[\"ALL\"] 1)])"
+    },
+    {
+      "line": 5619,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY ALL[1]",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"ALL\"][1]])"
+    },
+    {
+      "line": 5620,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY ALL()",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[ALL()])"
+    },
+    {
+      "line": 5630,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH ROLLUP WITH CUBE",
+      "posthog": "error"
+    },
+    {
+      "line": 5631,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH ROLLUP WITH ROLLUP",
+      "posthog": "error"
+    },
+    {
+      "line": 5632,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH TOTALS WITH ROLLUP",
+      "posthog": "error"
+    },
+    {
+      "line": 5633,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH TOTALS WITH TOTALS",
+      "posthog": "error"
+    },
+    {
+      "line": 5640,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH ROLLUP",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"a\"]])"
+    },
+    {
+      "line": 5641,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH CUBE",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"a\"]])"
+    },
+    {
+      "line": 5642,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH TOTALS",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"a\"]])"
+    },
+    {
+      "line": 5643,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH ROLLUP WITH TOTALS",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"a\"]])"
+    },
+    {
+      "line": 5644,
+      "kind": "select",
+      "input": "SELECT a FROM t GROUP BY a WITH CUBE WITH TOTALS",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"t\"])] group[f[\"a\"]])"
+    },
+    {
+      "line": 5678,
+      "kind": "select",
+      "input": "WITH 1 AS x, (SELECT 1) AS y SELECT x, y",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5679,
+      "kind": "select",
+      "input": "WITH (SELECT 1) AS x, (SELECT 2) AS y SELECT x, y",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5680,
+      "kind": "select",
+      "input": "WITH 1 AS x, (a + b) AS y SELECT y",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5681,
+      "kind": "select",
+      "input": "WITH 1 AS x, (1) AS y SELECT y",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5682,
+      "kind": "select",
+      "input": "WITH 1 AS a, (x -> x + 1) AS f SELECT f(a)",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5683,
+      "kind": "select",
+      "input": "WITH count() AS c, (x -> x + 1) AS f SELECT f(c)",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 5690,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY CUBE(a), ROLLUP(b)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] group[CUBE(f[\"a\"]) ROLLUP(f[\"b\"])])"
+    },
+    {
+      "line": 5691,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY CUBE(a), b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] group[CUBE(f[\"a\"]) f[\"b\"]])"
+    },
+    {
+      "line": 5692,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY ROLLUP(a), b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] group[ROLLUP(f[\"a\"]) f[\"b\"]])"
+    },
+    {
+      "line": 5693,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY a, CUBE(b)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] group[f[\"a\"] CUBE(f[\"b\"])])"
+    },
+    {
+      "line": 5698,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY CUBE(a)",
+      "posthog": "outsideSubset",
+      "construct": "group mode cube"
+    },
+    {
+      "line": 5699,
+      "kind": "select",
+      "input": "SELECT * FROM t GROUP BY ROLLUP(a)",
+      "posthog": "outsideSubset",
+      "construct": "group mode rollup"
+    },
+    {
+      "line": 5706,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1,",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 5707,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b USING (x),",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 5708,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1 JOIN c ON 1,",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 5757,
+      "kind": "select",
+      "input": "SELECT 1 GROUP BY CUBE()",
+      "posthog": "ok",
+      "canonical": "(select [1] group[CUBE()])"
+    },
+    {
+      "line": 5757,
+      "kind": "select",
+      "input": "SELECT 1 GROUP BY ROLLUP()",
+      "posthog": "ok",
+      "canonical": "(select [1] group[ROLLUP()])"
+    },
+    {
+      "line": 5804,
+      "kind": "select",
+      "input": "SELECT a AS except FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5805,
+      "kind": "select",
+      "input": "SELECT a AS intersect FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5806,
+      "kind": "select",
+      "input": "SELECT a AS inf FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5807,
+      "kind": "select",
+      "input": "SELECT a AS nan FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5808,
+      "kind": "select",
+      "input": "SELECT a AS fn FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5809,
+      "kind": "select",
+      "input": "SELECT a AS let FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5811,
+      "kind": "select",
+      "input": "SELECT * FROM except.x",
+      "posthog": "error"
+    },
+    {
+      "line": 5812,
+      "kind": "select",
+      "input": "SELECT * FROM x.except",
+      "posthog": "error"
+    },
+    {
+      "line": 5813,
+      "kind": "select",
+      "input": "SELECT * FROM null.x",
+      "posthog": "error"
+    },
+    {
+      "line": 5814,
+      "kind": "select",
+      "input": "SELECT * FROM fn.x",
+      "posthog": "error"
+    },
+    {
+      "line": 5816,
+      "kind": "select",
+      "input": "SELECT 1 FROM t WHERE a.except",
+      "posthog": "error"
+    },
+    {
+      "line": 5818,
+      "kind": "select",
+      "input": "WITH x (except, intersect) AS (SELECT 1, 2) SELECT * FROM x",
+      "posthog": "error"
+    },
+    {
+      "line": 5819,
+      "kind": "select",
+      "input": "WITH x (a, null) AS (SELECT 1, 2) SELECT * FROM x",
+      "posthog": "error"
+    },
+    {
+      "line": 5821,
+      "kind": "select",
+      "input": "SELECT a FROM (SELECT 1) AS x (except)",
+      "posthog": "error"
+    },
+    {
+      "line": 5831,
+      "kind": "select",
+      "input": "select.from",
+      "posthog": "error"
+    },
+    {
+      "line": 5832,
+      "kind": "select",
+      "input": "SELECT a AS case FROM t",
+      "posthog": "ok",
+      "canonical": "(select [(as f[\"a\"] \"case\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5833,
+      "kind": "select",
+      "input": "SELECT a AS day FROM t",
+      "posthog": "ok",
+      "canonical": "(select [(as f[\"a\"] \"day\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5843,
+      "kind": "select",
+      "input": "SELECT * REPLACE (b AS a) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 5901,
+      "kind": "select",
+      "input": "WITH a AS 1 SELECT a",
+      "posthog": "error"
+    },
+    {
+      "line": 5902,
+      "kind": "select",
+      "input": "WITH 1 + 1 AS 1 SELECT 1",
+      "posthog": "error"
+    },
+    {
+      "line": 5903,
+      "kind": "select",
+      "input": "WITH 1 + 1 AS 'foo' SELECT 'foo'",
+      "posthog": "error"
+    },
+    {
+      "line": 5921,
+      "kind": "select",
+      "input": "SELECT a FROM t LIMIT 1 WITH TIES OFFSET 2",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 5922,
+      "kind": "select",
+      "input": "SELECT a FROM t LIMIT 1, 2 WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 5923,
+      "kind": "select",
+      "input": "SELECT a FROM t LIMIT 1 WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 5930,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (s FOR a IN (1) b IN (2))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5931,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (sum(x) FOR y IN (1) (2) IN (3))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5932,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (sum(x) FOR y IN (1, 2))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5933,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (sum(x) FOR (y, z) IN ((a, b), (c, d)))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 5957,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE (a AS LAMBDA y: y+1)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 5958,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE (a AS y -> y+1)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 5964,
+      "kind": "select",
+      "input": "SELECT a AS my_alias FROM t",
+      "posthog": "ok",
+      "canonical": "(select [(as f[\"a\"] \"my_alias\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5965,
+      "kind": "select",
+      "input": "SELECT a AS \"my alias\" FROM t",
+      "posthog": "ok",
+      "canonical": "(select [(as f[\"a\"] \"my alias\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 5966,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE (a AS 5)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 5974,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag /> AS y)",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 5975,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag /> JOIN b ON x)",
+      "posthog": "outsideSubset",
+      "construct": "table HogQLXTag"
+    },
+    {
+      "line": 5976,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag /> FINAL)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5982,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag />) AS x",
+      "posthog": "error"
+    },
+    {
+      "line": 5983,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag />) x",
+      "posthog": "error"
+    },
+    {
+      "line": 5984,
+      "kind": "select",
+      "input": "SELECT 1 FROM (<Tag />) FINAL",
+      "posthog": "error"
+    },
+    {
+      "line": 6085,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t) AS x",
+      "posthog": "error"
+    },
+    {
+      "line": 6086,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t) x",
+      "posthog": "error"
+    },
+    {
+      "line": 6087,
+      "kind": "select",
+      "input": "SELECT 1 FROM ((t)) AS x",
+      "posthog": "error"
+    },
+    {
+      "line": 6088,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t JOIN b ON x) AS y",
+      "posthog": "error"
+    },
+    {
+      "line": 6089,
+      "kind": "select",
+      "input": "SELECT 1 FROM (t) FINAL",
+      "posthog": "error"
+    },
+    {
+      "line": 6096,
+      "kind": "select",
+      "input": "SELECT 1 FROM t",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"t\"])])"
+    },
+    {
+      "line": 6097,
+      "kind": "select",
+      "input": "SELECT 1 FROM t AS x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"t\"] \"x\")])"
+    },
+    {
+      "line": 6098,
+      "kind": "select",
+      "input": "SELECT 1 FROM (SELECT 1)",
+      "posthog": "ok",
+      "canonical": "(select [1] from[((select [1]))])"
+    },
+    {
+      "line": 6099,
+      "kind": "select",
+      "input": "SELECT 1 FROM (SELECT 1) AS x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[((select [1]) \"x\")])"
+    },
+    {
+      "line": 6133,
+      "kind": "select",
+      "input": "SELECT 1 FROM t SAMPLE .5",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6134,
+      "kind": "select",
+      "input": "SELECT 1 FROM t SAMPLE .04",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6135,
+      "kind": "select",
+      "input": "SELECT 1 FROM t SAMPLE .5 / 2",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6136,
+      "kind": "select",
+      "input": "SELECT 1 FROM t SAMPLE 1 / .04",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6145,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE a",
+      "posthog": "error"
+    },
+    {
+      "line": 6146,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE x.y",
+      "posthog": "error"
+    },
+    {
+      "line": 6147,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 1/{p}",
+      "posthog": "error"
+    },
+    {
+      "line": 6148,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 1+1",
+      "posthog": "error"
+    },
+    {
+      "line": 6155,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 1",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6156,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 1/2",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6157,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE {p}",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6158,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 0.5",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6159,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 1 OFFSET 2",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6173,
+      "kind": "select",
+      "input": "SELECT 1 FROM a INNER LEFT JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6174,
+      "kind": "select",
+      "input": "SELECT 1 FROM a INNER OUTER JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6175,
+      "kind": "select",
+      "input": "SELECT 1 FROM a INNER INNER JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6176,
+      "kind": "select",
+      "input": "SELECT 1 FROM a LEFT OUTER LEFT JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6177,
+      "kind": "select",
+      "input": "SELECT 1 FROM a FULL INNER JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6184,
+      "kind": "select",
+      "input": "SELECT 1 FROM a JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6185,
+      "kind": "select",
+      "input": "SELECT 1 FROM a INNER JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6186,
+      "kind": "select",
+      "input": "SELECT 1 FROM a LEFT JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (left t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6187,
+      "kind": "select",
+      "input": "SELECT 1 FROM a RIGHT JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join RIGHT JOIN"
+    },
+    {
+      "line": 6188,
+      "kind": "select",
+      "input": "SELECT 1 FROM a LEFT OUTER JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (left t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6189,
+      "kind": "select",
+      "input": "SELECT 1 FROM a FULL JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join FULL JOIN"
+    },
+    {
+      "line": 6190,
+      "kind": "select",
+      "input": "SELECT 1 FROM a FULL OUTER JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join FULL OUTER JOIN"
+    },
+    {
+      "line": 6191,
+      "kind": "select",
+      "input": "SELECT 1 FROM a INNER ALL JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join ALL INNER JOIN"
+    },
+    {
+      "line": 6192,
+      "kind": "select",
+      "input": "SELECT 1 FROM a ALL INNER JOIN b ON 1",
+      "posthog": "outsideSubset",
+      "construct": "join ALL INNER JOIN"
+    },
+    {
+      "line": 6222,
+      "kind": "select",
+      "input": "SELECT * FROM t AS x ()",
+      "posthog": "error"
+    },
+    {
+      "line": 6223,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE ()",
+      "posthog": "error"
+    },
+    {
+      "line": 6239,
+      "kind": "select",
+      "input": "SELECT * FROM t AS x (a)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6240,
+      "kind": "select",
+      "input": "SELECT * FROM t AS x (a, b)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6241,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE (a AS b)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 6242,
+      "kind": "select",
+      "input": "SELECT 1 ORDER BY x INTERPOLATE",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 6255,
+      "kind": "select",
+      "input": "SELECT 0x AS y",
+      "posthog": "error"
+    },
+    {
+      "line": 6256,
+      "kind": "select",
+      "input": "SELECT 0x + 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6264,
+      "kind": "select",
+      "input": "SELECT 0x1",
+      "posthog": "ok",
+      "canonical": "(select [1])"
+    },
+    {
+      "line": 6264,
+      "kind": "select",
+      "input": "SELECT 0xFF",
+      "posthog": "ok",
+      "canonical": "(select [255])"
+    },
+    {
+      "line": 6264,
+      "kind": "select",
+      "input": "SELECT 0xaB",
+      "posthog": "ok",
+      "canonical": "(select [171])"
+    },
+    {
+      "line": 6350,
+      "kind": "select",
+      "input": "SELECT * FROM t UNPIVOT (val FOR month IN (a, b))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 6351,
+      "kind": "select",
+      "input": "SELECT * FROM t UNPIVOT INCLUDE NULLS (val FOR month IN (a, b))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 6379,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b JOIN c ON 1 ON 2",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 2) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 6380,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b JOIN c ON a.x=b.x ON b.y=c.y",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on (= f[\"b\",\"y\"] f[\"c\",\"y\"])) (inner t[\"c\"] on (= f[\"a\",\"x\"] f[\"b\",\"x\"]))])"
+    },
+    {
+      "line": 6381,
+      "kind": "select",
+      "input": "SELECT * FROM a INNER JOIN b INNER JOIN c ON 1 ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 6382,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b JOIN c USING (x) USING (y)",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 6383,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b JOIN c JOIN d ON 1 ON 2 ON 3",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 3) (inner t[\"c\"] on 2) (inner t[\"d\"] on 1)])"
+    },
+    {
+      "line": 6390,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1 JOIN c ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 6391,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6392,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b USING (x)",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 6505,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6507,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) + c IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6508,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) * c IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6510,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) AND c IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6512,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) LIKE c IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6514,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) (c) IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6517,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) NOT IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6519,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) c IN (d))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6520,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b) c IN (d) e IN (f))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6522,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(1 FOR a IN (b))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6541,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1) GROUP BY)",
+      "posthog": "error"
+    },
+    {
+      "line": 6542,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1) GROUP BY ) AS p",
+      "posthog": "error"
+    },
+    {
+      "line": 6550,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1) GROUP BY a)",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6551,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1) GROUP BY a, c)",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6552,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1) GROUP BY a,)",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6553,
+      "kind": "select",
+      "input": "SELECT * FROM t PIVOT(sum(a) FOR b IN (1))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 6660,
+      "kind": "select",
+      "input": "SELECT a IN COHORT, b FROM t",
+      "posthog": "ok",
+      "canonical": "(select [(in f[\"a\"] f[\"COHORT\"]) f[\"b\"]] from[(t[\"t\"])])"
+    },
+    {
+      "line": 6661,
+      "kind": "select",
+      "input": "SELECT * FROM t WHERE x IN cohort",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] where (in f[\"x\"] f[\"cohort\"]))"
+    },
+    {
+      "line": 6662,
+      "kind": "select",
+      "input": "SELECT * FROM t WHERE x IN cohort GROUP BY y",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] where (in f[\"x\"] f[\"cohort\"]) group[f[\"y\"]])"
+    },
+    {
+      "line": 6663,
+      "kind": "select",
+      "input": "SELECT * FROM t WHERE x IN cohort ORDER BY y",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"t\"])] where (in f[\"x\"] f[\"cohort\"]) order[(asc f[\"y\"])])"
+    },
+    {
+      "line": 6664,
+      "kind": "select",
+      "input": "SELECT a IN cohort LIMIT 1",
+      "posthog": "ok",
+      "canonical": "(select [(in f[\"a\"] f[\"cohort\"])] limit 1)"
+    },
+    {
+      "line": 6690,
+      "kind": "select",
+      "input": "select",
+      "posthog": "error"
+    },
+    {
+      "line": 6704,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y",
+      "posthog": "error"
+    },
+    {
+      "line": 6705,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x = y, z",
+      "posthog": "error"
+    },
+    {
+      "line": 6713,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on f[\"x\"])])"
+    },
+    {
+      "line": 6714,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x = y",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on (= f[\"x\"] f[\"y\"]))])"
+    },
+    {
+      "line": 6715,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b USING (x, y)",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 6716,
+      "kind": "select",
+      "input": "SELECT * FROM a CROSS JOIN b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (cross t[\"b\"])])"
+    },
+    {
+      "line": 6717,
+      "kind": "select",
+      "input": "SELECT * FROM a, b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (cross t[\"b\"])])"
+    },
+    {
+      "line": 6726,
+      "kind": "select",
+      "input": "SELECT 0 FROM a JOIN a ON '', a a",
+      "posthog": "ok",
+      "canonical": "(select [0] from[(t[\"a\"]) (inner t[\"a\"] on \"\") (cross t[\"a\"] \"a\")])"
+    },
+    {
+      "line": 6727,
+      "kind": "select",
+      "input": "SELECT 1 FROM a JOIN b ON 1, c c",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (inner t[\"b\"] on 1) (cross t[\"c\"] \"c\")])"
+    },
+    {
+      "line": 6728,
+      "kind": "select",
+      "input": "SELECT 0 FROM a JOIN a ON x = y, b b",
+      "posthog": "ok",
+      "canonical": "(select [0] from[(t[\"a\"]) (inner t[\"a\"] on (= f[\"x\"] f[\"y\"])) (cross t[\"b\"] \"b\")])"
+    },
+    {
+      "line": 6729,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y FINAL",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 6730,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y z, w",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on f[\"x\"]) (cross t[\"y\"] \"z\") (cross t[\"w\"])])"
+    },
+    {
+      "line": 6731,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, (select 1) s",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on f[\"x\"]) (cross (select [1]) \"s\")])"
+    },
+    {
+      "line": 6740,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y AS z",
+      "posthog": "error"
+    },
+    {
+      "line": 6741,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y.z",
+      "posthog": "error"
+    },
+    {
+      "line": 6742,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y SAMPLE 0.1",
+      "posthog": "error"
+    },
+    {
+      "line": 6743,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y, z",
+      "posthog": "error"
+    },
+    {
+      "line": 6744,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, y team_id",
+      "posthog": "error"
+    },
+    {
+      "line": 6745,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON x, c JOIN d ON y",
+      "posthog": "error"
+    },
+    {
+      "line": 6867,
+      "kind": "select",
+      "input": "SELECT * FROM x.true",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"x\",\"true\"])])"
+    },
+    {
+      "line": 6868,
+      "kind": "select",
+      "input": "SELECT * FROM x.false",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"x\",\"false\"])])"
+    },
+    {
+      "line": 6869,
+      "kind": "select",
+      "input": "WITH x(true, false) AS (SELECT 1, 2) SELECT * FROM x",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 6877,
+      "kind": "select",
+      "input": "SELECT * FROM t USING (a)",
+      "posthog": "error"
+    },
+    {
+      "line": 6878,
+      "kind": "select",
+      "input": "SELECT * FROM t USING (a, b)",
+      "posthog": "error"
+    },
+    {
+      "line": 6879,
+      "kind": "select",
+      "input": "SELECT * FROM t ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6880,
+      "kind": "select",
+      "input": "SELECT * FROM t AS x FINAL USING (a)",
+      "posthog": "error"
+    },
+    {
+      "line": 6881,
+      "kind": "select",
+      "input": "SELECT * FROM (SELECT 1) USING (a)",
+      "posthog": "error"
+    },
+    {
+      "line": 6882,
+      "kind": "select",
+      "input": "SELECT * FROM numbers(10) USING (a)",
+      "posthog": "error"
+    },
+    {
+      "line": 6883,
+      "kind": "select",
+      "input": "SELECT * FROM t SAMPLE 0.5 ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6884,
+      "kind": "select",
+      "input": "SELECT * FROM t FINAL ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6885,
+      "kind": "select",
+      "input": "SELECT 1 FROM a CROSS JOIN b ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6886,
+      "kind": "select",
+      "input": "SELECT 1 FROM a CROSS JOIN b USING (x)",
+      "posthog": "error"
+    },
+    {
+      "line": 6888,
+      "kind": "select",
+      "input": "SELECT * FROM (a JOIN b) ON 1",
+      "posthog": "error"
+    },
+    {
+      "line": 6889,
+      "kind": "select",
+      "input": "SELECT * FROM (a JOIN b) USING (x)",
+      "posthog": "error"
+    },
+    {
+      "line": 6890,
+      "kind": "select",
+      "input": "SELECT * FROM (a JOIN b) JOIN c ON 1 ON 2",
+      "posthog": "error"
+    },
+    {
+      "line": 6892,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1 ON 2",
+      "posthog": "error"
+    },
+    {
+      "line": 6893,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b JOIN c JOIN d ON 1 ON 2 ON 3 ON 4",
+      "posthog": "error"
+    },
+    {
+      "line": 6895,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b ON 1 CROSS JOIN c ON 2",
+      "posthog": "error"
+    },
+    {
+      "line": 6897,
+      "kind": "select",
+      "input": "SELECT * FROM t USING SAMPLE 0.5",
+      "posthog": "error"
+    },
+    {
+      "line": 6898,
+      "kind": "select",
+      "input": "SELECT * FROM t USING SAMPLE 0.5 OFFSET 0.1",
+      "posthog": "error"
+    },
+    {
+      "line": 6908,
+      "kind": "select",
+      "input": "SELECT * FROM a LEFT JOIN b ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (left t[\"b\"] on 1)])"
+    },
+    {
+      "line": 6913,
+      "kind": "select",
+      "input": "SELECT * FROM (a JOIN b) JOIN c ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"]) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 6914,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN (b JOIN c ON 1) ON 2",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"a\"]) (inner t[\"b\"] on 2) (inner t[\"c\"] on 1)])"
+    },
+    {
+      "line": 6916,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b USING (sample)",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 6923,
+      "kind": "select",
+      "input": "SELECT * EXCLUDE (null) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6924,
+      "kind": "select",
+      "input": "SELECT * EXCLUDE (inf) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6925,
+      "kind": "select",
+      "input": "SELECT * EXCLUDE (nan) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6926,
+      "kind": "select",
+      "input": "SELECT COLUMNS(* EXCLUDE (null)) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6927,
+      "kind": "select",
+      "input": "SELECT COLUMNS(* REPLACE (a AS null)) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6928,
+      "kind": "select",
+      "input": "SELECT COLUMNS(* REPLACE (a AS inf)) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6929,
+      "kind": "select",
+      "input": "SELECT COLUMNS(* REPLACE (a AS nan)) FROM t",
+      "posthog": "error"
+    },
+    {
+      "line": 6937,
+      "kind": "select",
+      "input": "SELECT * EXCLUDE (a) FROM t",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 6938,
+      "kind": "select",
+      "input": "SELECT * EXCLUDE (a.b) FROM t",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 6939,
+      "kind": "select",
+      "input": "SELECT COLUMNS(* REPLACE (a AS b)) FROM t",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 6971,
+      "kind": "select",
+      "input": "select a, from b, c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"]) (cross t[\"c\"])])"
+    },
+    {
+      "line": 6972,
+      "kind": "select",
+      "input": "select a, from b as c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"] \"c\")])"
+    },
+    {
+      "line": 7002,
+      "kind": "select",
+      "input": "select 1 from {}",
+      "posthog": "error"
+    },
+    {
+      "line": 7003,
+      "kind": "select",
+      "input": "select 1 from {1: 2}",
+      "posthog": "error"
+    },
+    {
+      "line": 7004,
+      "kind": "select",
+      "input": "select 1 from t sample {}",
+      "posthog": "error"
+    },
+    {
+      "line": 7005,
+      "kind": "select",
+      "input": "select 1 from t sample {1: 2}",
+      "posthog": "error"
+    },
+    {
+      "line": 7011,
+      "kind": "select",
+      "input": "select 1 from {x}",
+      "posthog": "outsideSubset",
+      "construct": "table Placeholder"
+    },
+    {
+      "line": 7012,
+      "kind": "select",
+      "input": "select 1 from t sample {x}",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 7057,
+      "kind": "select",
+      "input": "with",
+      "posthog": "error"
+    },
+    {
+      "line": 7076,
+      "kind": "select",
+      "input": "select 1 as materialized",
+      "posthog": "error"
+    },
+    {
+      "line": 7076,
+      "kind": "select",
+      "input": "select x from t as materialized",
+      "posthog": "error"
+    },
+    {
+      "line": 7076,
+      "kind": "select",
+      "input": "select materialized from t",
+      "posthog": "error"
+    },
+    {
+      "line": 7081,
+      "kind": "select",
+      "input": "with x as materialized (select 1) select 1 from x",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 7082,
+      "kind": "select",
+      "input": "with x as not materialized (select 1) select 1 from x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"x\"])] with{\"x\"=(select [1])})"
+    },
+    {
+      "line": 7279,
+      "kind": "select",
+      "input": "within",
+      "posthog": "error"
+    },
+    {
+      "line": 7279,
+      "kind": "select",
+      "input": "within()",
+      "posthog": "error"
+    },
+    {
+      "line": 7279,
+      "kind": "select",
+      "input": "within + 1",
+      "posthog": "error"
+    },
+    {
+      "line": 7282,
+      "kind": "select",
+      "input": "select within from t",
+      "posthog": "error"
+    },
+    {
+      "line": 7282,
+      "kind": "select",
+      "input": "select 1 as within from t",
+      "posthog": "error"
+    },
+    {
+      "line": 7282,
+      "kind": "select",
+      "input": "select x from t as within",
+      "posthog": "error"
+    },
+    {
+      "line": 7285,
+      "kind": "select",
+      "input": "within ()",
+      "posthog": "error"
+    },
+    {
+      "line": 7289,
+      "kind": "expr",
+      "input": "f() within group (order by x)",
+      "posthog": "ok",
+      "canonical": "f()()"
+    },
+    {
+      "line": 7290,
+      "kind": "select",
+      "input": "select f() within group (order by x) from t",
+      "posthog": "ok",
+      "canonical": "(select [f()()] from[(t[\"t\"])])"
+    },
+    {
+      "line": 7390,
+      "kind": "select",
+      "input": "select a from b, from c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"]) (cross t[\"from\"] \"c\")])"
+    },
+    {
+      "line": 7391,
+      "kind": "select",
+      "input": "select * from from x",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"from\"] \"x\")])"
+    },
+    {
+      "line": 7392,
+      "kind": "select",
+      "input": "select 1 from a, from b, from(c)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 7393,
+      "kind": "select",
+      "input": "select 1 from a join from b on 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (inner t[\"from\"] \"b\" on 1)])"
+    },
+    {
+      "line": 7394,
+      "kind": "select",
+      "input": "select 1 from from c",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"from\"] \"c\")])"
+    },
+    {
+      "line": 7395,
+      "kind": "select",
+      "input": "select x from t1, from t2, from t3",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"t1\"]) (cross t[\"from\"] \"t2\") (cross t[\"from\"] \"t3\")])"
+    },
+    {
+      "line": 7396,
+      "kind": "select",
+      "input": "select 1 from b as from",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"b\"] \"from\")])"
+    },
+    {
+      "line": 7398,
+      "kind": "select",
+      "input": "select a, from (b), from (c)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"] from(f[\"b\"])] from[(t[\"c\"])])"
+    },
+    {
+      "line": 7400,
+      "kind": "select",
+      "input": "select a, from b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"])])"
+    },
+    {
+      "line": 7402,
+      "kind": "select",
+      "input": "select a, from (b), c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"]) (cross t[\"c\"])])"
+    },
+    {
+      "line": 7403,
+      "kind": "select",
+      "input": "select a from b, c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[(t[\"b\"]) (cross t[\"c\"])])"
+    },
+    {
+      "line": 7404,
+      "kind": "select",
+      "input": "select a, from (select 1 from t), c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] from[((select [1] from[(t[\"t\"])])) (cross t[\"c\"])])"
+    },
+    {
+      "line": 7405,
+      "kind": "select",
+      "input": "select a, from b union all select c from d",
+      "posthog": "ok",
+      "canonical": "(union (select [f[\"a\"]] from[(t[\"b\"])]) (select [f[\"c\"]] from[(t[\"d\"])]))"
+    },
+    {
+      "line": 7416,
+      "kind": "select",
+      "input": "select from x",
+      "posthog": "error"
+    },
+    {
+      "line": 7417,
+      "kind": "select",
+      "input": "select a, from b, from c",
+      "posthog": "error"
+    },
+    {
+      "line": 7418,
+      "kind": "select",
+      "input": "select a, from b, from (c)",
+      "posthog": "error"
+    },
+    {
+      "line": 7419,
+      "kind": "select",
+      "input": "select a, from b, x, from (c)",
+      "posthog": "error"
+    },
+    {
+      "line": 7420,
+      "kind": "select",
+      "input": "select a, from b, from c, from d",
+      "posthog": "error"
+    },
+    {
+      "line": 7435,
+      "kind": "select",
+      "input": "select x from a join b on 1,",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 7436,
+      "kind": "select",
+      "input": "select x from a left join b on 1,",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (left t[\"b\"] on 1)])"
+    },
+    {
+      "line": 7437,
+      "kind": "select",
+      "input": "select x from a join b using c,",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 7438,
+      "kind": "select",
+      "input": "select x from a join b using (c),",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 7439,
+      "kind": "select",
+      "input": "select x from (a join b on 1,)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 7440,
+      "kind": "select",
+      "input": "select x from a join b using a, b,",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 7442,
+      "kind": "select",
+      "input": "select x from a, b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (cross t[\"b\"])])"
+    },
+    {
+      "line": 7443,
+      "kind": "select",
+      "input": "select x from a join b on 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (inner t[\"b\"] on 1)])"
+    },
+    {
+      "line": 7444,
+      "kind": "select",
+      "input": "select x from a join b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (inner t[\"b\"])])"
+    },
+    {
+      "line": 7445,
+      "kind": "select",
+      "input": "select x from a, b, c",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"]] from[(t[\"a\"]) (cross t[\"b\"]) (cross t[\"c\"])])"
+    },
+    {
+      "line": 7456,
+      "kind": "select",
+      "input": "select x from a, b,",
+      "posthog": "error"
+    },
+    {
+      "line": 7457,
+      "kind": "select",
+      "input": "select x from a cross join b,",
+      "posthog": "error"
+    },
+    {
+      "line": 7458,
+      "kind": "select",
+      "input": "select x from a join b,",
+      "posthog": "error"
+    },
+    {
+      "line": 7459,
+      "kind": "select",
+      "input": "select x from a positional join b,",
+      "posthog": "error"
+    },
+    {
+      "line": 7460,
+      "kind": "select",
+      "input": "select x from a join b on 1, c,",
+      "posthog": "error"
+    },
+    {
+      "line": 7461,
+      "kind": "select",
+      "input": "select x from a, from b,",
+      "posthog": "error"
+    },
+    {
+      "line": 7774,
+      "kind": "select",
+      "input": "SELECT DISTINCT",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]])"
+    },
+    {
+      "line": 7775,
+      "kind": "select",
+      "input": "SELECT DISTINCT, a",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"] f[\"a\"]])"
+    },
+    {
+      "line": 7776,
+      "kind": "select",
+      "input": "SELECT DISTINCT ORDER BY 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] order[(asc 1)])"
+    },
+    {
+      "line": 7777,
+      "kind": "select",
+      "input": "SELECT DISTINCT GROUP BY 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] group[1])"
+    },
+    {
+      "line": 7778,
+      "kind": "select",
+      "input": "SELECT DISTINCT WHERE 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] where 1)"
+    },
+    {
+      "line": 7779,
+      "kind": "select",
+      "input": "SELECT DISTINCT HAVING 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] having 1)"
+    },
+    {
+      "line": 7780,
+      "kind": "select",
+      "input": "SELECT DISTINCT LIMIT 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] limit 1)"
+    },
+    {
+      "line": 7781,
+      "kind": "select",
+      "input": "SELECT DISTINCT group by 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"DISTINCT\"]] group[1])"
+    },
+    {
+      "line": 7791,
+      "kind": "select",
+      "input": "SELECT DISTINCT a",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"a\"]])"
+    },
+    {
+      "line": 7792,
+      "kind": "select",
+      "input": "SELECT DISTINCT a, b",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"a\"] f[\"b\"]])"
+    },
+    {
+      "line": 7793,
+      "kind": "select",
+      "input": "SELECT DISTINCT *",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"*\"]])"
+    },
+    {
+      "line": 7794,
+      "kind": "select",
+      "input": "SELECT DISTINCT day",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"day\"]])"
+    },
+    {
+      "line": 7795,
+      "kind": "select",
+      "input": "SELECT DISTINCT group",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"group\"]])"
+    },
+    {
+      "line": 7811,
+      "kind": "select",
+      "input": "SELECT distinct()",
+      "posthog": "ok",
+      "canonical": "(select [distinct()])"
+    },
+    {
+      "line": 7811,
+      "kind": "select",
+      "input": "SELECT distinct() FROM a",
+      "posthog": "ok",
+      "canonical": "(select [distinct()] from[(t[\"a\"])])"
+    },
+    {
+      "line": 7814,
+      "kind": "select",
+      "input": "SELECT distinct(x)",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"x\"]])"
+    },
+    {
+      "line": 7814,
+      "kind": "select",
+      "input": "SELECT distinct(x), y",
+      "posthog": "ok",
+      "canonical": "(select distinct [f[\"x\"] f[\"y\"]])"
+    },
+    {
+      "line": 7865,
+      "kind": "select",
+      "input": "select 1 as lambda",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"lambda\")])"
+    },
+    {
+      "line": 7865,
+      "kind": "select",
+      "input": "select 1 as lambda, 2",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"lambda\") 2])"
+    },
+    {
+      "line": 7865,
+      "kind": "select",
+      "input": "select 1 as lambda from t",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"lambda\")] from[(t[\"t\"])])"
+    },
+    {
+      "line": 7907,
+      "kind": "select",
+      "input": "select 1 order by a with fill interpolate (b)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"a\"])])"
+    },
+    {
+      "line": 7908,
+      "kind": "select",
+      "input": "select 1 order by a with fill interpolate (b as 5)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"a\"])])"
+    },
+    {
+      "line": 7909,
+      "kind": "select",
+      "input": "select 1 order by a with fill interpolate (b, c)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"a\"])])"
+    },
+    {
+      "line": 7910,
+      "kind": "select",
+      "input": "select 1 order by a with fill interpolate (b as c, d)",
+      "posthog": "ok",
+      "canonical": "(select [1] order[(asc f[\"a\"])])"
+    },
+    {
+      "line": 7948,
+      "kind": "select",
+      "input": "select 1, from f, using sample 1",
+      "posthog": "error"
+    },
+    {
+      "line": 7949,
+      "kind": "select",
+      "input": "select 1, from f, array join x",
+      "posthog": "error"
+    },
+    {
+      "line": 7950,
+      "kind": "select",
+      "input": "select 1, from f, g, using sample 1",
+      "posthog": "error"
+    },
+    {
+      "line": 7951,
+      "kind": "select",
+      "input": "select 1, from f, g, array join x",
+      "posthog": "error"
+    },
+    {
+      "line": 7959,
+      "kind": "select",
+      "input": "select 1, from f, using",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"using\"])])"
+    },
+    {
+      "line": 7960,
+      "kind": "select",
+      "input": "select 1, from f, array",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"array\"])])"
+    },
+    {
+      "line": 7961,
+      "kind": "select",
+      "input": "select 1, from f, using x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"using\"] \"x\")])"
+    },
+    {
+      "line": 7962,
+      "kind": "select",
+      "input": "select 1, from f, array x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"array\"] \"x\")])"
+    },
+    {
+      "line": 7963,
+      "kind": "select",
+      "input": "select 1 from f, using sample 1",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 7964,
+      "kind": "select",
+      "input": "select 1 from f, array join x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"array\"]) (inner t[\"x\"])])"
+    },
+    {
+      "line": 7965,
+      "kind": "select",
+      "input": "select 1, from f, g",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"f\"]) (cross t[\"g\"])])"
+    },
+    {
+      "line": 8097,
+      "kind": "select",
+      "input": "(select from x)",
+      "posthog": "error"
+    },
+    {
+      "line": 8155,
+      "kind": "select",
+      "input": "select 1 from x t",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"x\"] \"t\")])"
+    },
+    {
+      "line": 8156,
+      "kind": "select",
+      "input": "select 1 from x a b",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"x\"] \"b\")])"
+    },
+    {
+      "line": 8157,
+      "kind": "select",
+      "input": "select 1 from x a b c",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"x\"] \"c\")])"
+    },
+    {
+      "line": 8158,
+      "kind": "select",
+      "input": "select 1 from x t format JSON",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"x\"] \"JSON\")])"
+    },
+    {
+      "line": 8159,
+      "kind": "select",
+      "input": "select 1 from x (c1, c2)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 8160,
+      "kind": "select",
+      "input": "select 1 from x a (c1) b (c2)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 8234,
+      "kind": "select",
+      "input": "select * exclude (a) from t",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 8235,
+      "kind": "select",
+      "input": "select (* replace (1 as b)) from t",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 8242,
+      "kind": "select",
+      "input": "select * exclude ('j') from t",
+      "posthog": "error"
+    },
+    {
+      "line": 8242,
+      "kind": "select",
+      "input": "select * replace (1 as b) from t",
+      "posthog": "error"
+    },
+    {
+      "line": 161,
+      "kind": "expr",
+      "input": "1",
+      "posthog": "ok",
+      "canonical": "1"
+    },
+    {
+      "line": 162,
+      "kind": "expr",
+      "input": "1.2",
+      "posthog": "ok",
+      "canonical": "1.2"
+    },
+    {
+      "line": 163,
+      "kind": "expr",
+      "input": "-1",
+      "posthog": "ok",
+      "canonical": "-1"
+    },
+    {
+      "line": 164,
+      "kind": "expr",
+      "input": "-1.1",
+      "posthog": "ok",
+      "canonical": "-1.1"
+    },
+    {
+      "line": 165,
+      "kind": "expr",
+      "input": "0",
+      "posthog": "ok",
+      "canonical": "0"
+    },
+    {
+      "line": 166,
+      "kind": "expr",
+      "input": "0.0",
+      "posthog": "ok",
+      "canonical": "0"
+    },
+    {
+      "line": 167,
+      "kind": "expr",
+      "input": "-inf",
+      "posthog": "ok",
+      "canonical": "\"-Infinity\""
+    },
+    {
+      "line": 168,
+      "kind": "expr",
+      "input": "inf",
+      "posthog": "ok",
+      "canonical": "\"Infinity\""
+    },
+    {
+      "line": 173,
+      "kind": "expr",
+      "input": "1e-18",
+      "posthog": "ok",
+      "canonical": "1e-18"
+    },
+    {
+      "line": 174,
+      "kind": "expr",
+      "input": "2.34e+20",
+      "posthog": "ok",
+      "canonical": "234000000000000000000"
+    },
+    {
+      "line": 217,
+      "kind": "select",
+      "input": "SELECT 9, 09, 011, 017, 018",
+      "posthog": "ok",
+      "canonical": "(select [9 9 11 17 18])"
+    },
+    {
+      "line": 241,
+      "kind": "select",
+      "input": "SELECT 0b1010, 0b11 + 1, 0b0",
+      "posthog": "ok",
+      "canonical": "(select [10 (+ 3 1) 0])"
+    },
+    {
+      "line": 262,
+      "kind": "select",
+      "input": "SELECT 1 FROM events WHERE id = 0b1010",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] where (= f[\"id\"] 10))"
+    },
+    {
+      "line": 269,
+      "kind": "select",
+      "input": "SELECT 0o11",
+      "posthog": "error"
+    },
+    {
+      "line": 270,
+      "kind": "select",
+      "input": "SELECT 0O11",
+      "posthog": "error"
+    },
+    {
+      "line": 271,
+      "kind": "select",
+      "input": "SELECT 0o11 + 1",
+      "posthog": "error"
+    },
+    {
+      "line": 272,
+      "kind": "select",
+      "input": "SELECT 1 FROM events WHERE id = 0o11",
+      "posthog": "error"
+    },
+    {
+      "line": 273,
+      "kind": "select",
+      "input": "SELECT 0o9",
+      "posthog": "error"
+    },
+    {
+      "line": 274,
+      "kind": "select",
+      "input": "SELECT -0o11",
+      "posthog": "error"
+    },
+    {
+      "line": 284,
+      "kind": "select",
+      "input": "SELECT 0b22",
+      "posthog": "error"
+    },
+    {
+      "line": 285,
+      "kind": "select",
+      "input": "SELECT 0b9",
+      "posthog": "error"
+    },
+    {
+      "line": 286,
+      "kind": "select",
+      "input": "SELECT 0b102",
+      "posthog": "error"
+    },
+    {
+      "line": 382,
+      "kind": "expr",
+      "input": "1 + 2",
+      "posthog": "ok",
+      "canonical": "(+ 1 2)"
+    },
+    {
+      "line": 393,
+      "kind": "expr",
+      "input": "true",
+      "posthog": "ok",
+      "canonical": "true"
+    },
+    {
+      "line": 394,
+      "kind": "expr",
+      "input": "TRUE",
+      "posthog": "ok",
+      "canonical": "true"
+    },
+    {
+      "line": 395,
+      "kind": "expr",
+      "input": "false",
+      "posthog": "ok",
+      "canonical": "false"
+    },
+    {
+      "line": 398,
+      "kind": "expr",
+      "input": "null",
+      "posthog": "ok",
+      "canonical": "null"
+    },
+    {
+      "line": 402,
+      "kind": "expr",
+      "input": "1 ?? 2",
+      "posthog": "ok",
+      "canonical": "ifNull(1 2)"
+    },
+    {
+      "line": 414,
+      "kind": "expr",
+      "input": "a?.b",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 424,
+      "kind": "expr",
+      "input": "a?.1",
+      "posthog": "outsideSubset",
+      "construct": "TupleAccess"
+    },
+    {
+      "line": 434,
+      "kind": "expr",
+      "input": "a?.b?.['c']",
+      "posthog": "outsideSubset",
+      "construct": "nullish access"
+    },
+    {
+      "line": 444,
+      "kind": "expr",
+      "input": "1 > 2 ? 1 : 2",
+      "posthog": "ok",
+      "canonical": "if((> 1 2) 1 2)"
+    },
+    {
+      "line": 460,
+      "kind": "expr",
+      "input": "[]",
+      "posthog": "ok",
+      "canonical": "array()"
+    },
+    {
+      "line": 461,
+      "kind": "expr",
+      "input": "[1]",
+      "posthog": "ok",
+      "canonical": "array(1)"
+    },
+    {
+      "line": 463,
+      "kind": "expr",
+      "input": "[1, avg()]",
+      "posthog": "ok",
+      "canonical": "array(1 avg())"
+    },
+    {
+      "line": 466,
+      "kind": "expr",
+      "input": "[1,]",
+      "posthog": "ok",
+      "canonical": "array(1)"
+    },
+    {
+      "line": 468,
+      "kind": "expr",
+      "input": "[1, avg(),]",
+      "posthog": "ok",
+      "canonical": "array(1 avg())"
+    },
+    {
+      "line": 472,
+      "kind": "expr",
+      "input": "properties['value']",
+      "posthog": "ok",
+      "canonical": "f[\"properties\"][\"value\"]"
+    },
+    {
+      "line": 479,
+      "kind": "expr",
+      "input": "properties[(select 'value')]",
+      "posthog": "ok",
+      "canonical": "f[\"properties\"][(select [\"value\"])]"
+    },
+    {
+      "line": 486,
+      "kind": "expr",
+      "input": "[1,2,3][1]",
+      "posthog": "ok",
+      "canonical": "array(1 2 3)[1]"
+    },
+    {
+      "line": 499,
+      "kind": "expr",
+      "input": "arr[1:3]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 507,
+      "kind": "expr",
+      "input": "arr[:3]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 515,
+      "kind": "expr",
+      "input": "arr[1:]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 523,
+      "kind": "expr",
+      "input": "arr[:]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 531,
+      "kind": "expr",
+      "input": "arr[(1 + 2):(-3)]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 543,
+      "kind": "expr",
+      "input": "arr[-5:]",
+      "posthog": "outsideSubset",
+      "construct": "ArraySlice"
+    },
+    {
+      "line": 553,
+      "kind": "expr",
+      "input": "(1, avg())",
+      "posthog": "ok",
+      "canonical": "tuple(1 avg())"
+    },
+    {
+      "line": 557,
+      "kind": "expr",
+      "input": "(1, avg(),)",
+      "posthog": "ok",
+      "canonical": "tuple(1 avg())"
+    },
+    {
+      "line": 561,
+      "kind": "expr",
+      "input": "(1,)",
+      "posthog": "ok",
+      "canonical": "tuple(1)"
+    },
+    {
+      "line": 565,
+      "kind": "expr",
+      "input": "(1)",
+      "posthog": "ok",
+      "canonical": "1"
+    },
+    {
+      "line": 569,
+      "kind": "expr",
+      "input": "(x, y) -> x * y",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 580,
+      "kind": "expr",
+      "input": "x, y -> x * y",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 591,
+      "kind": "expr",
+      "input": "(x) -> x * y",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 602,
+      "kind": "expr",
+      "input": "x -> x * y",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 613,
+      "kind": "expr",
+      "input": "lambda x: x * 2",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 624,
+      "kind": "expr",
+      "input": "lambda x, y: x * y",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 635,
+      "kind": "expr",
+      "input": "arrayMap(x -> x * 2)",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 651,
+      "kind": "expr",
+      "input": "arrayMap((x) -> x * 2)",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 667,
+      "kind": "expr",
+      "input": "arrayMap((x, y) -> x * y)",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 685,
+      "kind": "expr",
+      "input": "(x, y) -> { print('hello'); return x * y }",
+      "posthog": "outsideSubset",
+      "construct": "Lambda"
+    },
+    {
+      "line": 705,
+      "kind": "expr",
+      "input": "try_cast(1 AS Int64)",
+      "posthog": "ok",
+      "canonical": "(tryCast 1 int64)"
+    },
+    {
+      "line": 711,
+      "kind": "expr",
+      "input": "asd.asd(123)",
+      "posthog": "outsideSubset",
+      "construct": "ExprCall"
+    },
+    {
+      "line": 718,
+      "kind": "expr",
+      "input": "asd['asd'](123)",
+      "posthog": "outsideSubset",
+      "construct": "ExprCall"
+    },
+    {
+      "line": 725,
+      "kind": "expr",
+      "input": "(x -> x * 2)(3)",
+      "posthog": "outsideSubset",
+      "construct": "ExprCall"
+    },
+    {
+      "line": 739,
+      "kind": "expr",
+      "input": "asd.asd(select 1)",
+      "posthog": "outsideSubset",
+      "construct": "ExprCall"
+    },
+    {
+      "line": 746,
+      "kind": "expr",
+      "input": "sql(select 1)",
+      "posthog": "ok",
+      "canonical": "sql((select [1]))"
+    },
+    {
+      "line": 754,
+      "kind": "expr",
+      "input": "'null'",
+      "posthog": "ok",
+      "canonical": "\"null\""
+    },
+    {
+      "line": 755,
+      "kind": "expr",
+      "input": "'n''ull'",
+      "posthog": "ok",
+      "canonical": "\"n'ull\""
+    },
+    {
+      "line": 756,
+      "kind": "expr",
+      "input": "'n''''ull'",
+      "posthog": "ok",
+      "canonical": "\"n''ull\""
+    },
+    {
+      "line": 757,
+      "kind": "expr",
+      "input": "'n\null'",
+      "posthog": "ok",
+      "canonical": "\"n\\null\""
+    },
+    {
+      "line": 758,
+      "kind": "expr",
+      "input": "'n\\null'",
+      "posthog": "ok",
+      "canonical": "\"n\\null\""
+    },
+    {
+      "line": 759,
+      "kind": "expr",
+      "input": "'n\\\\ull'",
+      "posthog": "ok",
+      "canonical": "\"n\\\\ull\""
+    },
+    {
+      "line": 760,
+      "kind": "expr",
+      "input": "'\\x41'",
+      "posthog": "ok",
+      "canonical": "\"\\\\x41\""
+    },
+    {
+      "line": 761,
+      "kind": "expr",
+      "input": "'\\x61\\x62'",
+      "posthog": "ok",
+      "canonical": "\"\\\\x61\\\\x62\""
+    },
+    {
+      "line": 762,
+      "kind": "expr",
+      "input": "'\\x5a'",
+      "posthog": "ok",
+      "canonical": "\"\\\\x5a\""
+    },
+    {
+      "line": 765,
+      "kind": "expr",
+      "input": "'Infinity'",
+      "posthog": "ok",
+      "canonical": "\"Infinity\""
+    },
+    {
+      "line": 766,
+      "kind": "expr",
+      "input": "'-Infinity'",
+      "posthog": "ok",
+      "canonical": "\"-Infinity\""
+    },
+    {
+      "line": 767,
+      "kind": "expr",
+      "input": "'NaN'",
+      "posthog": "ok",
+      "canonical": "\"NaN\""
+    },
+    {
+      "line": 779,
+      "kind": "expr",
+      "input": "1 + -2",
+      "posthog": "ok",
+      "canonical": "(+ 1 -2)"
+    },
+    {
+      "line": 787,
+      "kind": "expr",
+      "input": "1 - 2",
+      "posthog": "ok",
+      "canonical": "(- 1 2)"
+    },
+    {
+      "line": 795,
+      "kind": "expr",
+      "input": "1 * 2",
+      "posthog": "ok",
+      "canonical": "(* 1 2)"
+    },
+    {
+      "line": 803,
+      "kind": "expr",
+      "input": "1 / 2",
+      "posthog": "ok",
+      "canonical": "(/ 1 2)"
+    },
+    {
+      "line": 811,
+      "kind": "expr",
+      "input": "1 % 2",
+      "posthog": "ok",
+      "canonical": "(% 1 2)"
+    },
+    {
+      "line": 819,
+      "kind": "expr",
+      "input": "1 + 2 + 2",
+      "posthog": "ok",
+      "canonical": "(+ (+ 1 2) 2)"
+    },
+    {
+      "line": 831,
+      "kind": "expr",
+      "input": "1 * 1 * 2",
+      "posthog": "ok",
+      "canonical": "(* (* 1 1) 2)"
+    },
+    {
+      "line": 843,
+      "kind": "expr",
+      "input": "1 + 1 * 2",
+      "posthog": "ok",
+      "canonical": "(+ 1 (* 1 2))"
+    },
+    {
+      "line": 855,
+      "kind": "expr",
+      "input": "1 * 1 + 2",
+      "posthog": "ok",
+      "canonical": "(+ (* 1 1) 2)"
+    },
+    {
+      "line": 869,
+      "kind": "expr",
+      "input": "1 = 2",
+      "posthog": "ok",
+      "canonical": "(= 1 2)"
+    },
+    {
+      "line": 877,
+      "kind": "expr",
+      "input": "1 == 2",
+      "posthog": "ok",
+      "canonical": "(= 1 2)"
+    },
+    {
+      "line": 885,
+      "kind": "expr",
+      "input": "1 != 2",
+      "posthog": "ok",
+      "canonical": "(!= 1 2)"
+    },
+    {
+      "line": 893,
+      "kind": "expr",
+      "input": "1 < 2",
+      "posthog": "ok",
+      "canonical": "(< 1 2)"
+    },
+    {
+      "line": 901,
+      "kind": "expr",
+      "input": "1 <= 2",
+      "posthog": "ok",
+      "canonical": "(<= 1 2)"
+    },
+    {
+      "line": 909,
+      "kind": "expr",
+      "input": "1 > 2",
+      "posthog": "ok",
+      "canonical": "(> 1 2)"
+    },
+    {
+      "line": 917,
+      "kind": "expr",
+      "input": "1 >= 2",
+      "posthog": "ok",
+      "canonical": "(>= 1 2)"
+    },
+    {
+      "line": 925,
+      "kind": "expr",
+      "input": "1 is distinct from 2",
+      "posthog": "ok",
+      "canonical": "(distinct 1 2)"
+    },
+    {
+      "line": 933,
+      "kind": "expr",
+      "input": "1 is not distinct from 2",
+      "posthog": "ok",
+      "canonical": "(notDistinct 1 2)"
+    },
+    {
+      "line": 942,
+      "kind": "expr",
+      "input": "1 <=> 2",
+      "posthog": "ok",
+      "canonical": "(notDistinct 1 2)"
+    },
+    {
+      "line": 952,
+      "kind": "select",
+      "input": "select 1 # mysql comment",
+      "posthog": "ok",
+      "canonical": "(select [1])"
+    },
+    {
+      "line": 956,
+      "kind": "select",
+      "input": "select 1 # comment\n, 2",
+      "posthog": "ok",
+      "canonical": "(select [1 2])"
+    },
+    {
+      "line": 961,
+      "kind": "select",
+      "input": "select #1",
+      "posthog": "outsideSubset",
+      "construct": "PositionalRef"
+    },
+    {
+      "line": 967,
+      "kind": "expr",
+      "input": "1 is null",
+      "posthog": "ok",
+      "canonical": "(isNull 1)"
+    },
+    {
+      "line": 976,
+      "kind": "expr",
+      "input": "1 is not null",
+      "posthog": "ok",
+      "canonical": "(isNotNull 1)"
+    },
+    {
+      "line": 987,
+      "kind": "expr",
+      "input": "1 like 'a%sd'",
+      "posthog": "ok",
+      "canonical": "(like 1 \"a%sd\")"
+    },
+    {
+      "line": 995,
+      "kind": "expr",
+      "input": "1 not like 'a%sd'",
+      "posthog": "ok",
+      "canonical": "(not like 1 \"a%sd\")"
+    },
+    {
+      "line": 1003,
+      "kind": "expr",
+      "input": "1 ilike 'a%sd'",
+      "posthog": "ok",
+      "canonical": "(ilike 1 \"a%sd\")"
+    },
+    {
+      "line": 1011,
+      "kind": "expr",
+      "input": "1 not ilike 'a%sd'",
+      "posthog": "ok",
+      "canonical": "(not ilike 1 \"a%sd\")"
+    },
+    {
+      "line": 1021,
+      "kind": "expr",
+      "input": "true or false",
+      "posthog": "ok",
+      "canonical": "(or true false)"
+    },
+    {
+      "line": 1025,
+      "kind": "expr",
+      "input": "true and false",
+      "posthog": "ok",
+      "canonical": "(and true false)"
+    },
+    {
+      "line": 1029,
+      "kind": "expr",
+      "input": "true and not false",
+      "posthog": "ok",
+      "canonical": "(and true (not false))"
+    },
+    {
+      "line": 1038,
+      "kind": "expr",
+      "input": "true or false or not true or 2",
+      "posthog": "ok",
+      "canonical": "(or true false (not true) 2)"
+    },
+    {
+      "line": 1049,
+      "kind": "expr",
+      "input": "true or false and not true or 2",
+      "posthog": "ok",
+      "canonical": "(or true (and false (not true)) 2)"
+    },
+    {
+      "line": 1066,
+      "kind": "expr",
+      "input": "not true",
+      "posthog": "ok",
+      "canonical": "(not true)"
+    },
+    {
+      "line": 1076,
+      "kind": "expr",
+      "input": "(1 + 1)",
+      "posthog": "ok",
+      "canonical": "(+ 1 1)"
+    },
+    {
+      "line": 1084,
+      "kind": "expr",
+      "input": "1 + (1 + 1)",
+      "posthog": "ok",
+      "canonical": "(+ 1 (+ 1 1))"
+    },
+    {
+      "line": 1098,
+      "kind": "expr",
+      "input": "event",
+      "posthog": "ok",
+      "canonical": "f[\"event\"]"
+    },
+    {
+      "line": 1102,
+      "kind": "expr",
+      "input": "event like '$%'",
+      "posthog": "ok",
+      "canonical": "(like f[\"event\"] \"$%\")"
+    },
+    {
+      "line": 1112,
+      "kind": "expr",
+      "input": "properties.something == 1",
+      "posthog": "ok",
+      "canonical": "(= f[\"properties\",\"something\"] 1)"
+    },
+    {
+      "line": 1120,
+      "kind": "expr",
+      "input": "properties.something",
+      "posthog": "ok",
+      "canonical": "f[\"properties\",\"something\"]"
+    },
+    {
+      "line": 1124,
+      "kind": "expr",
+      "input": "properties.$something",
+      "posthog": "ok",
+      "canonical": "f[\"properties\",\"$something\"]"
+    },
+    {
+      "line": 1128,
+      "kind": "expr",
+      "input": "person.properties.something",
+      "posthog": "ok",
+      "canonical": "f[\"person\",\"properties\",\"something\"]"
+    },
+    {
+      "line": 1132,
+      "kind": "expr",
+      "input": "this.can.go.on.for.miles",
+      "posthog": "ok",
+      "canonical": "f[\"this\",\"can\",\"go\",\"on\",\"for\",\"miles\"]"
+    },
+    {
+      "line": 1138,
+      "kind": "expr",
+      "input": "avg()",
+      "posthog": "ok",
+      "canonical": "avg()"
+    },
+    {
+      "line": 1142,
+      "kind": "expr",
+      "input": "avg(1,2,3)",
+      "posthog": "ok",
+      "canonical": "avg(1 2 3)"
+    },
+    {
+      "line": 1155,
+      "kind": "expr",
+      "input": "quantile(0.95)(foo)",
+      "posthog": "ok",
+      "canonical": "quantile(0.95)(f[\"foo\"])"
+    },
+    {
+      "line": 1177,
+      "kind": "expr",
+      "input": "sum(event) FILTER (WHERE event = 'a')",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 1193,
+      "kind": "expr",
+      "input": "sum(event ORDER BY timestamp DESC)",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 1205,
+      "kind": "expr",
+      "input": "if(1, 2, 3)",
+      "posthog": "ok",
+      "canonical": "if(1 2 3)"
+    },
+    {
+      "line": 1220,
+      "kind": "expr",
+      "input": "1 as asd",
+      "posthog": "ok",
+      "canonical": "(as 1 \"asd\")"
+    },
+    {
+      "line": 1224,
+      "kind": "expr",
+      "input": "1 as `asd`",
+      "posthog": "ok",
+      "canonical": "(as 1 \"asd\")"
+    },
+    {
+      "line": 1228,
+      "kind": "expr",
+      "input": "1 as `🍄`",
+      "posthog": "ok",
+      "canonical": "(as 1 \"🍄\")"
+    },
+    {
+      "line": 1232,
+      "kind": "expr",
+      "input": "(1 as b) as `🍄`",
+      "posthog": "ok",
+      "canonical": "(as (as 1 \"b\") \"🍄\")"
+    },
+    {
+      "line": 1238,
+      "kind": "select",
+      "input": "select 1 \"from\"",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"from\")])"
+    },
+    {
+      "line": 1246,
+      "kind": "select",
+      "input": "select 1 \"from\" from events",
+      "posthog": "ok",
+      "canonical": "(select [(as 1 \"from\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 1255,
+      "kind": "select",
+      "input": "select not true",
+      "posthog": "ok",
+      "canonical": "(select [(not true)])"
+    },
+    {
+      "line": 1280,
+      "kind": "select",
+      "input": "select from foo",
+      "posthog": "error"
+    },
+    {
+      "line": 1284,
+      "kind": "select",
+      "input": "\n                    select\n                      session.id as session_id,\n                    from events\n                    where\n                      session_id = '019d4492-db9b-713e-b5ba-211e88348587'\n                      and timestamp >= '1970-01-01'\n                    ",
+      "posthog": "ok",
+      "canonical": "(select [(as f[\"session\",\"id\"] \"session_id\")] from[(t[\"events\"])] where (and (= f[\"session_id\"] \"019d4492-db9b-713e-b5ba-211e88348587\") (>= f[\"timestamp\"] \"1970-01-01\")))"
+    },
+    {
+      "line": 1347,
+      "kind": "select",
+      "input": "select select from from where where and and",
+      "posthog": "ok",
+      "canonical": "(select [f[\"select\"]] from[(t[\"from\"])] where (and f[\"where\"] f[\"and\"]))"
+    },
+    {
+      "line": 1362,
+      "kind": "expr",
+      "input": "1 -- asd",
+      "posthog": "ok",
+      "canonical": "1"
+    },
+    {
+      "line": 1366,
+      "kind": "expr",
+      "input": "1 -- 'asd'",
+      "posthog": "ok",
+      "canonical": "1"
+    },
+    {
+      "line": 1370,
+      "kind": "expr",
+      "input": "1 -- '🍄'",
+      "posthog": "ok",
+      "canonical": "1"
+    },
+    {
+      "line": 1376,
+      "kind": "expr",
+      "input": "{foo}",
+      "posthog": "ok",
+      "canonical": "{f[\"foo\"]}"
+    },
+    {
+      "line": 1384,
+      "kind": "expr",
+      "input": "timestamp < {timestamp}",
+      "posthog": "ok",
+      "canonical": "(< f[\"timestamp\"] {f[\"timestamp\"]})"
+    },
+    {
+      "line": 1392,
+      "kind": "expr",
+      "input": "timestamp={timestamp}",
+      "posthog": "ok",
+      "canonical": "(= f[\"timestamp\"] {f[\"timestamp\"]})"
+    },
+    {
+      "line": 1402,
+      "kind": "expr",
+      "input": "interval 1 month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(1)"
+    },
+    {
+      "line": 1406,
+      "kind": "expr",
+      "input": "interval '1 month'",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(1)"
+    },
+    {
+      "line": 1410,
+      "kind": "expr",
+      "input": "now() - interval 1 week",
+      "posthog": "ok",
+      "canonical": "(- now() toIntervalWeek(1))"
+    },
+    {
+      "line": 1418,
+      "kind": "expr",
+      "input": "now() - interval '1 week'",
+      "posthog": "ok",
+      "canonical": "(- now() toIntervalWeek(1))"
+    },
+    {
+      "line": 1426,
+      "kind": "expr",
+      "input": "interval event year",
+      "posthog": "ok",
+      "canonical": "toIntervalYear(f[\"event\"])"
+    },
+    {
+      "line": 1432,
+      "kind": "select",
+      "input": "select 1",
+      "posthog": "ok",
+      "canonical": "(select [1])"
+    },
+    {
+      "line": 1436,
+      "kind": "select",
+      "input": "select total: 1 + 2",
+      "posthog": "ok",
+      "canonical": "(select [(as (+ 1 2) \"total\")])"
+    },
+    {
+      "line": 1451,
+      "kind": "select",
+      "input": "select 1, 4, 'string'",
+      "posthog": "ok",
+      "canonical": "(select [1 4 \"string\"])"
+    },
+    {
+      "line": 1463,
+      "kind": "select",
+      "input": "select distinct 1",
+      "posthog": "ok",
+      "canonical": "(select distinct [1])"
+    },
+    {
+      "line": 1469,
+      "kind": "select",
+      "input": "select 1 where true",
+      "posthog": "ok",
+      "canonical": "(select [1] where true)"
+    },
+    {
+      "line": 1473,
+      "kind": "select",
+      "input": "select 1 where 1 == 2",
+      "posthog": "ok",
+      "canonical": "(select [1] where (= 1 2))"
+    },
+    {
+      "line": 1486,
+      "kind": "select",
+      "input": "select 1 prewhere true",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 1490,
+      "kind": "select",
+      "input": "select 1 prewhere 1 == 2",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 1503,
+      "kind": "select",
+      "input": "select 1 having true",
+      "posthog": "ok",
+      "canonical": "(select [1] having true)"
+    },
+    {
+      "line": 1507,
+      "kind": "select",
+      "input": "select 1 having 1 == 2",
+      "posthog": "ok",
+      "canonical": "(select [1] having (= 1 2))"
+    },
+    {
+      "line": 1520,
+      "kind": "select",
+      "input": "select 1 qualify true",
+      "posthog": "ok",
+      "canonical": "(select [1] qualify true)"
+    },
+    {
+      "line": 1524,
+      "kind": "select",
+      "input": "select 1 qualify 1 == 2",
+      "posthog": "ok",
+      "canonical": "(select [1] qualify (= 1 2))"
+    },
+    {
+      "line": 1537,
+      "kind": "select",
+      "input": "select 1 having true qualify 1 == 2",
+      "posthog": "ok",
+      "canonical": "(select [1] having true qualify (= 1 2))"
+    },
+    {
+      "line": 1551,
+      "kind": "select",
+      "input": "select 1 prewhere 2 != 3 where 1 == 2 having 'string' like '%a%'",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 1574,
+      "kind": "select",
+      "input": "select 1 from events",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])])"
+    },
+    {
+      "line": 1581,
+      "kind": "select",
+      "input": "select 1 from events as e",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"] \"e\")])"
+    },
+    {
+      "line": 1588,
+      "kind": "select",
+      "input": "select 1 from events as e (event_alias, ts_alias)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1599,
+      "kind": "select",
+      "input": "select * exclude (first_name) from customers",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1606,
+      "kind": "select",
+      "input": "select 1 from events e",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"] \"e\")])"
+    },
+    {
+      "line": 1615,
+      "kind": "select",
+      "input": "select 1 from events e1 e2",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"] \"e2\")])"
+    },
+    {
+      "line": 1622,
+      "kind": "select",
+      "input": "select 1 from complex.table",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"complex\",\"table\"])])"
+    },
+    {
+      "line": 1629,
+      "kind": "select",
+      "input": "select 1 from complex.table as a",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"complex\",\"table\"] \"a\")])"
+    },
+    {
+      "line": 1636,
+      "kind": "select",
+      "input": "select 1 from complex.table a",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"complex\",\"table\"] \"a\")])"
+    },
+    {
+      "line": 1643,
+      "kind": "select",
+      "input": "select 1 from (select 1 from events)",
+      "posthog": "ok",
+      "canonical": "(select [1] from[((select [1] from[(t[\"events\"])]))])"
+    },
+    {
+      "line": 1655,
+      "kind": "select",
+      "input": "select 1 from (select 1 from events) as sq",
+      "posthog": "ok",
+      "canonical": "(select [1] from[((select [1] from[(t[\"events\"])]) \"sq\")])"
+    },
+    {
+      "line": 1670,
+      "kind": "select",
+      "input": "select (* replace (1 as event)) from events",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1680,
+      "kind": "select",
+      "input": "select * exclude (\"first name\") from customers",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1689,
+      "kind": "expr",
+      "input": "event IGNORE NULLS",
+      "posthog": "ok",
+      "canonical": "f[\"event\"]"
+    },
+    {
+      "line": 1693,
+      "kind": "select",
+      "input": "select event IGNORE NULLS from events",
+      "posthog": "ok",
+      "canonical": "(select [f[\"event\"]] from[(t[\"events\"])])"
+    },
+    {
+      "line": 1702,
+      "kind": "select",
+      "input": "select COLUMNS(events.*) from events",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1709,
+      "kind": "select",
+      "input": "select COLUMNS(events.* EXCLUDE (event)) from events",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1716,
+      "kind": "select",
+      "input": "select COLUMNS(events.* REPLACE (1 as event)) from events",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1723,
+      "kind": "select",
+      "input": "select COLUMNS(events.* EXCLUDE (event) REPLACE (1 as event)) from events",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 1738,
+      "kind": "select",
+      "input": "select 1 from {placeholder}",
+      "posthog": "outsideSubset",
+      "construct": "table Placeholder"
+    },
+    {
+      "line": 1757,
+      "kind": "select",
+      "input": "select 1 from events JOIN events2 ON 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"]) (inner t[\"events2\"] on 1)])"
+    },
+    {
+      "line": 1771,
+      "kind": "select",
+      "input": "select * from events LEFT OUTER JOIN events2 ON 1",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"events\"]) (left t[\"events2\"] on 1)])"
+    },
+    {
+      "line": 1785,
+      "kind": "select",
+      "input": "select 1 from events LEFT OUTER JOIN events2 ON 1 ANY RIGHT JOIN events3 ON 2",
+      "posthog": "outsideSubset",
+      "construct": "join RIGHT ANY JOIN"
+    },
+    {
+      "line": 1804,
+      "kind": "select",
+      "input": "select 1 from events JOIN events2 USING 1",
+      "posthog": "outsideSubset",
+      "construct": "using"
+    },
+    {
+      "line": 1822,
+      "kind": "select",
+      "input": "select 1 from numbers(10) JOIN events ON 1",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1837,
+      "kind": "select",
+      "input": "select 1 from numbers(10) CROSS JOIN events",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 1933,
+      "kind": "select",
+      "input": "select 1 from events CROSS JOIN events2",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"]) (cross t[\"events2\"])])"
+    },
+    {
+      "line": 1946,
+      "kind": "select",
+      "input": "select 1 from events CROSS JOIN events2 CROSS JOIN events3",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"]) (cross t[\"events2\"]) (cross t[\"events3\"])])"
+    },
+    {
+      "line": 1963,
+      "kind": "select",
+      "input": "select 1 from events, events2 CROSS JOIN events3",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"]) (cross t[\"events2\"]) (cross t[\"events3\"])])"
+    },
+    {
+      "line": 1982,
+      "kind": "select",
+      "input": "select a from events ARRAY JOIN [1,2,3] as a",
+      "posthog": "outsideSubset",
+      "construct": "array_join_op"
+    },
+    {
+      "line": 2002,
+      "kind": "select",
+      "input": "select a from events INNER ARRAY JOIN [1,2,3] as a",
+      "posthog": "outsideSubset",
+      "construct": "array_join_op"
+    },
+    {
+      "line": 2022,
+      "kind": "select",
+      "input": "select 1, b from events LEFT ARRAY JOIN [1,2,3] as a, [4,5,6] AS b",
+      "posthog": "outsideSubset",
+      "construct": "array_join_op"
+    },
+    {
+      "line": 2054,
+      "kind": "select",
+      "input": "select a from events ARRAY JOIN [1,2,3]",
+      "posthog": "error"
+    },
+    {
+      "line": 2060,
+      "kind": "select",
+      "input": "select a ARRAY JOIN [1,2,3]",
+      "posthog": "error"
+    },
+    {
+      "line": 2070,
+      "kind": "select",
+      "input": "select 1 from events GROUP BY 1, event",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] group[1 f[\"event\"]])"
+    },
+    {
+      "line": 2080,
+      "kind": "select",
+      "input": "select distinct_id, event, count(*) from events GROUP BY ALL",
+      "posthog": "outsideSubset",
+      "construct": "group mode all"
+    },
+    {
+      "line": 2097,
+      "kind": "select",
+      "input": "select count(*)::int as num_events from active_events",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast count(f[\"*\"]) int) \"num_events\")] from[(t[\"active_events\"])])"
+    },
+    {
+      "line": 2113,
+      "kind": "select",
+      "input": "select (count(*))::int num_events from active_events",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast count(f[\"*\"]) int) \"num_events\")] from[(t[\"active_events\"])])"
+    },
+    {
+      "line": 2129,
+      "kind": "select",
+      "input": "select e.event::text as event_name from events e",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast f[\"e\",\"event\"] text) \"event_name\")] from[(t[\"events\"] \"e\")])"
+    },
+    {
+      "line": 2142,
+      "kind": "select",
+      "input": "select now()::timestamp with time zone as ts from events",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast now() timestamp with time zone) \"ts\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 2158,
+      "kind": "select",
+      "input": "select 1::interval as i from events",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast 1 interval) \"i\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 2171,
+      "kind": "select",
+      "input": "select 1::int as value",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast 1 int) \"value\")])"
+    },
+    {
+      "line": 2183,
+      "kind": "select",
+      "input": "select '123'::int as x from events",
+      "posthog": "ok",
+      "canonical": "(select [(as (cast \"123\" int) \"x\")] from[(t[\"events\"])])"
+    },
+    {
+      "line": 2201,
+      "kind": "select",
+      "input": "with_alone",
+      "posthog": "error"
+    },
+    {
+      "line": 2201,
+      "kind": "select",
+      "input": "select 1::with",
+      "posthog": "error"
+    },
+    {
+      "line": 2202,
+      "kind": "select",
+      "input": "select 1::zone",
+      "posthog": "error"
+    },
+    {
+      "line": 2203,
+      "kind": "select",
+      "input": "select 1::local",
+      "posthog": "error"
+    },
+    {
+      "line": 2294,
+      "kind": "select",
+      "input": "select 1 from events ORDER BY timestamp WITH FILL FROM 0 TO 10 STEP 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] order[(asc f[\"timestamp\"])])"
+    },
+    {
+      "line": 2314,
+      "kind": "select",
+      "input": "select x, y from events ORDER BY x WITH FILL FROM 0 TO 10 STEP 1 INTERPOLATE (y AS 0)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"] f[\"y\"]] from[(t[\"events\"])] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 2340,
+      "kind": "select",
+      "input": "select x, y from events ORDER BY x WITH FILL FROM 0 TO 10 STEP 1 INTERPOLATE",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"] f[\"y\"]] from[(t[\"events\"])] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 2361,
+      "kind": "select",
+      "input": "select x, y from events ORDER BY x WITH FILL FROM 0 TO 10 STEP 1 INTERPOLATE (y)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"x\"] f[\"y\"]] from[(t[\"events\"])] order[(asc f[\"x\"])])"
+    },
+    {
+      "line": 2386,
+      "kind": "select",
+      "input": "select 1 from events ORDER BY 1 ASC, event, timestamp DESC",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] order[(asc 1) (asc f[\"event\"]) (desc f[\"timestamp\"])])"
+    },
+    {
+      "line": 2400,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] limit 1)"
+    },
+    {
+      "line": 2408,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 %",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2417,
+      "kind": "select",
+      "input": "select 1 from events LIMIT (60 + 7) %",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2430,
+      "kind": "select",
+      "input": "select 1 from events LIMIT (select avg(team_id) from events) %",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2442,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 OFFSET 3",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] limit 1 offset 3)"
+    },
+    {
+      "line": 2451,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 % OFFSET 3",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2461,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 42% OFFSET 20",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2471,
+      "kind": "select",
+      "input": "select 1 from events OFFSET 3",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] offset 3)"
+    },
+    {
+      "line": 2480,
+      "kind": "select",
+      "input": "select 1 from events ORDER BY 1 LIMIT 1 WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2491,
+      "kind": "select",
+      "input": "select 1 from events ORDER BY 1 LIMIT 1, 3 WITH TIES",
+      "posthog": "outsideSubset",
+      "construct": "limit extras"
+    },
+    {
+      "line": 2502,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 BY event LIMIT 2 OFFSET 3",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] limitBy(1 - [f[\"event\"]]) limit 2 offset 3)"
+    },
+    {
+      "line": 2512,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 OFFSET 4 BY event LIMIT 2",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] limitBy(1 4 [f[\"event\"]]) limit 2)"
+    },
+    {
+      "line": 2523,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 4, 1 BY event LIMIT 2",
+      "posthog": "outsideSubset",
+      "construct": "limit_by"
+    },
+    {
+      "line": 2534,
+      "kind": "select",
+      "input": "select 1 from events LIMIT 1 OFFSET 4 BY event LIMIT 2 OFFSET 5",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])] limitBy(1 4 [f[\"event\"]]) limit 2 offset 5)"
+    },
+    {
+      "line": 2567,
+      "kind": "select",
+      "input": "select 1 where 1 == {hogql_val_1}",
+      "posthog": "ok",
+      "canonical": "(select [1] where (= 1 {f[\"hogql_val_1\"]}))"
+    },
+    {
+      "line": 2617,
+      "kind": "select",
+      "input": "select 1 union all select 2 union all select 3",
+      "posthog": "ok",
+      "canonical": "(union (select [1]) (select [2]) (select [3]))"
+    },
+    {
+      "line": 2632,
+      "kind": "select",
+      "input": "select 1 intersect all select 2",
+      "posthog": "outsideSubset",
+      "construct": "set op INTERSECT ALL"
+    },
+    {
+      "line": 2646,
+      "kind": "select",
+      "input": "select 1 except all select 2",
+      "posthog": "outsideSubset",
+      "construct": "set op EXCEPT ALL"
+    },
+    {
+      "line": 2660,
+      "kind": "select",
+      "input": "select 1 union all select 2 order by 1",
+      "posthog": "ok",
+      "canonical": "(union (select [1]) (select [2] order[(asc 1)]))"
+    },
+    {
+      "line": 2708,
+      "kind": "select",
+      "input": "(select 1 intersect select 2) union all (select 3 except select 4)",
+      "posthog": "outsideSubset",
+      "construct": "set op INTERSECT"
+    },
+    {
+      "line": 2741,
+      "kind": "select",
+      "input": "select 1 from events sample 1/10 offset 999",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 2755,
+      "kind": "select",
+      "input": "select 1 from events sample 0.1 offset 999",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 2771,
+      "kind": "select",
+      "input": "select 1 from events sample 10 offset 1/2",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 2787,
+      "kind": "select",
+      "input": "select 1 from events sample 10",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 2803,
+      "kind": "select",
+      "input": "select 1 from events using sample 0.1",
+      "posthog": "error"
+    },
+    {
+      "line": 2804,
+      "kind": "select",
+      "input": "select 1 from events where 1 sample 0.1 group by 1",
+      "posthog": "error"
+    },
+    {
+      "line": 2805,
+      "kind": "select",
+      "input": "select 1 from events qualify 1 using sample 0.1",
+      "posthog": "error"
+    },
+    {
+      "line": 2806,
+      "kind": "select",
+      "input": "select 1 from (a positional join b) unpivot (m for n in (o)) sample 0.5",
+      "posthog": "error"
+    },
+    {
+      "line": 2807,
+      "kind": "select",
+      "input": "select 1 from events sample 0.1 using sample 0.2",
+      "posthog": "error"
+    },
+    {
+      "line": 2817,
+      "kind": "select",
+      "input": "with event as boo select boo from events",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2831,
+      "kind": "select",
+      "input": "with count() as kokku select kokku from events",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2847,
+      "kind": "select",
+      "input": "with customers as (select 'yes' from events) select * from customers",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"customers\"])] with{\"customers\"=(select [\"yes\"] from[(t[\"events\"])])})"
+    },
+    {
+      "line": 2866,
+      "kind": "select",
+      "input": "with happy as (select 'yes' from events), ':(' as sad select sad from happy",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2891,
+      "kind": "select",
+      "input": "WITH 5 AS a, 2 AS b, (a - b) * 10 AS c SELECT c",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2892,
+      "kind": "select",
+      "input": "WITH 1 AS a, (a) + 1 AS c SELECT c",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2893,
+      "kind": "select",
+      "input": "WITH (a - b) AS c, (c) * 2 AS d SELECT d",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2894,
+      "kind": "select",
+      "input": "WITH 1 AS a, (SELECT 2) + 1 AS c SELECT c",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2897,
+      "kind": "select",
+      "input": "WITH x AS (SELECT 1 AS n), (x.n) * 2 AS y SELECT y FROM x",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2903,
+      "kind": "select",
+      "input": "WITH 1 AS a, (a) AS c SELECT c",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2904,
+      "kind": "select",
+      "input": "WITH 1 AS a, (SELECT 2) AS c SELECT c",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2905,
+      "kind": "select",
+      "input": "WITH 1 AS a, (SELECT 2)",
+      "posthog": "outsideSubset",
+      "construct": "cte form"
+    },
+    {
+      "line": 2948,
+      "kind": "select",
+      "input": "WITH a AS (SELECT 1) (WITH b AS (SELECT 2) SELECT * FROM b)",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"b\"])] with{\"b\"=(select [2]) \"a\"=(select [1])})"
+    },
+    {
+      "line": 2956,
+      "kind": "select",
+      "input": "with zz_first as (select 1 from events), mm_middle as (select * from zz_first), aa_last as (select * from mm_middle) select * from aa_last",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"aa_last\"])] with{\"zz_first\"=(select [1] from[(t[\"events\"])]) \"mm_middle\"=(select [f[\"*\"]] from[(t[\"zz_first\"])]) \"aa_last\"=(select [f[\"*\"]] from[(t[\"mm_middle\"])])})"
+    },
+    {
+      "line": 2999,
+      "kind": "expr",
+      "input": "case when 1 then 2 else 3 end",
+      "posthog": "ok",
+      "canonical": "if(1 2 3)"
+    },
+    {
+      "line": 3012,
+      "kind": "expr",
+      "input": "case when 1 then 2 when 3 then 4 else 5 end",
+      "posthog": "ok",
+      "canonical": "multiIf(1 2 3 4 5)"
+    },
+    {
+      "line": 3027,
+      "kind": "expr",
+      "input": "case 0 when 1 then 2 when 3 then 4 else 5 end",
+      "posthog": "ok",
+      "canonical": "_caseWithExpression(0 1 2 3 4 5)"
+    },
+    {
+      "line": 3165,
+      "kind": "select",
+      "input": "select 1 from",
+      "posthog": "error"
+    },
+    {
+      "line": 3169,
+      "kind": "select",
+      "input": "select \"from\" from events",
+      "posthog": "ok",
+      "canonical": "(select [f[\"from\"]] from[(t[\"events\"])])"
+    },
+    {
+      "line": 3276,
+      "kind": "select",
+      "input": "select event from <OuterQuery q='b'><HogQLQuery query='select event from events' /></HogQLQuery>",
+      "posthog": "error"
+    },
+    {
+      "line": 3283,
+      "kind": "select",
+      "input": "select event from <OuterQuery children='b'><HogQLQuery query='select event from events' /></OuterQuery>",
+      "posthog": "error"
+    },
+    {
+      "line": 3560,
+      "kind": "expr",
+      "input": "a<b",
+      "posthog": "ok",
+      "canonical": "(< f[\"a\"] f[\"b\"])"
+    },
+    {
+      "line": 3571,
+      "kind": "expr",
+      "input": "a <b +c",
+      "posthog": "ok",
+      "canonical": "(< f[\"a\"] (+ f[\"b\"] f[\"c\"]))"
+    },
+    {
+      "line": 3585,
+      "kind": "expr",
+      "input": "a < timestamp ",
+      "posthog": "ok",
+      "canonical": "(< f[\"a\"] f[\"timestamp\"])"
+    },
+    {
+      "line": 3595,
+      "kind": "expr",
+      "input": "a < timestamp // comment\n",
+      "posthog": "ok",
+      "canonical": "(< f[\"a\"] f[\"timestamp\"])"
+    },
+    {
+      "line": 3605,
+      "kind": "expr",
+      "input": "a <b c",
+      "posthog": "error"
+    },
+    {
+      "line": 4361,
+      "kind": "select",
+      "input": "select } from events",
+      "posthog": "error"
+    },
+    {
+      "line": 4406,
+      "kind": "select",
+      "input": "SELECT 1;",
+      "posthog": "ok",
+      "canonical": "(select [1])"
+    },
+    {
+      "line": 4406,
+      "kind": "select",
+      "input": "SELECT 1",
+      "posthog": "ok",
+      "canonical": "(select [1])"
+    },
+    {
+      "line": 4408,
+      "kind": "select",
+      "input": "SELECT 1 FROM events;",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])])"
+    },
+    {
+      "line": 4408,
+      "kind": "select",
+      "input": "SELECT 1 FROM events",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"events\"])])"
+    },
+    {
+      "line": 4411,
+      "kind": "select",
+      "input": "SELECT * FROM events WHERE timestamp > now();",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"events\"])] where (> f[\"timestamp\"] now()))"
+    },
+    {
+      "line": 4412,
+      "kind": "select",
+      "input": "SELECT * FROM events WHERE timestamp > now()",
+      "posthog": "ok",
+      "canonical": "(select [f[\"*\"]] from[(t[\"events\"])] where (> f[\"timestamp\"] now()))"
+    },
+    {
+      "line": 4416,
+      "kind": "select",
+      "input": "SELECT e.event FROM events e JOIN persons p ON e.person_id = p.id;",
+      "posthog": "ok",
+      "canonical": "(select [f[\"e\",\"event\"]] from[(t[\"events\"] \"e\") (inner t[\"persons\"] \"p\" on (= f[\"e\",\"person_id\"] f[\"p\",\"id\"]))])"
+    },
+    {
+      "line": 4417,
+      "kind": "select",
+      "input": "SELECT e.event FROM events e JOIN persons p ON e.person_id = p.id",
+      "posthog": "ok",
+      "canonical": "(select [f[\"e\",\"event\"]] from[(t[\"events\"] \"e\") (inner t[\"persons\"] \"p\" on (= f[\"e\",\"person_id\"] f[\"p\",\"id\"]))])"
+    },
+    {
+      "line": 4420,
+      "kind": "select",
+      "input": "SELECT 1 UNION ALL SELECT 2;",
+      "posthog": "ok",
+      "canonical": "(union (select [1]) (select [2]))"
+    },
+    {
+      "line": 4420,
+      "kind": "select",
+      "input": "SELECT 1 UNION ALL SELECT 2",
+      "posthog": "ok",
+      "canonical": "(union (select [1]) (select [2]))"
+    },
+    {
+      "line": 4424,
+      "kind": "expr",
+      "input": "x::int",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] int)"
+    },
+    {
+      "line": 4427,
+      "kind": "expr",
+      "input": "'123'::int",
+      "posthog": "ok",
+      "canonical": "(cast \"123\" int)"
+    },
+    {
+      "line": 4428,
+      "kind": "expr",
+      "input": "x::integer",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] integer)"
+    },
+    {
+      "line": 4429,
+      "kind": "expr",
+      "input": "x::text",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] text)"
+    },
+    {
+      "line": 4430,
+      "kind": "expr",
+      "input": "x::float",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] float)"
+    },
+    {
+      "line": 4431,
+      "kind": "expr",
+      "input": "x::boolean",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] boolean)"
+    },
+    {
+      "line": 4432,
+      "kind": "expr",
+      "input": "x::INT",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] int)"
+    },
+    {
+      "line": 4433,
+      "kind": "expr",
+      "input": "x::Text",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] text)"
+    },
+    {
+      "line": 4435,
+      "kind": "expr",
+      "input": "a.b::int",
+      "posthog": "ok",
+      "canonical": "(cast f[\"a\",\"b\"] int)"
+    },
+    {
+      "line": 4439,
+      "kind": "expr",
+      "input": "x::int + 1",
+      "posthog": "ok",
+      "canonical": "(+ (cast f[\"x\"] int) 1)"
+    },
+    {
+      "line": 4449,
+      "kind": "expr",
+      "input": "CAST(x AS STRUCT(a INTEGER, b VARCHAR))",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] struct(a integer, b varchar))"
+    },
+    {
+      "line": 4453,
+      "kind": "expr",
+      "input": "CAST(x AS DECIMAL(10, 2))",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] decimal(10, 2))"
+    },
+    {
+      "line": 4457,
+      "kind": "expr",
+      "input": "CAST(x AS INTEGER[])",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] integer[])"
+    },
+    {
+      "line": 4461,
+      "kind": "expr",
+      "input": "CAST(x AS VARCHAR[3])",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] varchar[3])"
+    },
+    {
+      "line": 4465,
+      "kind": "expr",
+      "input": "CAST(x AS ARRAY(INTEGER))",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] array(integer))"
+    },
+    {
+      "line": 4469,
+      "kind": "expr",
+      "input": "CAST(x AS TUPLE(INTEGER, VARCHAR))",
+      "posthog": "ok",
+      "canonical": "(cast f[\"x\"] tuple(integer, varchar))"
+    },
+    {
+      "line": 4527,
+      "kind": "select",
+      "input": "WITH cte AS (SELECT 1 AS a) (SELECT a FROM cte UNION ALL SELECT a FROM cte)",
+      "posthog": "ok",
+      "canonical": "(union (select [f[\"a\"]] from[(t[\"cte\"])] with{\"cte\"=(select [(as 1 \"a\")])}) (select [f[\"a\"]] from[(t[\"cte\"])]))"
+    },
+    {
+      "line": 4587,
+      "kind": "select",
+      "input": "SELECT * FROM (VALUES (1, 'a'), (2, 'b')) AS v(id, name)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 4605,
+      "kind": "select",
+      "input": "SELECT * FROM (VALUES (1), (2)) AS v",
+      "posthog": "outsideSubset",
+      "construct": "table ValuesQuery"
+    },
+    {
+      "line": 4622,
+      "kind": "select",
+      "input": "SELECT field_name, field_value FROM events UNPIVOT (field_value FOR field_name IN (event))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4644,
+      "kind": "select",
+      "input": "SELECT * FROM events UNPIVOT ((value_a, value_b) FOR (name_a, name_b) IN ((event, uuid)))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4672,
+      "kind": "select",
+      "input": "SELECT * FROM events UNPIVOT (field_value FOR field_name IN (event, uuid))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4692,
+      "kind": "select",
+      "input": "SELECT * FROM events e UNPIVOT (field_value FOR field_name IN (event))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4712,
+      "kind": "select",
+      "input": "SELECT * FROM events PIVOT (count() FOR event IN ('a', 'b'))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 4733,
+      "kind": "select",
+      "input": "SELECT * FROM events PIVOT (count() FOR event IN ('a') person_id IN (1, 2) GROUP BY distinct_id)",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 4760,
+      "kind": "select",
+      "input": "SELECT 1 FROM events JOIN events AS e2 ON 1 PIVOT (count() FOR events.event IN ('a'))",
+      "posthog": "outsideSubset",
+      "construct": "table PivotExpr"
+    },
+    {
+      "line": 4789,
+      "kind": "select",
+      "input": "SELECT field_name, field_value FROM events UNPIVOT INCLUDE NULLS (field_value FOR field_name IN (event))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4812,
+      "kind": "select",
+      "input": "SELECT field_name, field_value FROM events JOIN events AS e2 ON 1 UNPIVOT (field_value FOR field_name IN (events.event))",
+      "posthog": "outsideSubset",
+      "construct": "table UnpivotExpr"
+    },
+    {
+      "line": 4843,
+      "kind": "select",
+      "input": "SELECT * FROM events POSITIONAL JOIN persons",
+      "posthog": "outsideSubset",
+      "construct": "join POSITIONAL JOIN"
+    },
+    {
+      "line": 4855,
+      "kind": "select",
+      "input": "SELECT #1, #2 FROM events",
+      "posthog": "outsideSubset",
+      "construct": "PositionalRef"
+    },
+    {
+      "line": 4886,
+      "kind": "select",
+      "input": "select a, where b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] where f[\"b\"])"
+    },
+    {
+      "line": 4887,
+      "kind": "select",
+      "input": "select a, having b",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] having f[\"b\"])"
+    },
+    {
+      "line": 4888,
+      "kind": "select",
+      "input": "select a, prewhere c",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 4889,
+      "kind": "select",
+      "input": "select a, qualify d",
+      "posthog": "ok",
+      "canonical": "(select [f[\"a\"]] qualify f[\"d\"])"
+    },
+    {
+      "line": 4890,
+      "kind": "select",
+      "input": "select columns('gk'), where * columns('gk') with totals",
+      "posthog": "outsideSubset",
+      "construct": "ColumnsExpr"
+    },
+    {
+      "line": 4891,
+      "kind": "select",
+      "input": "select a, prewhere * columns('y')",
+      "posthog": "outsideSubset",
+      "construct": "prewhere"
+    },
+    {
+      "line": 5024,
+      "kind": "select",
+      "input": "SELECT * FROM (VALUES (1, 'a'))",
+      "posthog": "outsideSubset",
+      "construct": "table ValuesQuery"
+    },
+    {
+      "line": 5025,
+      "kind": "select",
+      "input": "SELECT * FROM (VALUES (1, 'a')) AS v(id, name)",
+      "posthog": "outsideSubset",
+      "construct": "table extras"
+    },
+    {
+      "line": 5028,
+      "kind": "select",
+      "input": "SELECT * FROM (VALUES (1, 'george', 'created'), (2, 'jack', 'deleted'))",
+      "posthog": "outsideSubset",
+      "construct": "table ValuesQuery"
+    },
+    {
+      "line": 5367,
+      "kind": "expr",
+      "input": "0x.8p3",
+      "posthog": "error"
+    },
+    {
+      "line": 5426,
+      "kind": "expr",
+      "input": "not a between 1 and 2",
+      "posthog": "ok",
+      "canonical": "(not (between f[\"a\"] 1 2))"
+    },
+    {
+      "line": 5428,
+      "kind": "expr",
+      "input": "not a between 1 and 2 and c",
+      "posthog": "ok",
+      "canonical": "(and (not (between f[\"a\"] 1 2)) f[\"c\"])"
+    },
+    {
+      "line": 5652,
+      "kind": "select",
+      "input": "SELECT 1 FROM t PIVOT (sum(x) FOR y IN ())",
+      "posthog": "error"
+    },
+    {
+      "line": 5730,
+      "kind": "select",
+      "input": "SELECT 1 FROM t ORDER BY x WITH FILL INTERPOLATE (y,)",
+      "posthog": "error"
+    },
+    {
+      "line": 5748,
+      "kind": "select",
+      "input": "SELECT * FROM a JOIN b USING ()",
+      "posthog": "error"
+    },
+    {
+      "line": 5848,
+      "kind": "expr",
+      "input": "* REPLACE (a AS b)",
+      "posthog": "error"
+    },
+    {
+      "line": 5895,
+      "kind": "expr",
+      "input": "+nan",
+      "posthog": "ok",
+      "canonical": "\"NaN\""
+    },
+    {
+      "line": 5916,
+      "kind": "select",
+      "input": "SELECT a FROM t LIMIT 1 OFFSET 2 WITH TIES",
+      "posthog": "error"
+    },
+    {
+      "line": 6950,
+      "kind": "expr",
+      "input": "x -> { interval 'ln' }",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 7096,
+      "kind": "select",
+      "input": "select * replace(a as b) from t",
+      "posthog": "error"
+    },
+    {
+      "line": 7805,
+      "kind": "select",
+      "input": "SELECT DISTINCT FROM x",
+      "posthog": "error"
+    },
+    {
+      "line": 7893,
+      "kind": "expr",
+      "input": "f'\\é'",
+      "posthog": "ok",
+      "canonical": "\"\""
+    },
+    {
+      "line": 7894,
+      "kind": "expr",
+      "input": "f'\\😀z'",
+      "posthog": "ok",
+      "canonical": "\"z\""
+    },
+    {
+      "line": 7895,
+      "kind": "expr",
+      "input": "f'\\éxyz'",
+      "posthog": "ok",
+      "canonical": "\"xyz\""
+    },
+    {
+      "line": 8011,
+      "kind": "select",
+      "input": "select 1 order by date 'x'",
+      "posthog": "error"
+    },
+    {
+      "line": 8012,
+      "kind": "select",
+      "input": "select 1 order by (select date 'z')",
+      "posthog": "error"
+    },
+    {
+      "line": 8013,
+      "kind": "select",
+      "input": "select 1 limit date 'x'",
+      "posthog": "error"
+    },
+    {
+      "line": 8014,
+      "kind": "select",
+      "input": "(select 1) limit date 'x'",
+      "posthog": "error"
+    },
+    {
+      "line": 8015,
+      "kind": "select",
+      "input": "(select 1) offset date 'x'",
+      "posthog": "error"
+    },
+    {
+      "line": 8046,
+      "kind": "select",
+      "input": "select 1 order by interval 'pk'",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 8047,
+      "kind": "select",
+      "input": "select 1 limit interval 'pk'",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 8146,
+      "kind": "expr",
+      "input": "interval interval 'bm ' day",
+      "posthog": "error",
+      "message": "Unsupported interval count: 'bm' is not a valid integer"
+    },
+    {
+      "line": 8274,
+      "kind": "expr",
+      "input": "count() filter ()",
+      "posthog": "error"
+    },
+    {
+      "line": 2927,
+      "kind": "select",
+      "input": "SELECT 1 FROM a JOIN b ON a.x = b.x",
+      "posthog": "ok",
+      "canonical": "(select [1] from[(t[\"a\"]) (inner t[\"b\"] on (= f[\"a\",\"x\"] f[\"b\",\"x\"]))])"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "(select 1 as a) union all (select 2 as a) order by a limit 3",
+      "posthog": "ok",
+      "canonical": "(union (select [(as 1 \"a\")]) (select [(as 2 \"a\")]) limit 3)"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "select 1 as a union all (select 2 as a) limit 3",
+      "posthog": "ok",
+      "canonical": "(union (select [(as 1 \"a\")]) (select [(as 2 \"a\")]) limit 3)"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "select 1 as a union all select 2 as a limit 3",
+      "posthog": "ok",
+      "canonical": "(union (select [(as 1 \"a\")]) (select [(as 2 \"a\")] limit 3))"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "(select 1 as a) union all select 2 as a limit 3",
+      "posthog": "ok",
+      "canonical": "(union (select [(as 1 \"a\")]) (select [(as 2 \"a\")] limit 3))"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "with a as (select 1 as x) (select x from a) union all (select 2)",
+      "posthog": "ok",
+      "canonical": "(union (select [f[\"x\"]] from[(t[\"a\"])] with{\"a\"=(select [(as 1 \"x\")])}) (select [2]))"
+    },
+    {
+      "line": 0,
+      "kind": "select",
+      "input": "(with a as (select 1 as x) select x from a) union all (select 3)",
+      "posthog": "ok",
+      "canonical": "(union (select [f[\"x\"]] from[(t[\"a\"])] with{\"a\"=(select [(as 1 \"x\")])}) (select [3]))"
+    },
+    {
+      "line": 1400,
+      "kind": "expr",
+      "input": "interval 1 month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(1)"
+    },
+    {
+      "line": 1400,
+      "kind": "expr",
+      "input": "interval '1 month'",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(1)"
+    },
+    {
+      "line": 1400,
+      "kind": "expr",
+      "input": "now() - interval 1 week",
+      "posthog": "ok",
+      "canonical": "(- now() toIntervalWeek(1))"
+    },
+    {
+      "line": 1400,
+      "kind": "expr",
+      "input": "now() - interval '1 week'",
+      "posthog": "ok",
+      "canonical": "(- now() toIntervalWeek(1))"
+    },
+    {
+      "line": 1400,
+      "kind": "expr",
+      "input": "interval event year",
+      "posthog": "ok",
+      "canonical": "toIntervalYear(f[\"event\"])"
+    },
+    {
+      "line": 5455,
+      "kind": "expr",
+      "input": "x between interval 1 day and interval 2 day",
+      "posthog": "ok",
+      "canonical": "(between f[\"x\"] toIntervalDay(1) toIntervalDay(2))"
+    },
+    {
+      "line": 6600,
+      "kind": "expr",
+      "input": "INTERVAL 'twenty days'",
+      "posthog": "error",
+      "message": "Unsupported interval count: 'twenty' is not a valid integer"
+    },
+    {
+      "line": 6601,
+      "kind": "expr",
+      "input": "INTERVAL '-1 day'",
+      "posthog": "error",
+      "message": "Unsupported interval count: '-1' is not a valid integer"
+    },
+    {
+      "line": 6602,
+      "kind": "expr",
+      "input": "INTERVAL '1.5 days'",
+      "posthog": "error",
+      "message": "Unsupported interval count: '1.5' is not a valid integer"
+    },
+    {
+      "line": 6604,
+      "kind": "expr",
+      "input": "INTERVAL ' '",
+      "posthog": "error",
+      "message": "Unsupported interval count: '' is not a valid integer"
+    },
+    {
+      "line": 6605,
+      "kind": "expr",
+      "input": "INTERVAL ' day'",
+      "posthog": "error",
+      "message": "Unsupported interval count: '' is not a valid integer"
+    },
+    {
+      "line": 6608,
+      "kind": "expr",
+      "input": "INTERVAL '9223372036854775808 day'",
+      "posthog": "error",
+      "message": "Unsupported interval count: '9223372036854775808' is too large"
+    },
+    {
+      "line": 6612,
+      "kind": "expr",
+      "input": "INTERVAL '99999999999999999999 day'",
+      "posthog": "error",
+      "message": "Unsupported interval count: '99999999999999999999' is too large"
+    },
+    {
+      "line": 6615,
+      "kind": "expr",
+      "input": "INTERVAL '1 SECOND'",
+      "posthog": "error",
+      "message": "Unsupported interval unit: SECOND"
+    },
+    {
+      "line": 6617,
+      "kind": "expr",
+      "input": "INTERVAL '1 dayss'",
+      "posthog": "error",
+      "message": "Unsupported interval unit: dayss"
+    },
+    {
+      "line": 6618,
+      "kind": "expr",
+      "input": "INTERVAL '1 secondss'",
+      "posthog": "error",
+      "message": "Unsupported interval unit: secondss"
+    },
+    {
+      "line": 6620,
+      "kind": "expr",
+      "input": "INTERVAL ''",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 6621,
+      "kind": "expr",
+      "input": "INTERVAL 'x'",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 6622,
+      "kind": "expr",
+      "input": "now() - INTERVAL ''",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 6624,
+      "kind": "expr",
+      "input": "INTERVAL INTERVAL ' day' MONTH",
+      "posthog": "error",
+      "message": "Unsupported interval count: '' is not a valid integer"
+    },
+    {
+      "line": 6626,
+      "kind": "expr",
+      "input": "INTERVAL INTERVAL '9223372036854775808 day' MONTH",
+      "posthog": "error",
+      "message": "Unsupported interval count: '9223372036854775808' is too large"
+    },
+    {
+      "line": 6629,
+      "kind": "expr",
+      "input": "INTERVAL INTERVAL '1 dayss' MONTH",
+      "posthog": "error",
+      "message": "Unsupported interval unit: dayss"
+    },
+    {
+      "line": 6639,
+      "kind": "expr",
+      "input": "INTERVAL '1 day'",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(1)"
+    },
+    {
+      "line": 6639,
+      "kind": "expr",
+      "input": "INTERVAL '5 days'",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(5)"
+    },
+    {
+      "line": 6639,
+      "kind": "expr",
+      "input": "INTERVAL 1 day",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(1)"
+    },
+    {
+      "line": 6639,
+      "kind": "expr",
+      "input": "INTERVAL 1 DAY",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(1)"
+    },
+    {
+      "line": 6648,
+      "kind": "expr",
+      "input": "INTERVAL 'a' || 'b' hour",
+      "posthog": "ok",
+      "canonical": "toIntervalHour(concat(\"a\" \"b\"))"
+    },
+    {
+      "line": 6649,
+      "kind": "expr",
+      "input": "INTERVAL 'x' day",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(\"x\")"
+    },
+    {
+      "line": 6650,
+      "kind": "expr",
+      "input": "INTERVAL '2147483648 day'",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(2147483648)"
+    },
+    {
+      "line": 6651,
+      "kind": "expr",
+      "input": "INTERVAL '9223372036854775807 day'",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(9223372036854775807)"
+    },
+    {
+      "line": 7356,
+      "kind": "expr",
+      "input": "interval interval second",
+      "posthog": "ok",
+      "canonical": "toIntervalSecond(f[\"interval\"])"
+    },
+    {
+      "line": 7357,
+      "kind": "expr",
+      "input": "interval interval - x second",
+      "posthog": "ok",
+      "canonical": "toIntervalSecond((- f[\"interval\"] f[\"x\"]))"
+    },
+    {
+      "line": 7358,
+      "kind": "expr",
+      "input": "interval interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(toIntervalDay(5))"
+    },
+    {
+      "line": 7359,
+      "kind": "expr",
+      "input": "interval interval (1) second",
+      "posthog": "ok",
+      "canonical": "toIntervalSecond(interval(1))"
+    },
+    {
+      "line": 7360,
+      "kind": "expr",
+      "input": "interval (interval '5 day') month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(toIntervalDay(5))"
+    },
+    {
+      "line": 7361,
+      "kind": "expr",
+      "input": "interval (interval '5 day' month) second",
+      "posthog": "ok",
+      "canonical": "toIntervalSecond(toIntervalMonth(\"5 day\"))"
+    },
+    {
+      "line": 7372,
+      "kind": "expr",
+      "input": "interval interval 'jihi' month",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 7372,
+      "kind": "expr",
+      "input": "interval interval x second",
+      "posthog": "error",
+      "message": "mismatched input 'interval' expecting <EOF>"
+    },
+    {
+      "line": 7475,
+      "kind": "expr",
+      "input": "interval 1",
+      "posthog": "error",
+      "message": "extraneous input '1' expecting <EOF>"
+    },
+    {
+      "line": 7475,
+      "kind": "expr",
+      "input": "interval x",
+      "posthog": "error",
+      "message": "extraneous input 'x' expecting <EOF>"
+    },
+    {
+      "line": 7475,
+      "kind": "expr",
+      "input": "interval \"a\"",
+      "posthog": "error",
+      "message": "extraneous input '\"a\"' expecting <EOF>"
+    },
+    {
+      "line": 7488,
+      "kind": "expr",
+      "input": "interval 1 day",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(1)"
+    },
+    {
+      "line": 7488,
+      "kind": "expr",
+      "input": "interval \"a\" day",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(f[\"a\"])"
+    },
+    {
+      "line": 7488,
+      "kind": "expr",
+      "input": "interval x day",
+      "posthog": "ok",
+      "canonical": "toIntervalDay(f[\"x\"])"
+    },
+    {
+      "line": 8032,
+      "kind": "select",
+      "input": "{x} order by interval 'pk'",
+      "posthog": "outsideSubset",
+      "construct": "select Placeholder"
+    },
+    {
+      "line": 8033,
+      "kind": "select",
+      "input": "{x} order by interval 'pk' collate ''",
+      "posthog": "outsideSubset",
+      "construct": "select Placeholder"
+    },
+    {
+      "line": 8034,
+      "kind": "select",
+      "input": "{x} order by 1 with fill to interval 'g'",
+      "posthog": "outsideSubset",
+      "construct": "select Placeholder"
+    },
+    {
+      "line": 8035,
+      "kind": "select",
+      "input": "{x} limit interval 'p'",
+      "posthog": "outsideSubset",
+      "construct": "select Placeholder"
+    },
+    {
+      "line": 8048,
+      "kind": "expr",
+      "input": "interval 'pk'",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    },
+    {
+      "line": 8050,
+      "kind": "select",
+      "input": "{x} order by interval 1",
+      "posthog": "error",
+      "message": "extraneous input '1' expecting {<EOF>, ';'}"
+    },
+    {
+      "line": 8051,
+      "kind": "select",
+      "input": "{x} order by interval x",
+      "posthog": "error",
+      "message": "extraneous input 'x' expecting {<EOF>, ';'}"
+    },
+    {
+      "line": 8066,
+      "kind": "expr",
+      "input": "interval + interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "(+ f[\"interval\"] toIntervalMonth(\"5 day\"))"
+    },
+    {
+      "line": 8067,
+      "kind": "expr",
+      "input": "interval - interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth((- 0 toIntervalDay(5)))"
+    },
+    {
+      "line": 8068,
+      "kind": "expr",
+      "input": "interval * interval '2 hour' day",
+      "posthog": "ok",
+      "canonical": "(* f[\"interval\"] toIntervalDay(\"2 hour\"))"
+    },
+    {
+      "line": 8069,
+      "kind": "expr",
+      "input": "x + interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "(+ f[\"x\"] toIntervalMonth(\"5 day\"))"
+    },
+    {
+      "line": 8070,
+      "kind": "expr",
+      "input": "1 + interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "(+ 1 toIntervalMonth(\"5 day\"))"
+    },
+    {
+      "line": 8087,
+      "kind": "expr",
+      "input": "\"\"() filter(where interval 'bm ') over ()",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 8098,
+      "kind": "expr",
+      "input": "interval 'bm '",
+      "posthog": "error",
+      "message": "Unsupported interval count: 'bm' is not a valid integer"
+    },
+    {
+      "line": 8112,
+      "kind": "expr",
+      "input": "interval interval 0 week week",
+      "posthog": "ok",
+      "canonical": "toIntervalWeek(toIntervalWeek(0))"
+    },
+    {
+      "line": 8113,
+      "kind": "expr",
+      "input": "interval interval 0 hour () hour",
+      "posthog": "outsideSubset",
+      "construct": "ExprCall"
+    },
+    {
+      "line": 8131,
+      "kind": "expr",
+      "input": "interval interval '' day month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(toIntervalDay(\"\"))"
+    },
+    {
+      "line": 8132,
+      "kind": "expr",
+      "input": "interval interval '5 day' hour month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(toIntervalHour(\"5 day\"))"
+    },
+    {
+      "line": 8133,
+      "kind": "expr",
+      "input": "a() filter(where interval interval 'bm ' day) over a",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 8134,
+      "kind": "expr",
+      "input": "a() filter(where interval interval '' day month) over a",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 8136,
+      "kind": "expr",
+      "input": "interval interval '5 day' month",
+      "posthog": "ok",
+      "canonical": "toIntervalMonth(toIntervalDay(5))"
+    },
+    {
+      "line": 8284,
+      "kind": "expr",
+      "input": "f() FILTER (WHERE interval '') OVER w",
+      "posthog": "outsideSubset",
+      "construct": "call filter/order"
+    },
+    {
+      "line": 8295,
+      "kind": "expr",
+      "input": "f() FILTER (WHERE interval '')",
+      "posthog": "error",
+      "message": "Unsupported interval type: must be in the format '<count> <unit>'"
+    }
+  ]
+}

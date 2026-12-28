@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "format-version": 2,
+    "table-uuid": "01a27b85-1ea6-7262-b7a9-09915fcd38a2",
+    "current-schema-id": 0,
+    "schemas": [
+      {
+        "schema-id": 0,
+        "type": "struct",
+        "fields": [
+          {
+            "id": 1,
+            "name": "__ingest_ts",
+            "required": true,
+            "type": "timestamp"
+          },
+          {
+            "id": 2,
+            "name": "project_id",
+            "required": true,
+            "type": "long"
+          },
+          {
+            "id": 3,
+            "name": "uuid",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "id": 4,
+            "name": "event",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "id": 5,
+            "name": "distinct_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "id": 6,
+            "name": "properties",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "id": 7,
+            "name": "timestamp",
+            "required": true,
+            "type": "timestamp"
+          },
+          {
+            "id": 8,
+            "name": "received_at",
+            "required": true,
+            "type": "timestamp"
+          },
+          {
+            "id": 9,
+            "name": "session_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 10,
+            "name": "fingerprint",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 11,
+            "name": "kind",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "id": 12,
+            "name": "request_index",
+            "required": true,
+            "type": "long"
+          },
+          {
+            "id": 13,
+            "name": "group_0",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 14,
+            "name": "group_1",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 15,
+            "name": "group_2",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 16,
+            "name": "group_3",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 17,
+            "name": "group_4",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 18,
+            "name": "host",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 19,
+            "name": "pathname",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 20,
+            "name": "referring_domain",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 21,
+            "name": "utm_source",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 22,
+            "name": "utm_medium",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 23,
+            "name": "utm_campaign",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 24,
+            "name": "browser",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 25,
+            "name": "os",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 26,
+            "name": "device_type",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 27,
+            "name": "geoip_country_code",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 28,
+            "name": "lib",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 29,
+            "name": "str_0",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 30,
+            "name": "str_1",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 31,
+            "name": "str_2",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 32,
+            "name": "str_3",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 33,
+            "name": "str_4",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 34,
+            "name": "str_5",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 35,
+            "name": "is_identified",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "id": 36,
+            "name": "num_0",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 37,
+            "name": "num_1",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 38,
+            "name": "num_2",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 39,
+            "name": "num_3",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 40,
+            "name": "process_person",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "id": 41,
+            "name": "geoip_subdivision_1_code",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 42,
+            "name": "geoip_city_name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 43,
+            "name": "str_6",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 44,
+            "name": "str_7",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 45,
+            "name": "str_8",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 46,
+            "name": "str_9",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 47,
+            "name": "num_4",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 48,
+            "name": "num_5",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 49,
+            "name": "elements_chain",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 50,
+            "name": "current_url",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "id": 51,
+            "name": "num_6",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 52,
+            "name": "num_7",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 53,
+            "name": "num_8",
+            "required": false,
+            "type": "double"
+          },
+          {
+            "id": 54,
+            "name": "num_9",
+            "required": false,
+            "type": "double"
+          }
+        ]
+      }
+    ],
+    "partition-specs": [
+      {
+        "spec-id": 0,
+        "fields": [
+          {
+            "source-id": 1,
+            "field-id": 1000,
+            "name": "__ingest_ts_day",
+            "transform": "day"
+          }
+        ]
+      }
+    ],
+    "default-spec-id": 0,
+    "last-partition-id": 1000,
+    "sort-orders": [
+      {
+        "order-id": 0,
+        "fields": []
+      }
+    ],
+    "default-sort-order-id": 0
+  }
+}

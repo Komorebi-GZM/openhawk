@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>E2E shop</title>
+    <script src="/posthog.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      posthog.init(params.get("token"), {
+        opt_out_useragent_filter: true,
+        api_host: params.get("host"),
+        person_profiles: "always",
+        ...(params.has("defaults") ? { defaults: params.get("defaults") } : {}),
+        ...(params.get("versioning") === "off"
+          ? { strict_script_versioning: false }
+          : {}),
+      });
+    </script>
+  </head>
+  <body>
+    <h1>E2E shop</h1>
+    <input name="search" placeholder="Search" />
+    <button id="sign-in">Sign in</button>
+    <button id="join-acme">Join Acme</button>
+    <button id="check-out">Check out</button>
+    <button id="add-to-cart">Add to cart</button>
+    <a id="size-guide" href="#sizes">Size guide</a>
+    <button id="saved-card" class="ph-no-capture">Visa ending 7731</button>
+    <form id="sign-up">
+      <input name="email" type="email" />
+      <input name="password" type="password" />
+      <button>Create account</button>
+    </form>
+    <button id="refresh-stock">Refresh stock</button>
+    <output id="refreshes"></output>
+    <script>
+      document.querySelector("#sign-in").addEventListener("click", () => {
+        posthog.identify("e2e-customer", { email: "customer@e2e.test" });
+      });
+      document.querySelector("#join-acme").addEventListener("click", () => {
+        posthog.group("company", "acme", { name: "Acme" });
+      });
+      document.querySelector("#check-out").addEventListener("click", () => {
+        setTimeout(() => {
+          throw new TypeError("Checkout total is undefined");
+        });
+      });
+      document.querySelector("#sign-up").addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+      let refreshes = 0;
+      document.querySelector("#refresh-stock").addEventListener("click", () => {
+        refreshes += 1;
+        document.querySelector("#refreshes").textContent =
+          `Refreshed ${refreshes} times`;
+      });
+    </script>
+  </body>
+</html>

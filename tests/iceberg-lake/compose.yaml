@@ -1,0 +1,47 @@
+name: openhawk-iceberg-lake
+services:
+  catalog-db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.58
+    command: server -dir=/data -s3 -s3.port=8333 -ip.bind=0.0.0.0
+    ports: ["127.0.0.1:8333:8333"]
+  migrate:
+    image: quay.io/lakekeeper/catalog:v0.15.3
+    environment: &lakekeeper
+      LAKEKEEPER__PG_ENCRYPTION_KEY: local-only
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://postgres:postgres@catalog-db:5432/postgres
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://postgres:postgres@catalog-db:5432/postgres
+    command: ["migrate"]
+    depends_on:
+      catalog-db: { condition: service_healthy }
+  lakekeeper:
+    image: quay.io/lakekeeper/catalog:v0.15.3
+    environment: *lakekeeper
+    command: ["serve"]
+    ports: ["127.0.0.1:8181:8181"]
+    healthcheck:
+      test: ["CMD", "/home/nonroot/lakekeeper", "healthcheck"]
+      interval: 2s
+      retries: 30
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+  warehouse:
+    image: curlimages/curl:8.17.0
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        curl -sf -X PUT http://seaweedfs:8333/lake &&
+        curl -sf -X POST http://lakekeeper:8181/management/v1/bootstrap -H 'Content-Type: application/json' -d '{"accept-terms-of-use": true}' &&
+        curl -sf -X POST http://lakekeeper:8181/management/v1/warehouse -H 'Content-Type: application/json' -d @/warehouse.json
+    volumes:
+      - ./warehouse.json:/warehouse.json:ro
+    depends_on:
+      lakekeeper: { condition: service_healthy }
+      seaweedfs: { condition: service_started }
